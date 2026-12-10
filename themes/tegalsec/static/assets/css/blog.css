@@ -1,0 +1,134 @@
+/* TegalSec — tambahan khusus blog (memakai variabel dari style.css situs utama) */
+
+/* ---------- hero blog ---------- */
+.hero .banner { max-width: 300px; }
+.hero .out a { color: var(--accent); }
+
+/* ---------- kartu post ---------- */
+.post .thumb-wrap { display: block; aspect-ratio: 16/9; overflow: hidden; border-bottom: 1px solid var(--line); background: var(--bg); }
+.post .thumb-wrap .thumb { border-bottom: 0; height: 100%; transition: transform .25s, filter .25s; }
+.post:hover .thumb { filter: saturate(1); transform: scale(1.02); }
+.post .noimg { display: flex; align-items: center; justify-content: center; aspect-ratio: 16/9; border-bottom: 1px solid var(--line); color: var(--faint); font-size: .8rem; }
+.post .noimg::before { content: "$ cat "; color: var(--accent); white-space: pre; }
+.post .inner { display: flex; flex-direction: column; flex: 1; }
+.post .inner p { margin-bottom: 12px; }
+.post .meta { margin-top: auto; }
+
+/* ---------- pagination ---------- */
+.pager { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 36px; font-size: .85rem; }
+.pager .pos { color: var(--faint); }
+.pager .pos::before { content: "page "; }
+.pager .btn[aria-disabled="true"] { visibility: hidden; }
+
+/* ---------- artikel ---------- */
+.article-head { padding: 56px 0 28px; }
+.article-head .path { color: var(--faint); font-size: .85rem; margin-bottom: 10px; word-break: break-all; }
+.article-head .path a { color: var(--faint); }
+.article-head .path a:hover { color: var(--accent); }
+.article-head .path b { color: var(--accent); font-weight: 400; }
+.article-head h1 { max-width: 860px; font-size: 1.75rem; color: var(--strong); }
+.article-head .meta { font-size: .8rem; margin-top: 14px; }
+.article-head .meta .by { color: var(--text); }
+.article-head .meta a.tag { color: var(--dim); }
+.article-head .meta a.tag:hover { color: var(--accent); }
+
+.article-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 56px; align-items: start; padding-bottom: 64px; }
+.article-wrap.no-toc { grid-template-columns: minmax(0, 1fr); }
+.cover { margin: 0 0 32px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.cover img { width: 100%; }
+
+.toc { position: sticky; top: 94px; font-size: .8rem; max-height: calc(100vh - 120px); overflow-y: auto; }
+.toc h4 { font-size: .78rem; font-weight: 400; color: var(--faint); margin-bottom: 10px; }
+.toc h4::before { content: "# "; }
+.toc ul { padding-left: 0; }
+.toc ul ul { padding-left: 14px; }
+.toc li { margin: 4px 0; line-height: 1.45; }
+.toc a { color: var(--dim); }
+.toc a:hover { color: var(--accent); text-decoration: none; }
+
+/* isi tulisan */
+.content { max-width: 780px; color: var(--body); font-size: .95rem; line-height: 1.8; overflow-wrap: anywhere; }
+.content > * + * { margin-top: 0; }
+.content p { margin: 0 0 1.1em; }
+.content h1, .content h2, .content h3, .content h4, .content h5, .content h6 { color: var(--strong); margin: 1.9em 0 .6em; scroll-margin-top: 90px; }
+.content h1 { font-size: 1.35rem; }
+.content h2 { font-size: 1.2rem; }
+.content h2::before { content: "## "; color: var(--faint); }
+.content h3 { font-size: 1.05rem; }
+.content h3::before { content: "### "; color: var(--faint); }
+.content h4, .content h5, .content h6 { font-size: .95rem; }
+.content a { text-decoration: underline; text-decoration-color: var(--accent-dim); text-underline-offset: 3px; }
+.content a:hover { text-decoration-color: var(--accent); }
+.content strong, .content b { color: var(--strong); }
+.content ul, .content ol { margin: 0 0 1.1em; padding-left: 1.6em; }
+.content ul { list-style: none; padding-left: 1.4em; }
+.content ul > li { position: relative; }
+.content ul > li::before { content: ">"; position: absolute; left: -1.3em; color: var(--accent); }
+.content ol { list-style: decimal; }
+.content ol > li::marker { color: var(--accent); }
+.content li { margin: .25em 0; }
+.content li > ul, .content li > ol { margin: .25em 0 0; }
+.content img { height: auto; margin: 1.4em auto; border: 1px solid var(--line); border-radius: 4px; }
+.content p > img:only-child { margin: .4em auto; }
+.content iframe, .content video { display: block; width: 100%; max-width: 100%; aspect-ratio: 16/9; height: auto; border: 1px solid var(--line); border-radius: 4px; margin: 1.4em 0; background: var(--panel); }
+.content hr { border: 0; border-top: 1px dashed var(--line-2); margin: 2.2em 0; }
+.content blockquote { margin: 1.4em 0; background: var(--panel); padding: 12px 18px; border-radius: 0 4px 4px 0; }
+.content blockquote p:last-child { margin-bottom: 0; }
+.content table { width: 100%; border-collapse: collapse; margin: 1.4em 0; font-size: .85rem; display: block; overflow-x: auto; }
+.content th { text-align: left; font-weight: 500; color: var(--strong); background: var(--panel); }
+.content th, .content td { border: 1px solid var(--line); padding: 8px 12px; vertical-align: top; }
+
+/* kode */
+.content code { font-family: var(--mono); font-size: .88em; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: .08em .35em; }
+.content pre { position: relative; margin: 1.4em 0; background: var(--panel) !important; border: 1px solid var(--line-2); border-radius: 6px; padding: 38px 18px 16px; overflow-x: auto; font-size: .84rem; line-height: 1.6; }
+.content pre::before { content: ""; position: absolute; top: 13px; left: 14px; width: 10px; height: 10px; border-radius: 50%; background: var(--line-2); box-shadow: 16px 0 var(--line-2), 32px 0 var(--line-2); }
+.content pre::after { content: attr(data-lang); position: absolute; top: 7px; left: 66px; font-size: .74rem; color: var(--faint); }
+.content pre code { background: none; border: 0; padding: 0; font-size: inherit; color: var(--text); white-space: pre; }
+.content .highlight { margin: 1.4em 0; }
+.content .highlight pre { margin: 0; }
+.code-copy { position: absolute; top: 6px; right: 8px; font: .7rem var(--mono); color: var(--dim); background: var(--bg); border: 1px solid var(--line-2); border-radius: 2px; padding: 1px 8px; cursor: pointer; }
+.code-copy:hover { color: var(--text); border-color: var(--dim); }
+
+/* ---------- prev / next & tags ---------- */
+.post-foot { border-top: 1px dashed var(--line); margin-top: 40px; padding-top: 24px; }
+.post-foot .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
+.chip { font-size: .78rem; color: var(--dim); border: 1px solid var(--line-2); border-radius: 3px; padding: 2px 10px; }
+.chip::before { content: "#"; color: var(--faint); }
+.chip:hover { color: var(--text); border-color: var(--dim); text-decoration: none; }
+.prevnext { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.prevnext a { display: block; border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; background: var(--panel); color: var(--text); font-size: .86rem; }
+.prevnext a:hover { border-color: var(--line-2); color: var(--accent); text-decoration: none; }
+.prevnext small { display: block; color: var(--faint); font-size: .74rem; margin-bottom: 4px; }
+.prevnext .next { text-align: right; grid-column: 2; }
+.share { display: flex; flex-wrap: wrap; gap: 14px; font-size: .8rem; color: var(--faint); margin-bottom: 24px; }
+.share a { color: var(--dim); }
+
+/* ---------- daftar (kategori, tag, arsip) ---------- */
+.log h3 a { color: var(--text); }
+.log h3 a:hover { color: var(--accent); }
+.log .meta a.tag:hover { color: var(--accent); }
+.ls a { color: var(--text); }
+.ls a:hover { color: var(--accent); }
+.terms { display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.terms a { font-size: .82rem; }
+.terms .n { color: var(--faint); margin-left: 4px; }
+
+/* ---------- cari ---------- */
+.search-box { position: relative; max-width: 680px; margin-bottom: 28px; }
+.search-box input { padding-left: 34px; font-size: .95rem; }
+.search-box::before { content: "$"; position: absolute; left: 14px; top: 9px; color: var(--accent); }
+#search-stat { color: var(--faint); font-size: .8rem; margin: -14px 0 18px; }
+mark { background: var(--accent-dim); color: var(--accent); }
+
+@media (max-width: 1100px) {
+  .article-wrap { grid-template-columns: minmax(0, 1fr); }
+  .toc { display: none; }
+}
+@media (max-width: 600px) {
+  .article-head { padding-top: 36px; }
+  .article-head h1 { font-size: 1.35rem; }
+  .content { font-size: .92rem; }
+  .content pre { margin-left: -24px; margin-right: -24px; border-radius: 0; border-left: 0; border-right: 0; }
+  .prevnext { grid-template-columns: 1fr; }
+  .prevnext .next { grid-column: 1; }
+}

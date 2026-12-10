@@ -1,0 +1,39 @@
+{{ define "main" }}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $pag := .Paginate $posts -}}
+{{- if eq $pag.PageNumber 1 }}
+{{- $latest := index $posts 0 }}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      {{ partial "banner.html" . }}
+      <p class="sub">blog.tegalsec.org<br>tulisan komunitas sejak 2016</p>
+      <p class="intro">Catatan, writeup, dan artikel dari anggota TegalSec: web &amp; mobile security, bug hunting, CTF, red team, sampai social engineering.</p>
+    </div>
+    <div class="term">
+      <div class="term-bar"><i></i><i></i><i></i><span>guest@tegalsec: ~/blog</span></div>
+      <div class="term-body">
+        <div class="prompt">cat ./latest</div>
+        <p class="out"><span class="dim">{{ $latest.Date.Format "2006-01-02" }}</span>  <a href="{{ $latest.RelPermalink }}" style="color:var(--text)">{{ $latest.Title }}</a></p>
+        <div class="prompt">ls category/ | head</div>
+        <p class="out ls-out">{{ range first 8 site.Taxonomies.categories.ByCount }}{{ if ne .Page.Title "Uncategorized" }}<a href="{{ .Page.RelPermalink }}" style="color:var(--text)">{{ .Page.Title | urlize }}</a> {{ end }}{{ end }}</p>
+        <div class="prompt">wc -l posts.log</div>
+        <p class="out">{{ len $posts }} <span class="dim">tulisan sejak {{ (index (last 1 $posts) 0).Date.Year }}</span></p>
+        <div class="prompt">ls</div>
+        <p class="out ls-out"><a href="{{ "archives/" | relURL }}">arsip/</a> <a href="{{ "category/" | relURL }}">kategori/</a> <a href="{{ "tag/" | relURL }}">tag/</a> <a href="{{ "latest-docs/" | relURL }}">materi/</a> <a href="{{ "search/" | relURL }}">cari/</a></p>
+        <div class="prompt"><span class="cursor"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+{{- end }}
+<section>
+  <div class="wrap">
+    <div class="sh"><h2>{{ if eq $pag.PageNumber 1 }}tulisan terbaru{{ else }}tulisan · page {{ $pag.PageNumber }}{{ end }}</h2><a class="more" href="{{ "archives/" | relURL }}">ls -l arsip/ →</a></div>
+    <div class="grid g3">
+      {{- range $pag.Pages }}{{ partial "card.html" . }}{{ end }}
+    </div>
+    {{ partial "pager.html" . }}
+  </div>
+</section>
+{{ end }}

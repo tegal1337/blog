@@ -1,6 +1,6 @@
 # blog.tegalsec.org
 
-Official Blog TegalSec — dimigrasi dari WordPress ke [Hugo](https://gohugo.io/) + GitHub Pages (tema [PaperMod](https://github.com/adityatelange/hugo-PaperMod)).
+Official Blog TegalSec — dimigrasi dari WordPress ke [Hugo](https://gohugo.io/) + GitHub Pages dengan tema `tegalsec` yang memakai desain situs utama tegalsec.org.
 
 ## Menulis post baru
 
@@ -33,3 +33,11 @@ Push ke `main` → GitHub Actions otomatis build & deploy.
 - `content/categories/`, `content/tags/` — halaman kategori/tag, `slug` dijaga sama dengan URL WordPress (`/category/...`, `/tag/...`)
 - `static/` — logo, favicon, `CNAME`
 - `scripts/wp2hugo.py` — skrip konversi WordPress REST API → Hugo (untuk arsip)
+
+## Tema
+
+`themes/tegalsec/` — header, footer, CSS (`static/assets/css/style.css`) dan JS diambil dari tegalsec.org supaya tampilannya sama.
+Tambahan khusus blog ada di `blog.css`, `chroma.css` (syntax highlight dark/light) dan `blog.js` (tombol copy kode, pencarian).
+Kalau desain situs utama berubah, cukup salin ulang `style.css` dan `main.js`.
+
+`/wp-json/wp/v2/posts/` dibuat otomatis (format mirip WordPress REST API) supaya widget "tulisan terbaru" di tegalsec.org tetap jalan.

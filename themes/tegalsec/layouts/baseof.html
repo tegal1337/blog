@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+{{ partial "head.html" . }}
+</head>
+<body>
+{{ partial "header.html" . }}
+<main>
+{{ block "main" . }}{{ end }}
+</main>
+{{ partial "footer.html" . }}
+<script src="{{ "assets/js/main.js" | relURL }}" defer></script>
+<script src="{{ "assets/js/blog.js" | relURL }}" defer></script>
+</body>
+</html>

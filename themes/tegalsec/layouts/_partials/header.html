@@ -1,0 +1,28 @@
+{{- $main := site.Params.mainSite -}}
+<header class="site-header">
+  <div class="wrap">
+    <div class="hd-left">
+      <a class="brand" href="{{ $main }}/">TEGALSEC<span class="cursor"></span></a>
+      <nav class="nav" id="nav">
+        <a href="{{ $main }}/">home</a>
+        <a href="{{ $main }}/about.html">about</a>
+        <a href="{{ $main }}/event.html">event</a>
+        <a href="{{ $main }}/partner.html">partner</a>
+        <a href="{{ $main }}/contact.html">kontak</a>
+        <a href="{{ "" | relURL }}" aria-current="page">blog</a>
+        <div class="nav-soc">
+          <a href="https://www.instagram.com/tegalsec/" aria-label="Instagram">{{ partial "icons/instagram.html" . }}</a>
+          <a href="https://github.com/tegal1337" aria-label="GitHub">{{ partial "icons/github.html" . }}</a>
+          <a href="https://discord.gg/cyKWK59aUC" aria-label="Discord">{{ partial "icons/discord.html" . }}</a>
+        </div>
+      </nav>
+    </div>
+    <div class="hd-right">
+      <a class="soc" href="https://www.instagram.com/tegalsec/" aria-label="Instagram">{{ partial "icons/instagram.html" . }}</a>
+      <a class="soc" href="https://github.com/tegal1337" aria-label="GitHub">{{ partial "icons/github.html" . }}</a>
+      <a class="soc" href="https://discord.gg/cyKWK59aUC" aria-label="Discord">{{ partial "icons/discord.html" . }}</a>
+      <button class="theme-toggle" type="button" aria-label="Ganti mode terang/gelap"><span class="track"></span><span class="lbl">dark</span></button>
+      <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Buka menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
