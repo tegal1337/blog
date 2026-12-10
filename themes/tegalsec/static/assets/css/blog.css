@@ -300,3 +300,16 @@ mark { background: var(--accent-dim); color: var(--accent); }
   .feature .f-body { padding: 20px; }
   .feature h2 { font-size: 1.1rem; }
 }
+
+/* ---------- header khusus blog ---------- */
+.brand .acc { font-weight: 400; }
+.hd-left { gap: 34px; }
+.nav { gap: 18px; }
+.nav-main { display: none; }
+.hd-main { font-size: .78rem; color: var(--dim); white-space: nowrap; margin-right: 6px; }
+.hd-main:hover { color: var(--accent); text-decoration: none; }
+@media (max-width: 1180px) { .hd-main, .hd-right .soc.opt { display: none; } .hd-left { gap: 26px; } .nav { gap: 14px; } }
+@media (max-width: 900px) {
+  .nav-main { display: block; color: var(--accent) !important; }
+  .nav-main::before { content: none !important; }
+}
