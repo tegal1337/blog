@@ -9,6 +9,8 @@ categories:
 tags: []
 description: Peretas bobol website Polres Tegal. Baru-baru ini website resmi Kepolisian Resor Tegal telah dibobol hacker yang tidak bertanggung…
 wp_id: 2673
+authors:
+- dalpan
 ---
 
 Peretas bobol website Polres Tegal. Baru-baru ini website resmi Kepolisian Resor Tegal telah dibobol hacker yang tidak bertanggung jawab. Motif dari peretasan ini kemungkinan hanya iseng belaka dikarenakan tidak ada pesan khusus didalamnya.

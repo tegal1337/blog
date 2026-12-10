@@ -17,6 +17,8 @@ cover:
   image: image-generator-11.png
   alt: 'FB Pro Syndrome: Algoritma yang Mengubah Manusia Jadi Konten'
   relative: true
+authors:
+- dalpan
 ---
 
 Ada hal yang menarik sekaligus ironis dari dunia digital hari ini. Di saat sebagian orang berbicara soal AI, Keamanan digital, dan perkembangan teknologi di sudut lain internet kita justru dipenuhi oleh video-videonya “FB Pro”: ibu-ibu posting apapun keadaan keluarga, bapak-bapak yang membacakan berita ulang dari TikTok, anak muda yang menulis “#sorotanpublik #jangkauanluas #semuaorang #fyp”, dan kolom komentar yang dihiasi oleh ritual digital: “salam interaksi 🙏”, “hadir biar saling support”, “like balik ya, biar gajian bareng”.

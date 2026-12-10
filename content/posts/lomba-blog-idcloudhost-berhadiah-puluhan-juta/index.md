@@ -13,6 +13,8 @@ cover:
   image: export-2B-252827-2529.png
   alt: Lomba Blog IDCloudHost Berhadiah Puluhan Juta !!
   relative: true
+authors:
+- dalpan
 ---
 
 Berita gembira bagi kalangan blogger !!  

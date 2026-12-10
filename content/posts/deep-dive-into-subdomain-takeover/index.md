@@ -17,6 +17,8 @@ cover:
   image: Deep-Dive-Subdomain-Takeover.jpg
   alt: Deep Dive into Subdomain Takeover
   relative: true
+authors:
+- dalpan
 ---
 
 ## Introduction

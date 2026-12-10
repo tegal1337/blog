@@ -17,6 +17,8 @@ cover:
   image: when-you-encrypt-the-meme-in-the-picture-file-normies-45916008.png
   alt: OWASP Top 10 Series – A02 (Cryptographic Failures)
   relative: true
+authors:
+- dalpan
 ---
 
 Pada pembahasan kali ini saya tidak akan membahas dulu mengenai bug bounty writeup seperti artikel-artikel saya yang sebelumnya, namun mengenai salah satu kategori vulnerability yang termasuk dalam OWASP Top 10 yaitu A02 : 2021 Cryptographic Failures.

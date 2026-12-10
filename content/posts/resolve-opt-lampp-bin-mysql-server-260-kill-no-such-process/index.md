@@ -11,6 +11,8 @@ categories:
 tags: []
 description: Sebelumnya saya ingin membahas sedikit mengenai UbuntuUbuntu dalah platform terbaik untuk software development sejauh yang saya tahu. Kamu…
 wp_id: 2680
+authors:
+- dalpan
 ---
 
 Sebelumnya saya ingin membahas sedikit mengenai Ubuntu  

@@ -16,6 +16,8 @@ cover:
   image: image.png
   alt: Crack Md5 Dengan Hashcat – Password Attacks
   relative: true
+authors:
+- lolic0d3
 ---
 
 [![](image.png)](image.png)

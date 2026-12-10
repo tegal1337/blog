@@ -13,6 +13,8 @@ cover:
   image: gitlab-bug-bounty.jpg
   alt: '[BUG BOUNTY] Gitlab CE/EE Remote Code Excecution'
   relative: true
+authors:
+- dalpan
 ---
 
 Pada tanggal 7 April 2021, vakkz mengirimkan laporan pada platform Hackerone bahwa ia telah menemukan kerentanan Remote Code Execution (RCE) saat user mengupload sebuah gambar ke Gitlab. Dalam konteks itu, Gitlab Workhorse mengirimkan gambar ke Exiftool untuk memfilter malicious content berdasarkan tag whiteist yang telah ditentukan sebelumnya.

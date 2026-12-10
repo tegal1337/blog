@@ -15,6 +15,8 @@ cover:
   image: 081343800_1424147112-Memex.jpg
   alt: Apa Itu Memex Search Engine?
   relative: true
+authors:
+- aliakbar1337
 ---
 
 apakah kalian pernah dengar search engine Memex?

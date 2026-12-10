@@ -14,6 +14,8 @@ cover:
   image: email-2Bspoofing-2Btegal1337.jpg
   alt: '[BUG BOUNTY] Email Spoofing | No Valid SPF Record'
   relative: true
+authors:
+- dalpan
 ---
 
 [![](email-2Bspoofing-2Btegal1337.jpg)](email-2Bspoofing-2Btegal1337.jpg)

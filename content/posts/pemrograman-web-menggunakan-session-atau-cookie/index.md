@@ -10,6 +10,8 @@ categories:
 tags: []
 description: Session dan Cookie diartikan sebagai sebuah metode menyimpan suatu data, sehingga dapat digunakan kembali oleh halaman – halaman…
 wp_id: 2652
+authors:
+- dalpan
 ---
 
 Session dan Cookie diartikan sebagai sebuah metode menyimpan suatu data, sehingga dapat digunakan kembali oleh halaman – halaman web lain.

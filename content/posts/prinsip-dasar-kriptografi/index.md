@@ -15,6 +15,8 @@ cover:
   image: PROMOCryptographyHandbook_Ch5.5eceabbf11917.webp
   alt: Prinsip Dasar Kriptografi
   relative: true
+authors:
+- aliakbar1337
 ---
 
 Halo teman teman,sudah lama saya tidak menulis artikel kali ini saya akan membahas mengenai pronsip dasar kriptografi

@@ -14,6 +14,8 @@ cover:
   image: Group-1-1-e1637485296932.png
   alt: Easy! how do i find open redirect
   relative: true
+authors:
+- hasyim
 ---
 
 Ok bang, Saya disini akan share tips bagaimana mencari **“bug” open redirect** dengan mudah dilakukan hanya beberapa langkah saja.

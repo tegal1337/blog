@@ -12,6 +12,8 @@ categories:
 tags: []
 description: Halloo dulur.. pada artikel kali ini saya ingin menjelaskan bagaimana cara menginstall NetBeans di Xubuntu. Sebelumnya saya ingin…
 wp_id: 2681
+authors:
+- dalpan
 ---
 
 [![](NetBeans-Tegal1337-0ca191.jpg)](NetBeans-Tegal1337-0ca191.jpg)

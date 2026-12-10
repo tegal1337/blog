@@ -18,6 +18,8 @@ cover:
   image: scrot_2021-03-06-42_601x607.png
   alt: Tutorial Hexinject – Hexadecimal Packet Injector
   relative: true
+authors:
+- aliakbar1337
 ---
 
 halo teman teman kali ini saya akan memberikan tutorial hexinject

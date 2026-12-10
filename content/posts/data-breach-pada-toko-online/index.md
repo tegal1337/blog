@@ -10,6 +10,8 @@ categories:
 tags: []
 description: Data Breach adalah kejadian dimana data sensitif, terproteksi, atau rahasia disalin, dipindahkan, dilihat, dicuri, atau digunakan oleh orang…
 wp_id: 2651
+authors:
+- dalpan
 ---
 
 [![](data-breach-b95f39.jpg)](data-breach-b95f39.jpg)

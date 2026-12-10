@@ -15,6 +15,8 @@ cover:
   image: itscane-2Btegal1337.png
   alt: Ike-Scan Tutorial – Information garhering (Kali Linux)
   relative: true
+authors:
+- lolic0d3
 ---
 
 [![](itscane-2Btegal1337.png)](itscane-2Btegal1337.png)

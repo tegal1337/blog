@@ -13,6 +13,8 @@ cover:
   image: image-5.png
   alt: 'Terungkap: Target Keuangan APT ‘Hacker For Hire’, Entertainment Firms'
   relative: true
+authors:
+- lolic0d3
 ---
 
 [![](image-5.png)](image-5.png)

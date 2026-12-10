@@ -9,6 +9,8 @@ categories:
 tags: []
 description: Teknik Komputer dan Jaringan. Jurusan yang cukup di minati apalagi pada era modern saat ini, Banyak orang…
 wp_id: 3974
+authors:
+- dalpan
 ---
 
 [![](images--282-29-9039d6.png)](images--282-29-a84569.png)

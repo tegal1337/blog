@@ -12,6 +12,8 @@ categories:
 tags: []
 description: Hello sobat bounty hunter.. pada kesempatan kali ini saya ingin menuliskan salah satu exploit favorit saya di dunia…
 wp_id: 2683
+authors:
+- dalpan
 ---
 
 [![](mengenal-xss-tegal1337-cdd335.png)](mengenal-xss-tegal1337-cdd335.png)

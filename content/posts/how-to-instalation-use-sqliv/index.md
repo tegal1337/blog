@@ -13,6 +13,8 @@ cover:
   image: Screenshot-2Bfrom-2B2017-12-22-2B04-07-04.png
   alt: How To Instalation & Use SQLiv
   relative: true
+authors:
+- dalpan
 ---
 
 [![](Screenshot-2Bfrom-2B2017-12-22-2B04-07-04.png)](Screenshot-from-2017-12-22-04-07-04-f607c8.png)

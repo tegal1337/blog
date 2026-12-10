@@ -9,6 +9,8 @@ categories:
 tags: []
 description: How does it work ? Yang akan saya jelaskan disini…
 wp_id: 2697
+authors:
+- dalpan
 ---
 
 [![](Screenshot_2019-10-27-DDoS-Protection-and-Mitigation-Anti-DDoS-DDoS-GUARD-fa3c4b.png)](Screenshot_2019-10-27-DDoS-Protection-and-Mitigation-Anti-DDoS-DDoS-GUARD-fa3c4b.png)

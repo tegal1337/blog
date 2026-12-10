@@ -18,6 +18,8 @@ cover:
   image: ChatGPT-Image-1-Okt-2025-22.04.32.png
   alt: 'Subdomain Takeover at Scale: Ancaman Sistemik pada Ekosistem SaaS'
   relative: true
+authors:
+- dalpan
 ---
 
 *Seri Lanjutan dari [Deep Dive into Subdomain Takeover](/deep-dive-into-subdomain-takeover/)*

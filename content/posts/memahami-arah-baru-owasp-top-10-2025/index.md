@@ -19,6 +19,8 @@ cover:
   image: image-generator-6.png
   alt: Memahami Arah Baru OWASP Top 10 2025
   relative: true
+authors:
+- dalpan
 ---
 
 *(Analisis dan refleksi untuk praktisi pentest dan security researcher)*

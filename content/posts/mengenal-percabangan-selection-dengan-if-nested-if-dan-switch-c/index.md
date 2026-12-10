@@ -10,6 +10,8 @@ categories:
 tags: []
 description: Sebelumnya kita sudah belajar tentang Atribut yang digunakan dalam Bahasa C++, Bagi anda yang belum membacanya, anda bisa…
 wp_id: 2678
+authors:
+- dalpan
 ---
 
 Sebelumnya kita sudah belajar tentang [Atribut yang digunakan dalam Bahasa C++](https://www.tegal-1337.com/2019/08/atribut-pemrograman-bahasa-c.html), Bagi anda yang belum membacanya, anda bisa klik [disini](https://www.tegal-1337.com/2019/08/atribut-pemrograman-bahasa-c.html).  

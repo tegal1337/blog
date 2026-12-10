@@ -9,6 +9,8 @@ categories:
 tags: []
 description: Apa Itu RootKit? Beserta Contohnya | Tegal1337 Oke guys gua ini penulis yang baru diblog ini,hehehehehperkenalkan nama gua…
 wp_id: 2665
+authors:
+- lolic0d3
 ---
 
 **Apa Itu RootKit? Beserta Contohnya | Tegal1337**   

@@ -16,6 +16,8 @@ cover:
   image: ssh.png
   alt: Hacking SSH Dengan Medusa Hydra Dan Ncrack  – Password Attacks
   relative: true
+authors:
+- lolic0d3
 ---
 
 [![](ssh.png)](ssh.png)

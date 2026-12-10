@@ -14,6 +14,8 @@ cover:
   image: how-to-get-google-adsense-approved-1.jpg
   alt: Ternak Adsense ? Dari Hobi Menjadi Investasi Part II
   relative: true
+authors:
+- dalpan
 ---
 
 Pada pembahasan sebelumnya mengenai ternak adsense, kali ini saya akan membahas part II nya. Yapss sebelumnya kita membahas bahwa kita harus mempunyai banyak blog dengan domain tld. untuk mendapatkan banyak akun adsense karena maksimal 1 domain bisa di daftarkan 3x full approve adsense. untuk kalian yang belum membaca part I nya kalian bisa baca di sini

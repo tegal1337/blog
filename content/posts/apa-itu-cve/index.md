@@ -14,6 +14,8 @@ cover:
   image: how-netsparker-finds-vulnerabilities.png
   alt: Apa Itu CVE?
   relative: true
+authors:
+- aliakbar1337
 ---
 
 Pernahkan kalian mendengar istilah CVE,dan apasih CVE itu

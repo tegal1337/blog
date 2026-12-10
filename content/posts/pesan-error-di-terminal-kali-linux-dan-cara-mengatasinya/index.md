@@ -9,6 +9,8 @@ categories:
 tags: []
 description: Malam para linux user.. Jika kalian membaca artikel ini mungkin kalian sedang mengalami masalah pada terminal kesayangan kalian,…
 wp_id: 3970
+authors:
+- dalpan
 ---
 
 Malam para linux user..  Jika kalian membaca artikel ini mungkin kalian sedang mengalami masalah pada terminal kesayangan kalian, bisa jadi muncul tulisan error pada saat ingin meng update dan upgrade repository kali linux yang kalian punya. Kali ini saya akan membahas berbagai pesan error yang sering terjadi di terminal dan cara mengatasinya.

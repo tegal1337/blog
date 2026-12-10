@@ -16,6 +16,8 @@ cover:
   image: image-12.png
   alt: Hackerone got hacked! How can I steal your POC? 🥷🏻
   relative: true
+authors:
+- hasyim
 ---
 
 Cerita pengalaman saya tentang cara mendapatkan bug kritis langsung dari hulu (Hackerone) sebagai platform bug bounty.

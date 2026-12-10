@@ -14,6 +14,8 @@ cover:
   image: download-2B-25281-2529.jpeg
   alt: Fix Repository Kali Linux (Unable to locate)
   relative: true
+authors:
+- dalpan
 ---
 
 [![](download-2B-25281-2529.jpeg)](download-2B-25281-2529.jpeg)

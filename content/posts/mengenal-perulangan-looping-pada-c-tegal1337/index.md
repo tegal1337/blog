@@ -10,6 +10,8 @@ categories:
 tags: []
 description: Sebelumnya kita sudah belajar tentang Percabangan (Selection) dengan IF, Nested IF dan Switch| C++, Bagi anda yang belum…
 wp_id: 2658
+authors:
+- dalpan
 ---
 
 Sebelumnya kita sudah belajar tentang [Percabangan (Selection) dengan IF, Nested IF dan Switch| C++](https://www.tegal-1337.com/2019/10/mengenal-percabangan-selection-dengan.html), Bagi anda yang belum membacanya, anda bisa klik [disini](https://www.tegal-1337.com/2019/10/mengenal-percabangan-selection-dengan.html).  

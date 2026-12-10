@@ -16,6 +16,8 @@ cover:
   image: idor-1.png
   alt: Perjalanan menemukan celah jenis IDOR pada Mozilla Monitor
   relative: true
+authors:
+- ryujinx
 ---
 
 Halo semuanya!

@@ -1,0 +1,4 @@
+---
+slug: fariqfgi
+title: Fariq
+---

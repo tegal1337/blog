@@ -13,6 +13,8 @@ cover:
   image: 455112302_1572143490349695_118189655510943988_n.jpg
   alt: '[Writeup CTF] Multiple, Terlalu Multiple masalah membuat admin menjadi pikun, gatau jalan pulang ke home.'
   relative: true
+authors:
+- hasyim
 ---
 
 **Prolog**

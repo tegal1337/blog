@@ -10,6 +10,8 @@ categories:
 tags: []
 description: Sebelumnya kita sudah belajar tentang Array pada C++, Bagi anda yang belum membacanya, kalian bisa klik disini.sekarang kita…
 wp_id: 2668
+authors:
+- dalpan
 ---
 
 [![](MENGENAL-POINTER-PADA-C-2B-2B--7C-TEGAL1337-0c0e3b.png)](MENGENAL-POINTER-PADA-C-2B-2B--7C-TEGAL1337-0c0e3b.png)

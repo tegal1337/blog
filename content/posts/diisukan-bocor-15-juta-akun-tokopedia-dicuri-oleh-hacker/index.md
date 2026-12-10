@@ -9,6 +9,8 @@ categories:
 tags: []
 description: 15 Juta akun Tokopedia dikabarkan bocor pada tanggal 20 maret lalu dan diperjual belikan disebuah situs.Data yang bocor…
 wp_id: 2657
+authors:
+- dalpan
 ---
 
 15 Juta akun Tokopedia dikabarkan bocor pada tanggal 20 maret lalu dan diperjual belikan disebuah situs.  

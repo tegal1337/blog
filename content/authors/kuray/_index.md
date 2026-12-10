@@ -1,0 +1,4 @@
+---
+slug: kuray
+title: kuray
+---

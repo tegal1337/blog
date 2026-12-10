@@ -18,6 +18,8 @@ cover:
   image: image-generator-19.png
   alt: 'Pretexta: “Hacker Notes” Tidak Sepenuhnya Teknis'
   relative: true
+authors:
+- dalpan
 ---
 
 Sudah cukup lama saya tidak menulis di blog ini. Bukan karena kehabisan topik, justru sebaliknya. Semakin lama saya bekerja di dunia keamanan, semakin sering saya merasa bahwa apa yang ingin saya tulis tidak lagi sesederhana “temuan dan mitigasi”.

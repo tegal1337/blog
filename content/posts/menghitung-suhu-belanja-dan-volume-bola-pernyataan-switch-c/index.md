@@ -10,6 +10,8 @@ categories:
 tags: []
 description: Pernyataan switch adalah adalah pernyataan penyeleksian untuk memanipulasi jalanya aliran program berdasarkan conditional expression, Mengendalikan aliran program agar…
 wp_id: 2688
+authors:
+- dalpan
 ---
 
 [![](PERNYATAAN-SWITCH-C-2B-2B-43b55e.png)](PERNYATAAN-SWITCH-C-2B-2B-43b55e.png)

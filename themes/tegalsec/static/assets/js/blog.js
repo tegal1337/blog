@@ -40,8 +40,7 @@
 
   // ---- widget discord (data live) ----
   var nf = function (n) { return Number(n).toLocaleString('id-ID'); };
-  var dc = document.getElementById('w-discord');
-  if (dc) {
+  document.querySelectorAll('.w-discord').forEach(function (dc) {
     var k = function (n) { return dc.querySelector('[data-k="' + n + '"]'); };
     fetch('https://discord.com/api/v10/invites/' + dc.dataset.invite + '?with_counts=true')
       .then(function (r) { return r.json(); }).then(function (d) {
@@ -54,54 +53,109 @@
           ic.innerHTML = ''; ic.appendChild(im);
         }
       }).catch(function () {});
-    fetch('https://discord.com/api/guilds/' + dc.dataset.guild + '/widget.json')
+    var box = k('avatars');
+    if (box) fetch('https://discord.com/api/guilds/' + dc.dataset.guild + '/widget.json')
       .then(function (r) { return r.json(); }).then(function (w) {
-        var box = k('avatars'); box.innerHTML = '';
-        var ms = (w.members || []), max = 14;
+        box.innerHTML = '';
+        var ms = (w.members || []), max = +(dc.dataset.max || 10);
         ms.slice(0, max).forEach(function (m) {
           var im = document.createElement('img');
           im.src = m.avatar_url; im.alt = ''; im.title = m.username; im.loading = 'lazy';
           box.appendChild(im);
         });
         if (ms.length > max) { var s = document.createElement('span'); s.className = 'more'; s.textContent = '+' + (ms.length - max); box.appendChild(s); }
-        if (!ms.length) box.innerHTML = '<span class="faint">sepi... ayo ramaikan</span>';
-        var ch = (w.channels || []).sort(function (a, b) { return a.position - b.position; });
-        if (ch.length) {
-          var out = k('channels'); out.innerHTML = '';
-          ch.forEach(function (c) { var sp = document.createElement('span'); sp.textContent = c.name.replace(/^[^a-z0-9]+/i, ''); out.appendChild(sp); out.appendChild(document.createTextNode(' ')); });
-        }
-      }).catch(function () { var box = k('avatars'); if (box) box.innerHTML = '<span class="faint">gagal memuat</span>'; });
-  }
-
-  // ---- widget github ----
-  var gh = document.getElementById('w-github');
-  if (gh) {
-    var org = gh.dataset.org;
-    fetch('https://api.github.com/orgs/' + org).then(function (r) { return r.json(); }).then(function (o) {
-      if (o.public_repos) gh.querySelector('[data-k="repos"]').textContent = o.public_repos;
-    }).catch(function () {});
-    fetch('https://api.github.com/orgs/' + org + '/repos?sort=pushed&per_page=10&type=sources')
-      .then(function (r) { return r.json(); }).then(function (rs) {
-        if (!Array.isArray(rs) || !rs.length) return;
-        var ul = gh.querySelector('[data-k="list"]'); ul.innerHTML = '';
-        rs.filter(function (r) { return !r.fork && !r.archived && r.name !== '.github'; }).slice(0, 4).forEach(function (r) {
-          var li = document.createElement('li'), a = document.createElement('a'), st = document.createElement('span');
-          a.href = r.html_url; a.textContent = r.name; a.target = '_blank'; a.rel = 'noopener';
-          if (r.description) a.title = r.description;
-          st.className = 'st'; st.textContent = '★ ' + r.stargazers_count;
-          li.appendChild(a); li.appendChild(st); ul.appendChild(li);
-        });
       }).catch(function () {});
-  }
+  });
 
-  // ---- embed instagram dimuat saat terlihat ----
-  var igs = document.querySelectorAll('.ig-item iframe[data-src]');
-  if (igs.length) {
-    var load = function (f) { f.src = f.getAttribute('data-src'); f.removeAttribute('data-src'); };
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { load(e.target); io.unobserve(e.target); } }); }, { rootMargin: '200px' });
-      igs.forEach(function (f) { io.observe(f); });
-    } else igs.forEach(load);
+  // ---- toast kecil ----
+  var toast = function (msg) {
+    var t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
+    document.body.appendChild(t); setTimeout(function () { t.remove(); }, 1600);
+  };
+  var copy = function (text, msg) {
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { toast(msg || 'tersalin'); });
+  };
+
+  // ---- tombol bagikan ----
+  document.querySelectorAll('.share-btns').forEach(function (w) {
+    var url = w.dataset.url, title = w.dataset.title;
+    var c = w.querySelector('.sb-copy');
+    if (c) c.addEventListener('click', function () { copy(url, 'link tersalin'); });
+    var n = w.querySelector('.sb-native');
+    if (n && navigator.share) {
+      n.hidden = false;
+      n.addEventListener('click', function () { navigator.share({ title: title, url: url }).catch(function () {}); });
+    }
+  });
+
+  var content = document.querySelector('.content');
+  if (content) {
+    // ---- anchor heading (salin link ke bagian) ----
+    content.querySelectorAll('h2[id], h3[id]').forEach(function (h) {
+      var a = document.createElement('a');
+      a.className = 'h-anchor'; a.href = '#' + h.id; a.textContent = '#'; a.setAttribute('aria-label', 'Salin link bagian ini');
+      a.addEventListener('click', function (e) {
+        e.preventDefault(); history.replaceState(null, '', '#' + h.id);
+        copy(location.href, 'link bagian tersalin');
+      });
+      h.appendChild(a);
+    });
+
+    // ---- lightbox gambar ----
+    var lb = document.createElement('div'); lb.className = 'lightbox'; lb.hidden = true;
+    var lbImg = document.createElement('img'); lbImg.alt = ''; lb.appendChild(lbImg);
+    document.body.appendChild(lb);
+    var close = function () { lb.hidden = true; lbImg.src = ''; };
+    lb.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    content.querySelectorAll('img').forEach(function (img) {
+      if (img.closest('a') && !/\.(png|jpe?g|gif|webp)$/i.test(img.closest('a').getAttribute('href') || '')) return;
+      img.addEventListener('click', function (e) {
+        e.preventDefault(); lbImg.src = img.currentSrc || img.src; lb.hidden = false;
+      });
+    });
+
+    // ---- kutip teks terpilih ----
+    var pop = document.createElement('div'); pop.className = 'sel-pop'; pop.hidden = true;
+    pop.innerHTML = '<button type="button" data-a="copy">salin</button><button type="button" data-a="x">share ke x</button><button type="button" data-a="wa">whatsapp</button>';
+    document.body.appendChild(pop);
+    var selText = '';
+    document.addEventListener('mouseup', function () {
+      setTimeout(function () {
+        var sel = window.getSelection(); selText = sel ? sel.toString().trim() : '';
+        if (selText.length < 12 || !sel.rangeCount || !content.contains(sel.anchorNode)) { pop.hidden = true; return; }
+        var r = sel.getRangeAt(0).getBoundingClientRect();
+        pop.hidden = false;
+        pop.style.top = (window.scrollY + r.top - pop.offsetHeight - 8) + 'px';
+        pop.style.left = Math.max(8, window.scrollX + r.left + r.width / 2 - pop.offsetWidth / 2) + 'px';
+      }, 0);
+    });
+    pop.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    pop.addEventListener('click', function (e) {
+      var a = e.target.getAttribute('data-a'); if (!a) return;
+      var q = '"' + (selText.length > 220 ? selText.slice(0, 217) + '…' : selText) + '"';
+      var url = location.href.split('#')[0];
+      if (a === 'copy') copy(q + ' — ' + url, 'kutipan tersalin');
+      if (a === 'x') window.open('https://x.com/intent/tweet?text=' + encodeURIComponent(q) + '&url=' + encodeURIComponent(url), '_blank', 'noopener');
+      if (a === 'wa') window.open('https://api.whatsapp.com/send?text=' + encodeURIComponent(q + ' ' + url), '_blank', 'noopener');
+      pop.hidden = true;
+    });
+
+    // ---- highlight bagian aktif di daftar isi ----
+    var tocLinks = document.querySelectorAll('.toc a[href^="#"]');
+    if (tocLinks.length && 'IntersectionObserver' in window) {
+      var map = {};
+      tocLinks.forEach(function (l) { map[decodeURIComponent(l.getAttribute('href').slice(1))] = l; });
+      var obs = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting && map[e.target.id]) {
+            tocLinks.forEach(function (l) { l.classList.remove('active'); });
+            map[e.target.id].classList.add('active');
+          }
+        });
+      }, { rootMargin: '-80px 0px -70% 0px' });
+      content.querySelectorAll('h2[id], h3[id]').forEach(function (h) { obs.observe(h); });
+    }
   }
 
   // ---- pencarian ----

@@ -12,6 +12,8 @@ categories:
 tags: []
 description: Hello sobat bounty hunter.. Setelah memahami tentang apa itu XSS, kali ini saya ingin membahas mengenai cara membuat…
 wp_id: 2669
+authors:
+- dalpan
 ---
 
 [![](xss-a475e2.jpg)](xss-a475e2.jpg)

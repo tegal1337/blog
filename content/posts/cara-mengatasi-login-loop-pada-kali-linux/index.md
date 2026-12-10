@@ -15,6 +15,8 @@ cover:
   image: image-3.png
   alt: Cara Mengatasi Login Loop Pada Kali Linux
   relative: true
+authors:
+- lolic0d3
 ---
 
 [![](image-3.png)](image-3.png)

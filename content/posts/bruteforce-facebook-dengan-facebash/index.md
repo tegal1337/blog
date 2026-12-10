@@ -18,6 +18,8 @@ cover:
   image: scrot_2021-03-16-55_675x480.png
   alt: BruteForce Facebook Dengan Facebash
   relative: true
+authors:
+- aliakbar1337
 ---
 
 hallo teman teman ,kali ini saya akan memberikan sedikit tutorial mengenai bagaimana cara bruteforce akun facebook

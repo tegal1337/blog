@@ -14,6 +14,8 @@ cover:
   image: telnet.jpg
   alt: Tutorial Sniffing Telnet Dengan WireShark (Kali Linux)
   relative: true
+authors:
+- dalpan
 ---
 
 [![](telnet.jpg)](telnet.jpg)

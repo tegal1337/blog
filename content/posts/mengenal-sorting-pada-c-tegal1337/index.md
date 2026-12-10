@@ -10,6 +10,8 @@ categories:
 tags: []
 description: Sebelumnya kita sudah belajar tentang Pointer pada C++, Bagi anda yang belum membacanya, kalian bisa klik disini.sekarang kita…
 wp_id: 2667
+authors:
+- dalpan
 ---
 
 [![](MENGENAL-SORTING-PADA-C-2B-2B--7C-TEGAL1337-7fb0f6.png)](MENGENAL-SORTING-PADA-C-2B-2B--7C-TEGAL1337-7fb0f6.png)

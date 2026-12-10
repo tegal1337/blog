@@ -19,6 +19,8 @@ cover:
   image: Black-Modern-Cryptocurrency-Presentation.png
   alt: Hacking Risks in Android Content Providers
   relative: true
+authors:
+- dalpan
 ---
 
 (Content Providers) di Android adalah komponen yang mengelola akses ke sekumpulan data yang terstruktur. Mereka mengenkapsulasi data dan menyediakan antarmuka yang baik untuk aplikasi, menawarkan cara bagi aplikasi untuk berbagi data dengan aplikasi lain dan mengelola akses ke data mereka dengan aman. Dalam konteks keamanan, Content Providers di Android memainkan peran penting dalam memastikan bahwa data yang dikelola oleh aplikasi tetap aman dan hanya dapat diakses oleh entitas yang berwenang.

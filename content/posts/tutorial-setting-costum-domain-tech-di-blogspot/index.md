@@ -9,6 +9,8 @@ categories:
 tags: []
 description: Selamat malam sebelumnya.. dikarenakan banyak buyer ane yang minta di tuliskan tutorial bagaimana cara setting domain tech di…
 wp_id: 3972
+authors:
+- dalpan
 ---
 
 [![](tech-c89430.png)](tech-8a7d00.png)

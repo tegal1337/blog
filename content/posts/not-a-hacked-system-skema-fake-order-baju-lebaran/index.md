@@ -19,6 +19,8 @@ cover:
   image: image-generator-20.png
   alt: 'Not a Hacked System: Skema Fake Order Baju Lebaran'
   relative: true
+authors:
+- dalpan
 ---
 
 Setiap menjelang Ramadan, pola penipuan online hampir selalu mengalami eskalasi. Ini bukan asumsi spekulatif, melainkan siklus musiman yang konsisten berulang. Lonjakan permintaan pakaian muslim, diskon tematik Ramadan, dan urgensi membeli sebelum hari raya menciptakan lingkungan transaksi yang padat dan emosional. Dalam situasi seperti ini, banyak akun baru bermunculan, sebagian legitimate, sebagian oportunistik. Transaksi pun semakin sering dipindahkan ke kanal privat seperti WhatsApp dengan dalih “admin fast response” atau “proses lebih cepat”, yang pada praktiknya menghilangkan perlindungan platform seperti escrow, sistem dispute, dan transparansi publik. Di tengah euforia belanja tersebut, lahir skema yang secara teknis sederhana bahkan tidak membutuhkan kemampuan hacking namun secara psikologis dirancang dengan presisi tinggi untuk menurunkan kewaspadaan korban.

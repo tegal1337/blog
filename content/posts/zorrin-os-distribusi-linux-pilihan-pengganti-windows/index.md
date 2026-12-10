@@ -9,6 +9,8 @@ categories:
 tags: []
 description: Sekian lama sudah tidak pernah update artikel, kali ini saya memilih untuk membahas tentang distro Linux keturunan Ubuntu…
 wp_id: 2694
+authors:
+- dalpan
 ---
 
 Sekian lama sudah tidak pernah update artikel, kali ini saya memilih untuk membahas tentang distro Linux keturunan Ubuntu yakni Zorrin OS.

@@ -10,6 +10,8 @@ categories:
 tags: []
 description: Dikutip dari thehackernews, baru-baru ini official website of the Monero cryptocurrency project diretas hacker yang diam-diam telah mengganti…
 wp_id: 2670
+authors:
+- dalpan
 ---
 
 [![](Screenshot_2019-11-21-Monero-titles-downloads-42e24b.png)](Screenshot_2019-11-21-Monero-titles-downloads-42e24b.png)   

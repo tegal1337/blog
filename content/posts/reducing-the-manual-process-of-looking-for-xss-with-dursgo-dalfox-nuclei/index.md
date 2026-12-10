@@ -13,6 +13,8 @@ cover:
   image: 0_oyais5sd9htU2CQL.jpg
   alt: Reducing the manual process of looking for XSS with dursgo/dalfox/nuclei.
   relative: true
+authors:
+- hasyim
 ---
 
 Photo by [Catherine Heath](https://unsplash.com/@catherineheath?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)

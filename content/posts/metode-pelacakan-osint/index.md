@@ -15,6 +15,8 @@ cover:
   image: osint.png
   alt: Metode pelacakan OSINT
   relative: true
+authors:
+- vina21
 ---
 
 ### Pengertian OSINT

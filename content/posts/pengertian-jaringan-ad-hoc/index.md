@@ -13,6 +13,8 @@ cover:
   image: export-2B-252819-2529.png
   alt: Pengertian Jaringan Ad Hoc
   relative: true
+authors:
+- dalpan
 ---
 
 **Jaringan Ad** **hoc** adalah salah satu jenis jaringan Wireless Local Area Network (WLAN) yang terdiri dari sekumpulan node-node yang berkomunikasi satu sama lain secara langsung tanpa melibatkan node perantara seperti access point. Setiap node pada jaringan ad-hoc memiliki interface wireless. Node-node dalam jaringan ad hoc bersifat dinamis dan dapat berubah-ubah. Di dalam jaringan ad hoc setiap node bukan hanya berfungsi sebagai pengirim dan penerima informasi tetapi juga berfungsi sebagai pendukung jaringan tersebut seperti router. Karena itu jaringan ad hoc memerlukan routing protokol yang digunakan.

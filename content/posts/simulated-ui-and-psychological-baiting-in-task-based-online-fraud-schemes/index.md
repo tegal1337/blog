@@ -17,6 +17,8 @@ cover:
   image: Money-Game.jpg
   alt: Simulated UI and Psychological Baiting dalam Skema Penipuan Berbasis “Task-Based”
   relative: true
+authors:
+- dalpan
 ---
 
 > *“Modus boleh berganti, tapi pola manipulasi sosial tetap sama: menjebak korban lewat iming-iming pekerjaan, keuntungan cepat, dan ilusi kredibilitas.”*

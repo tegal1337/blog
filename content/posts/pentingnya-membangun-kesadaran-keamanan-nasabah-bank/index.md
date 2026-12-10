@@ -18,6 +18,8 @@ cover:
   image: Security-Awareness.png
   alt: Pentingnya Membangun Kesadaran Keamanan Nasabah Bank
   relative: true
+authors:
+- dalpan
 ---
 
 **Pentingnya Membangun Kesadaran Keamanan Nasabah Bank, Lindungi Diri Dari Serangan Siber** – Beberapa waktu ini sering terjadi kejahatan siber seperti penipuan online dan kebocoran data (databreach) yang sedang sangat mengkhawatirkan. Tidak sedikit juga korban dari kasus ini, baik di kalangan atas, menengah, dan kalangan bawah ikut menjadi korbanya. Lantas apa yang harus kita lakukan agar dapat menghindari **serangan Siber.**

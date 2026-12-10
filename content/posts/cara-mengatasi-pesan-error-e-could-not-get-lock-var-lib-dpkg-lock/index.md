@@ -9,6 +9,8 @@ categories:
 tags: []
 description: Selamat sore… kali ini saya akan menulis tentang pengalaman saya di dunia perlinux’an, yapss pesan error yang sering…
 wp_id: 3973
+authors:
+- dalpan
 ---
 
 Selamat sore… kali ini saya akan menulis tentang pengalaman saya di dunia perlinux’an, yapss pesan error yang sering terjadi di terminal, bagi kalangan user linux seperti kita yang masih baru problem ini cukup merepotkan bahkan kadang membuat kita bingung.

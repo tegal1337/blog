@@ -17,6 +17,8 @@ cover:
   image: logo.png
   alt: Apa Itu Privilege Escalation Dan Bagaimana Contoh Serangannya?
   relative: true
+authors:
+- aliakbar1337
 ---
 
 bicara tentang hak akses,ada sebuah celah keamanan yang bernama privilege escalation

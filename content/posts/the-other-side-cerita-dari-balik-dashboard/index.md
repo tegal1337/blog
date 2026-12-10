@@ -18,6 +18,8 @@ cover:
   image: soc.png
   alt: 'The Other Side: Cerita dari Balik Dashboard'
   relative: true
+authors:
+- kuray
 ---
 
 Kebanyakan obrolan soal security selalu berputar di hal yang sama, eksploitasi, bypass, recon. Nggak ada yang salah dengan itu. Tapi ada sisi lain yang sama menariknya, dan jarang banget ditulis dari pengalaman langsung.

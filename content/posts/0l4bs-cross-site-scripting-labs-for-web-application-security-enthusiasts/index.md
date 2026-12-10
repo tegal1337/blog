@@ -13,6 +13,8 @@ cover:
   image: xl4bs-2B-25281-2529.png
   alt: 0l4bs | Cross-site scripting labs for web application security enthusiasts
   relative: true
+authors:
+- dalpan
 ---
 
 XSS (Cross Site Scripting) adalah salah satu jenis serangan yang sangat umum terjadi di web-web manapun, bahkan sekelas Google, Yahoo, Facebook, Etc. jika kita lihat laporan bug didalamnya, kita akan menemukan banyak sekali laporan tentang XSS ini.

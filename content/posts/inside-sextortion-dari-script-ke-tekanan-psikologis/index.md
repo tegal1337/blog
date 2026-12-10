@@ -16,6 +16,8 @@ cover:
   image: image-generator-21.png
   alt: 'Inside Sextortion: Dari Script ke Tekanan Psikologis'
   relative: true
+authors:
+- dalpan
 ---
 
 Pada artikel sebelumnya, saya membahas bagaimana jalur [rekrutmen kerja palsu](/sextortion-lewat-jalur-loker-anatomy-of-a-digital-trap/) digunakan sebagai pintu masuk manipulasi psikologis korban hingga berujung pada pemerasan digital. Model tersebut menunjukkan bahwa social engineering modern tidak lagi sekadar tipu daya sederhana, tetapi dirancang sebagai proses bertahap dengan tujuan monetisasi korban.

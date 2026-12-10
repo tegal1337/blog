@@ -16,6 +16,8 @@ cover:
   image: cybersanta.png
   alt: '[WEB] Cyber Santa is Coming to Town – HackTheBox CTF'
   relative: true
+authors:
+- fariqfgi
 ---
 
 Halo semua, kemarin saya baru saja mengikuti event CTF yang diselenggarakan oleh Hack The Box dengan nama event Cyber Santa is Coming to Town. Berikut merupakan writeup dari soal yang saya kerjakan untuk kategori web.

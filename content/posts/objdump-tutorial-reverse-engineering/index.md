@@ -15,6 +15,8 @@ cover:
   image: obj.png
   alt: Objdump Tutorial – Reverse Engineering
   relative: true
+authors:
+- lolic0d3
 ---
 
 [![](obj.png)](obj.png)

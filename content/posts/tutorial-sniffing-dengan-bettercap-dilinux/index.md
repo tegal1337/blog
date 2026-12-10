@@ -18,6 +18,8 @@ cover:
   image: bettercap.jpg
   alt: Tutorial Sniffing Dengan Bettercap Dilinux
   relative: true
+authors:
+- aliakbar1337
 ---
 
 Sebelum itu akan saya jelaskan dulu apa itu sniffing,arp spoofing dan apa itu bettercap?

@@ -1,5 +1,5 @@
 {{- range .GroupByDate "2006" }}
-<h2 class="year">{{ .Key }}</h2>
+<h2 class="year" id="y{{ .Key }}">{{ .Key }}</h2>
 <ol class="log">
   {{- range .Pages }}{{ partial "logitem.html" . }}{{ end }}
 </ol>

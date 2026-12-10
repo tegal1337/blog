@@ -19,6 +19,8 @@ cover:
   image: Blue-Futuristic-Technology-Presentation.png
   alt: Dumping Android Application Memory
   relative: true
+authors:
+- dalpan
 ---
 
 “Dumping Android Application Memory” mengacu pada proses ekstraksi atau pengambilan data yang tersimpan dalam memori sebuah aplikasi Android. Ketika sebuah aplikasi dijalankan, data penting seperti variabel, objek, dan struktur data lainnya disimpan dalam memori untuk digunakan selama proses eksekusi aplikasi. Dumping memory memungkinkan peneliti keamanan atau pengembang untuk mengakses dan menganalisis data yang disimpan dalam memori aplikasi tersebut.

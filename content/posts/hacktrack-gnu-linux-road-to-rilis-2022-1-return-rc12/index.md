@@ -17,6 +17,8 @@ cover:
   image: Hacktrack-Linux-Desktop.jpg
   alt: Hack|Track GNU/Linux [ROAD TO RILIS 2022.1 Return] RC12
   relative: true
+authors:
+- dalpan
 ---
 
 **&lt;&lt;Hack|Track GNU/Linux “return of dreams come true”**  

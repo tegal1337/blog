@@ -3,6 +3,6 @@
   <div>
     <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
     <p>{{ .Description | default .Summary | plainify | htmlUnescape | truncate 160 }}</p>
-    <div class="meta"><span>{{ .Params.author }}</span>{{ range .GetTerms "categories" }}<a class="tag" href="{{ .RelPermalink }}">{{ .Title | urlize }}</a>{{ end }}</div>
+    <div class="meta">{{ with .GetTerms "authors" }}{{ with index . 0 }}<a href="{{ .RelPermalink }}" style="color:var(--dim)">{{ .Title }}</a>{{ end }}{{ end }}{{ range .GetTerms "categories" }}<a class="tag" href="{{ .RelPermalink }}">{{ .Title | urlize }}</a>{{ end }}</div>
   </div>
 </li>

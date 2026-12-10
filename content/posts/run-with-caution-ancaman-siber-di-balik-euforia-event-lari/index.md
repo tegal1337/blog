@@ -15,6 +15,8 @@ cover:
   image: 0_ZW-IfJfOxei0O0xK.jpg
   alt: 'Run with Caution: Ancaman Siber di Balik Euforia Event Lari'
   relative: true
+authors:
+- hasyim
 ---
 
 Photo by [Cecep Rahmat](https://unsplash.com/@cecepr?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)

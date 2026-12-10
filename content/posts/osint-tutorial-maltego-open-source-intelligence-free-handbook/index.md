@@ -15,6 +15,8 @@ cover:
   image: result.png
   alt: OSINT Tutorial Maltego -Open Source Intelligence Free Handbook
   relative: true
+authors:
+- vina21
 ---
 
 # Open Source Intelligence Dengan Maltego Tool

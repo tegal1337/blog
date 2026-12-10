@@ -13,6 +13,8 @@ cover:
   image: export-2B-252829-2529.png
   alt: Tutorial Mengalihkan (Redirect) Url Otomatis Ke Blog Yang Kita Inginkan
   relative: true
+authors:
+- dalpan
 ---
 
 Untuk sekian lamanya admin tak pernak nge post lagi, kali ini saya akan menjelaskan bagaimana cara mengalihkan otomatis url blog ke blog kita inginkan.  

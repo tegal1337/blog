@@ -13,6 +13,8 @@ cover:
   image: tech-domains-logo-1.png
   alt: Addon Domain .Tech Di cPanel
   relative: true
+authors:
+- dalpan
 ---
 
 [![](tech-domains-logo-1.png)](tech-domains-logo-1.png)

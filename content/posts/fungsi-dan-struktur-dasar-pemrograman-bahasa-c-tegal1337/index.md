@@ -9,6 +9,8 @@ categories:
 tags: []
 description: Bahasa pemrograman Bahasa C atau C language Programming pada awalnya dikembangkan untuk digunakan pada system operasi Unix dan…
 wp_id: 2685
+authors:
+- dalpan
 ---
 
 [![](Fungsi-dan-Struktur-Dasar-C-2B-2B-b81ee0.png)](Fungsi-dan-Struktur-Dasar-C-2B-2B-b81ee0.png)

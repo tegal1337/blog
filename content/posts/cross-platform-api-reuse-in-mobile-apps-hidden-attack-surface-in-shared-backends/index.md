@@ -18,6 +18,8 @@ cover:
   image: 59eb7642-3401-4220-8e36-130525edbf49.png
   alt: 'Cross-Platform API Reuse in Mobile Apps: Hidden Attack Surface in Shared Backends'
   relative: true
+authors:
+- dalpan
 ---
 
 ## Pendahuluan

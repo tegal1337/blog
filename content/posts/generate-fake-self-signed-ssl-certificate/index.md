@@ -14,6 +14,8 @@ cover:
   image: scrot_2021-03-16-27_727x471.png
   alt: Generate Fake Self-Signed SSL Certificate
   relative: true
+authors:
+- aliakbar1337
 ---
 
 halo temen temen kali ini gua bakal jelasin gimana sih cara generate ssl certificate

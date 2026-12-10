@@ -14,6 +14,8 @@ cover:
   image: wp-1.png
   alt: Install WordPress Di cPanel Hosting
   relative: true
+authors:
+- dalpan
 ---
 
 [![](wp-1.png)](wp-1.png)

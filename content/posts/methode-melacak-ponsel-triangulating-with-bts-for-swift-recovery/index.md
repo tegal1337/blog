@@ -17,6 +17,8 @@ cover:
   image: giadungnhaviet_GSM-cell-based-location-Mobile-device-applying-the-triangulation-.jpg
   alt: Metode Melacak Ponsel | Triangulating with BTS for Swift Recovery
   relative: true
+authors:
+- dalpan
 ---
 
 Artikel ini saya tuliskan dikarenakan keresahan saya selama ini yang notabene dikenal masyarakat umum seorang yang ahli dibidang komputer, selalu ditanya mengenai ataupun diminta (apakah bisa) melakukan pelacakan terhadap ponsel yang hilang, dicuri, dsb,.

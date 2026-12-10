@@ -15,6 +15,8 @@ cover:
   image: legion-2Btegal1337.png
   alt: Legion Tutorial – Information Gathering (Kali Linux)
   relative: true
+authors:
+- lolic0d3
 ---
 
 [![](legion-2Btegal1337.png)](legion-2Btegal1337.png)

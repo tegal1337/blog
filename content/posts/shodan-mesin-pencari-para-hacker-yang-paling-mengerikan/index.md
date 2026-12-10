@@ -9,6 +9,8 @@ categories:
 tags: []
 description: Shodan merupakan mesin pencari (Search Engine) yang memungkinkan pengguna menemukan devices/perangkat komputer tertentu seperti webcam,router,server dan sebagainya yang…
 wp_id: 2695
+authors:
+- dalpan
 ---
 
 [![](Screenshot_2019-10-27-Shodan-70277a.png)](Screenshot_2019-10-27-Shodan-70277a.png)

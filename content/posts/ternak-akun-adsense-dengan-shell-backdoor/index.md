@@ -11,6 +11,8 @@ categories:
 tags: []
 description: Untuk kali ini saya tidak akan menjelaskan mengenai apa itu Adsense, karena sudah di jelaskan di artikel sebelumnya.…
 wp_id: 2696
+authors:
+- dalpan
 ---
 
 Untuk kali ini saya tidak akan menjelaskan mengenai apa itu Adsense, karena sudah di jelaskan di artikel sebelumnya. So disini saya akan menjelaskan bagaimana cara memperoleh sebuah bahkan sampai puluhan akun adsense dengan cara ilegal menggunakan website orang lain.

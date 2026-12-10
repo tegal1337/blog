@@ -9,6 +9,8 @@ categories:
 tags: []
 description: Adalah tools penetration yang di kembangkan oleh UltimateHackers untuk para Bruteforcer dengan gabungan antara list admin dan password…
 wp_id: 2699
+authors:
+- dalpan
 ---
 
 Adalah tools penetration yang di kembangkan oleh UltimateHackers untuk para Bruteforcer dengan gabungan antara list admin dan password sekaligus. Tools ini begitu modern karena kita dapat melakukan serangan otomatis dengan double list sekaligus.

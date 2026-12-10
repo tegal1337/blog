@@ -16,6 +16,8 @@ cover:
   image: Screenshot_3.png
   alt: '[BUG BOUNTY] Escalation SSRF to RCE'
   relative: true
+authors:
+- dalpan
 ---
 
 Hallo bug hunterr ! Pada tulisan pertama saya di tahun 2023 kali ini saya ingin membahas bagaimana cara mendapatkan $1000 pertama ditahun ini dari sebuah kerentanan yang awalnya sebatas *informative*menjadi *critical severity*yaitu dengan meng-eskalasi kerentanan SSRF (yang kalo di Google kerentanan ini dianggap fitur) menjadi RCE yang dapat menghancurkan sebuah system.

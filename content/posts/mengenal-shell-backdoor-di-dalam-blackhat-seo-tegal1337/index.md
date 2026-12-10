@@ -10,6 +10,8 @@ categories:
 tags: []
 description: Selamat malam semua.. pada kesempatan kali ini saya ingin membahas mengenai salah satu kegiatan para pemain underground dalam…
 wp_id: 2666
+authors:
+- dalpan
 ---
 
 [![](BLACKHAT-SEO-SHELL-BACDOOR-f76012.png)](BLACKHAT-SEO-SHELL-BACDOOR-f76012.png)

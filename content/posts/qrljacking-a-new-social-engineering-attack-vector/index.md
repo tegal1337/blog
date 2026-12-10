@@ -12,6 +12,8 @@ categories:
 tags: []
 description: QRLJacking atau Quick Response Code Login Jacking adalah vektor serangan simple social engineering yang mampu membajak sesi (Session…
 wp_id: 2692
+authors:
+- dalpan
 ---
 
 QRLJacking atau Quick Response Code Login Jacking adalah vektor serangan simple social engineering yang mampu membajak sesi (Session Hijacking) yang mempengaruhi semua aplikasi yang mengandalkan fitur “Login with QR Code” sebagai cara aman untuk login ke akun. Singkatnya, target/korban memindai QR Code si attacker.

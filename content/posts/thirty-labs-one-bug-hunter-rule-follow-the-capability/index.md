@@ -13,6 +13,8 @@ cover:
   image: hackbotttt.png
   alt: 'Thirty Labs, One Bug-Hunter Rule: Follow the Capability'
   relative: true
+authors:
+- hasyim
 ---
 
 What do you do when a challenge tells you the vulnerability class, but the endpoint that returns the flag is not obvious?

@@ -16,6 +16,8 @@ cover:
   image: image-generator-2.png
   alt: 'The Ethics of Frustration: Ketika Responsible Disclosure Berhadapan dengan Birokrasi'
   relative: true
+authors:
+- dalpan
 ---
 
 Tidak ada yang lebih paradoks daripada menjadi peneliti keamanan independen yang taat etika tapi justru harus berhadapan dengan sistem yang lamban, defensif, dan birokratis.

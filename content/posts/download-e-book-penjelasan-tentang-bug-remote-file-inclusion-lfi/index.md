@@ -13,6 +13,8 @@ categories:
 tags: []
 description: Penjelasan Sedikit Mengenai Remote file inclusion (RFI). Penyertaan file jarak jauh (RFI) merupakan suatu jenis serangan hacker (serangan…
 wp_id: 2689
+authors:
+- dalpan
 ---
 
 Penjelasan Sedikit Mengenai Remote file inclusion (RFI).

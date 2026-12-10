@@ -11,6 +11,8 @@ categories:
 tags: []
 description: Oit lurrr.. apa kabar ? Pada pembahasan kali ini saya tidak akan membahas mengenai web atau programming dulu,…
 wp_id: 2677
+authors:
+- dalpan
 ---
 
 Oit lurrr.. apa kabar ? Pada pembahasan kali ini saya tidak akan membahas mengenai web atau [programming](https://www.tegal-1337.com/2019/08/atribut-pemrograman-bahasa-c.html) dulu, namun mengenai Jaringan Komputer yang juga termasuk mata kuliah saya. Langsung saja ke pembahasan.

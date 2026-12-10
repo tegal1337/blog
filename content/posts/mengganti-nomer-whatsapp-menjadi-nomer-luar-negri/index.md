@@ -14,6 +14,8 @@ cover:
   image: download-1.png
   alt: Mengganti Nomer WhatsApp Menjadi Nomer Luar Negri
   relative: true
+authors:
+- dalpan
 ---
 
 [![](download-1.png)](download-1.png)

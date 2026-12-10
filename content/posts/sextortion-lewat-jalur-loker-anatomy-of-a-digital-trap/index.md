@@ -18,6 +18,8 @@ cover:
   image: Sexual-Harassement.jpg
   alt: 'Sextortion Lewat Jalur Loker: Anatomy of a Digital Trap'
   relative: true
+authors:
+- dalpan
 ---
 
 Di dunia yang kian terhubung secara digital, manipulasi psikologis berkembang menjadi bentuk serangan yang lebih halus dan sulit terdeteksi. Di luar ranah malware dan ransomware, ada skema yang mengeksploitasi sisi paling personal manusia—seksualitas dan kebutuhan ekonomi. Salah satu bentuk serangan yang kian marak, namun minim sorotan serius, adalah **sextortion berbasis lowongan kerja palsu.**

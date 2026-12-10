@@ -15,6 +15,8 @@ cover:
   image: 628.jpg
   alt: 'Belajar MySQL : Membuat Auto Generator PIN menggunakan Trigger'
   relative: true
+authors:
+- dalpan
 ---
 
 [![](628.jpg)](https://www.freepik.com/vectors/abstract)

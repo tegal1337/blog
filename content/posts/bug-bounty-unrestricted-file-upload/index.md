@@ -20,6 +20,8 @@ cover:
   image: Unrestricted-File-Upload-Tegalsec.png
   alt: '[BUG BOUNTY] Unrestricted File Upload Vulnerability'
   relative: true
+authors:
+- dalpan
 ---
 
 **Unrestricted File Upload** – Karena pada zaman sekarang kerentanan bukan hanya sekedar SQL Injection, XSS, dan lain-lain apalagi kebanyakan orang berfikir bahwa: dengan Firewall saja sudah aman, tentunya harus diperiksa sedetail mungkin salah satunya dengan cara memperhatikan pada fitur File Upload ini.

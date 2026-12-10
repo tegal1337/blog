@@ -14,6 +14,8 @@ cover:
   image: Add-2Badmin-2Buser-2Bwithout-2Blogin-2Bwordpress.jpg
   alt: WordPress Add Admin without Login (Shell Backdoor)
   relative: true
+authors:
+- dalpan
 ---
 
 [![](Add-2Badmin-2Buser-2Bwithout-2Blogin-2Bwordpress.jpg)](Add-2Badmin-2Buser-2Bwithout-2Blogin-2Bwordpress.jpg)

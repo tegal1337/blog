@@ -17,6 +17,8 @@ cover:
   image: ChatGPT-Image-30-Sep-2025-22.37.38.png
   alt: Persistent Threats from Persistent Secrets
   relative: true
+authors:
+- dalpan
 ---
 
 **Pendahuluan: Sebuah Masalah yang Tidak Kunjung Usai**

@@ -13,6 +13,8 @@ cover:
   image: export-2B-252825-2529.png
   alt: '[Python] Gord1Ghost Mail Boomber'
   relative: true
+authors:
+- dalpan
 ---
 
 [![](export-2B-252825-2529.png)](export-2B-252825-2529.png)

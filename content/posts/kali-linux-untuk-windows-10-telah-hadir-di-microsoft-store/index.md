@@ -9,6 +9,8 @@ categories:
 tags: []
 description: Kabar gembira bagi kalangan user windows.. Sekarang kali linux telah hadir pada Windows 10 yang telah tersedia di…
 wp_id: 3969
+authors:
+- dalpan
 ---
 
 Kabar gembira bagi kalangan user windows.. Sekarang kali linux telah hadir pada Windows 10 yang telah tersedia di Microsoft Store

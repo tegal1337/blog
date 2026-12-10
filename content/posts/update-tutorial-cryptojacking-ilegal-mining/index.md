@@ -12,6 +12,8 @@ categories:
 tags: []
 description: Pada kesempatan kali ini saya akan menuliskan bagaimana cara seseorang menambang sebuah mata uang kripto (cryptocurrency) pada device…
 wp_id: 2686
+authors:
+- dalpan
 ---
 
 [![](tutorial-cryptojacking-tegal1337-0ad416.png)](tutorial-cryptojacking-tegal1337-0ad416.png)

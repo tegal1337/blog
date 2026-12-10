@@ -11,6 +11,8 @@ categories:
 tags: []
 description: Perintah Dasar Pada Terminal Linux kali ini gua bakalan share apa aja sh perintah pada terminal linux,ini cuma…
 wp_id: 2662
+authors:
+- lolic0d3
 ---
 
 **Perintah Dasar Pada Terminal Linux**

@@ -14,6 +14,8 @@ cover:
   image: Screenshot_2020-10-19_23-12-11.png
   alt: WIFI HACKING | Membobol Jaringan Wifi Secara Otomatis Menggunakan Wifite
   relative: true
+authors:
+- dalpan
 ---
 
 [![](Screenshot_2020-10-19_23-12-11.png)](Screenshot_2020-10-19_23-12-11.png)

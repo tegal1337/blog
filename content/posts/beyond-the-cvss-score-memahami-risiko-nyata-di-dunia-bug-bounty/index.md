@@ -18,6 +18,8 @@ cover:
   image: output.jpg
   alt: 'Beyond the CVSS Score: Memahami Risiko Nyata di Dunia Bug Bounty'
   relative: true
+authors:
+- dalpan
 ---
 
 *Nilai, dinamika, dan cara memaksimalkan kolaborasi antara peneliti dan vendor*

@@ -16,6 +16,8 @@ cover:
   image: kks-2Btni-ad-2B2020.png
   alt: WriteUp Forensic KKS TNI-AD | CTF 2020 Kategori (Umum)
   relative: true
+authors:
+- dalpan
 ---
 
 [![](kks-2Btni-ad-2B2020.png)](kks-2Btni-ad-2B2020.png)Selamat malam temen-temen semua, kali ini saya ingin menyempatkan menulis sebuah writeup saat mengikuti kompetisi CTF tingkat nasional yang diselenggarakan oleh Pusat Sandi dan Siber TNI Angkatan Darat (Pussansiad). Sebelumnya saya meminta maaf jika nanti tulisan saya ini berantakan dan sulit untuk dipahami.

@@ -15,6 +15,8 @@ cover:
   image: dmutry.png
   alt: Dmitry Tutorial – Information Gathering (Kali Linux)
   relative: true
+authors:
+- lolic0d3
 ---
 
 [![](dmutry.png)](dmutry.png)

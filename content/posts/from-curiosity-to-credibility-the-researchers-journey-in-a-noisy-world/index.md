@@ -17,6 +17,8 @@ cover:
   image: image-generator.png
   alt: 'From Curiosity to Credibility: Perjalanan Peneliti di Dunia yang Berisik'
   relative: true
+authors:
+- dalpan
 ---
 
 Setelah menulis [*Hunting as a Craft*](/hunting-as-a-craft-membangun-rasa-ingin-tahu-seorang-pentester/), saya sadar kalau rasa ingin tahu hanyalah titik awal.  

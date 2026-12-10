@@ -11,6 +11,8 @@ categories:
 tags: []
 description: SQL Injection merupakan salah teknik eksploitasi web yang cukup membahayakan dan sudah terbilang teknik yang sudah lama ada,…
 wp_id: 2691
+authors:
+- dalpan
 ---
 
 [![](https://www.indusface.com/wp-content/uploads/2020/03/how-to-prevent-blind-sql-injection.png)](https://www.indusface.com/wp-content/uploads/2020/03/how-to-prevent-blind-sql-injection.png)

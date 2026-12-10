@@ -17,6 +17,8 @@ cover:
   image: Blue-And-White-Modern-Website-Development-Service-Facebook-Ad.png
   alt: 'Mobile Hacking Lab – Food Store: Local SQL Injection'
   relative: true
+authors:
+- dalpan
 ---
 
 [Lab *Food Store*](https://www.mobilehackinglab.com/course/lab-food-store) mengandung kerentanan SQL Injection pada fungsi pendaftaran (`addUser`) yang menulis ke SQLite lokal. Aplikasi membentuk `INSERT` SQL dengan *string concatenation* tanpa binding membuka peluang untuk menyisipkan value `isPro = 1` lewat field `username`. Pada writeup ini saya jelaskan analisis teknis, payload yang berhasil, langkah reproducible, metode verifikasi menggunakan `adb exec-out` + SQLite Viewer, dan bukti hasil eksploitasi.

@@ -13,6 +13,8 @@ cover:
   image: 27721067_1439693716157727_457680624_n-1.png
   alt: Cara Menjalankan File PHP Dengan XAMPP Di Windows
   relative: true
+authors:
+- dalpan
 ---
 
 Oke kali ini saya akan memberi sedikit tutorial yang bisa dibilang simple untuk menjalankan file PHP dengan XAMPP di windows.  

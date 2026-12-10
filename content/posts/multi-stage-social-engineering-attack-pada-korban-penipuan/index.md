@@ -17,6 +17,8 @@ cover:
   image: fake-cop_WEB.jpg
   alt: Multi-Stage Social Engineering Attack pada Korban Penipuan
   relative: true
+authors:
+- dalpan
 ---
 
 ### **Pendahuluan**

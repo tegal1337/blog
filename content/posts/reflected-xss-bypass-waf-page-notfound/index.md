@@ -19,6 +19,8 @@ cover:
   image: 1_qkcipfTnJQOUWhkYG4I4SA.png
   alt: Reflected XSS bypass WAF & Page notfound
   relative: true
+authors:
+- hasyim
 ---
 
 It was hard for me to finally bypass this.

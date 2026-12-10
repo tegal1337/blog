@@ -9,6 +9,8 @@ categories:
 tags: []
 description: Features 1-Basic Gui2-Speed Scan3-Custom Services4-User Control5-Error Control6-Useful parametersAnd More. Installation Modules$ Pyqt4$ Nmap Requirements(Third) [+]xsltproc Download Disini
 wp_id: 3968
+authors:
+- dalpan
 ---
 
 [![](at-a7b107.png)](at-8fb63d.png)

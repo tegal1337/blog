@@ -10,6 +10,8 @@ categories:
 tags: []
 description: Introduction & Basic Concepts of Linux Apa itu Linux? Sistem operasi open source Linux, atau Linux OS, yang…
 wp_id: 2663
+authors:
+- lolic0d3
 ---
 
 **Introduction & Basic Concepts of Linux**

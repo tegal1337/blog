@@ -18,6 +18,8 @@ cover:
   image: prabowo-trump.jpg
   alt: 'Post-Sovereign Data: Ketika Data WNI Tunduk ke Hukum AS'
   relative: true
+authors:
+- dalpan
 ---
 
 ## **Pendahuluan: Di Balik Lemahnya Batas Data Nasional**

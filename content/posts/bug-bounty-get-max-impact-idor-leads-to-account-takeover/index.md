@@ -20,6 +20,8 @@ cover:
   image: Thumbnail-Youtube-Wisata-Putih-1.png
   alt: '[BUG BOUNTY] get max impact, IDOR Leads to Account Takeover'
   relative: true
+authors:
+- hasyim
 ---
 
 Hello hunter,  

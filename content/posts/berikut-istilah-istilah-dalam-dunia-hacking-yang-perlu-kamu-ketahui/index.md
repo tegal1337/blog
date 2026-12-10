@@ -12,6 +12,8 @@ categories:
 tags: []
 description: 'Berikut Istilah-Istilah dalam Dunia Hacking yang PerluKamu Ketahui : 1). Bug-> Kesalahan pada pemrograman yang menyebabkan sistem dapat…'
 wp_id: 2690
+authors:
+- dalpan
 ---
 
 Berikut Istilah-Istilah dalam Dunia Hacking yang Perlu  

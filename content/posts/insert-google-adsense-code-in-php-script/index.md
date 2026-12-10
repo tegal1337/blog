@@ -10,6 +10,8 @@ categories:
 tags: []
 description: Berbicara mengenai adsense, Adsense adalah program kerjasama periklanan melalui media Internet yang diselenggarakan oleh…
 wp_id: 2698
+authors:
+- dalpan
 ---
 
 Berbicara mengenai adsense, **Adsense** adalah program kerjasama **periklanan** melalui media Internet yang diselenggarakan oleh **Google**. Melalui program periklanan AdSense, pemilik situs web atau blog yang telah mendaftar dan disetujui keanggotaannya diperbolehkan memasang unit iklan yang bentuk dan materinya telah ditentukan oleh Google di halaman web mereka. Pemilik situs web atau blog akan mendapatkan pemasukan berupa pembagian keuntungan dari Google untuk setiap iklan yang diklik oleh pengunjung situs, yang dikenal sebagai sistem **pay per click (ppc)** atau bayar per klik.

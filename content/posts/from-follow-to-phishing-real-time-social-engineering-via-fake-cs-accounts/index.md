@@ -16,6 +16,8 @@ cover:
   image: 3808762-scaled-1.jpg
   alt: 'From Follow to Phishing: Real-Time Social Engineering via Fake CS Accounts'
   relative: true
+authors:
+- dalpan
 ---
 
 ### Prolog: Sebuah Interaksi Biasa yang Berujung Ancaman

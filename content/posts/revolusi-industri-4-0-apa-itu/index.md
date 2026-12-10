@@ -15,6 +15,8 @@ cover:
   image: 4.0.jpg
   alt: Revolusi Industri 4.0 Apa Itu?
   relative: true
+authors:
+- aliakbar1337
 ---
 
 Halo teman teman kembali lagi bersama saya,pernah ga sih kalian denger kata revolusi industri 4.0?  

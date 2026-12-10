@@ -18,6 +18,8 @@ cover:
   image: Blue-Futuristic-Cyber-Security-Presentation.png
   alt: Exposing Android WebView Security Risks
   relative: true
+authors:
+- dalpan
 ---
 
 WebView adalah komponen dalam pengembangan perangkat lunak yang memungkinkan aplikasi untuk menampilkan konten web dalam aplikasi. Ini memungkinkan pengembang untuk mengintegrasikan bagian dari situs web ke dalam aplikasi mobile mereka, memberikan pengguna pengalaman yang lebih mulus dan terintegrasi. WebView biasanya digunakan dalam pengembangan aplikasi Android dan iOS.

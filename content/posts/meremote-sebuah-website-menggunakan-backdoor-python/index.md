@@ -12,6 +12,8 @@ categories:
 tags: []
 description: Malam lurr… udah lama nih ga nulis tutorial di blog dikarenakan sibuk kuliah hehe. Pada kesempatan kali ini…
 wp_id: 2661
+authors:
+- dalpan
 ---
 
 [![](Remote-Website-Menggunakan-Python--28Shelly-29-b93a1b.png)](Remote-Website-Menggunakan-Python--28Shelly-29-b93a1b.png)

@@ -10,6 +10,8 @@ categories:
 tags: []
 description: Google adalah database yang sangat besar dari situs web yang diindeks didalamnya, Maka dari itu dalam hal pencarian…
 wp_id: 2674
+authors:
+- dalpan
 ---
 
 Google adalah database yang sangat besar dari situs web yang diindeks didalamnya, Maka dari itu dalam hal pencarian biasanya Google tidak menampilkan hasil pencarian yang kita cari. Algoritma di balik pencarian Google dapat menyebabkan banyak hasil yang tidak relevan. Namun, dengan bantuan Operator ini, kita dapat lebih mudah saat mencari informasi yang sensitif terhadap waktu atau yang sulit ditemukan.

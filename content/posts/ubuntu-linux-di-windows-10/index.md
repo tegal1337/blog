@@ -9,6 +9,8 @@ categories:
 tags: []
 description: Sebenarnya berita ini telah lama ada dan sudah di bahas di berbagai tempat, namun sama halnya technlogy siapa…
 wp_id: 3965
+authors:
+- dalpan
 ---
 
 Sebenarnya berita ini telah lama ada dan sudah di bahas di berbagai tempat, namun sama halnya technlogy siapa yang menyangka banyak orang yang belum mengetahuinya.

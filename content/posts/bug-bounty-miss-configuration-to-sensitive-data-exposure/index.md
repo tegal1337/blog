@@ -17,6 +17,8 @@ cover:
   image: sesitive-data-exposure-tegalsec.png
   alt: '[BUG BOUNTY] Security Misconfiguration to Sensitive Data Exposure'
   relative: true
+authors:
+- dalpan
 ---
 
 Hallo lurr… lama ngga nulis sekalinya nulis ngga lama keknya ini, kali ini saya ingin menuliskan tentang bug bounty hunting yang saya lakukan dikala senggang (sok sibuk) padahal pengangguran. Celah yang saya temukan ini berjudul “*Security Misconfiguration to Sensitive Data Exposur*e” pada  sebuah website **redacted.com** (maaf ngga mau nyebut merek, katanya melanggar etika nanti). Intinya pada web perusahaan pemesanan tiket dan penginapan secara daring melalui situs web serta ponsel pintar menahan uang konsumen (refund) selama berbulan-bulan.(kutipan wikipedia)

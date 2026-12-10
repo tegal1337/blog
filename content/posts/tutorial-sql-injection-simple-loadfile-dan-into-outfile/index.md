@@ -13,6 +13,8 @@ cover:
   image: sqli-1.jpg
   alt: Tutorial SQL Injection Simple LoadFile Dan Into OutFile
   relative: true
+authors:
+- dalpan
 ---
 
 Sesuai judul di atas kali ini saya akan share tutorial SQL Injection Simple load file dan Into Out File Jika anda tahu (basic) MySQL Injection, anda bisa membaca tutorial ini …

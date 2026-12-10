@@ -13,6 +13,8 @@ cover:
   image: Google-Adsense-1.jpg
   alt: Ternak Adsense ? Dari Hobi Menjadi Investasi
   relative: true
+authors:
+- dalpan
 ---
 
 Pada artikel sebelumnya yang membahas bagaimana agar cepat di terima oleh [***Google Adsense***](http://www.gooblog.ga/2018/03/bagaimana-cara-kerja-google-adsense-dan.html)**.** Kali ini saya akan membahas bagaimana agar cepat mendapatkan pundi-pundi rupiah dari Google Adsense tanpa menunggu penghasilan dari iklan, Jika kalian blogger yang memiliki trafic blog yang rendah mungkin akan menunggu waktu yang lama untuk mengumpulkan pundi-pundi saldo di akun Google Adsense kalian. Bahkan kebanyakan mungkin sampai putus di tengah jalan karena menunggu surat dari Google yang sekian lama tak datang-datang.

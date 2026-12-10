@@ -15,6 +15,8 @@ cover:
   image: phising.jpg
   alt: Apa itu phishing? Bagaimana cara menghindarinya?
   relative: true
+authors:
+- vina21
 ---
 
 ![Phising attack](fingerprint-979598_1280.jpg)

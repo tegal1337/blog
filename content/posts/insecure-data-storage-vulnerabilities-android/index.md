@@ -20,6 +20,8 @@ cover:
   image: Blue-and-Pink-Grainy-Gradient-Dreamy-Futuristic-Modern-Mobile-App-Presentation.png
   alt: Insecure Data Storage Vulnerabilities – Android
   relative: true
+authors:
+- dalpan
 ---
 
 Insecure Data Storage atau Penyimpanan Data yang Tidak Aman adalah salah satu masalah keamanan yang sering ditemukan dalam pengembangan aplikasi Android. Masalah ini terjadi ketika data sensitif seperti informasi pribadi pengguna, kata sandi, token otentikasi, dan sebagainya disimpan secara tidak aman pada perangkat. Berikut adalah beberapa tempat penyimpanan yang sering digunakan di Android dan risiko yang terkait :

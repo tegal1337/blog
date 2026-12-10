@@ -16,6 +16,8 @@ cover:
   image: pexels-tima-miroshnichenko-5380651-scaled.jpg
   alt: Cara menghindari serangan social engineering
   relative: true
+authors:
+- vina21
 ---
 
 ![soceng](pexels-tima-miroshnichenko-5380651-scaled.jpg)

@@ -17,6 +17,8 @@ cover:
   image: image-generator-7.png
   alt: 'Between Credibility and Commerciality: Ketika Dunia Cyber Security Jadi Pasar'
   relative: true
+authors:
+- dalpan
 ---
 
 Dunia cyber security hari ini sedang berada di fase yang aneh.  

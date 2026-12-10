@@ -14,6 +14,8 @@ cover:
   image: Screenshot-2Bfrom-2B2021-01-20-2B23-17-21.png
   alt: 'Writeup Redmask CTF Chall: OSINT (A way to move on)'
   relative: true
+authors:
+- dalpan
 ---
 
 Writeup CTF Redmask

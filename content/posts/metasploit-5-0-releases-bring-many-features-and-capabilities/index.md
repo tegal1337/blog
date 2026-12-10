@@ -12,6 +12,8 @@ categories:
 tags: []
 description: Proyek Metasploit adalah proyek keamanan komputer yang menyediakan informasi tentang kerentanan keamanan dan bantuan dalam pengujian penetrasi dan…
 wp_id: 2687
+authors:
+- dalpan
 ---
 
 [![](metasploit-framework-tegal1337-5643a9.png)](metasploit-framework-tegal1337-5643a9.png)
