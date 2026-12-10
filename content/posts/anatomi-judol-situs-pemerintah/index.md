@@ -177,10 +177,10 @@ Untuk memahami kenapa serangannya tidak berhenti, kami juga mengamati sisi pelak
   <table>
     <thead><tr><th>Domain</th><th>Harga</th><th>Status</th><th>Tim</th></tr></thead>
     <tbody>
-      <tr><td>████.go.th</td><td>Rp4.000.000</td><td><span class="st st-off">Tidak dibountykan lagi</span></td><td></td></tr>
-      <tr class="hit"><td>████.go.th</td><td>Rp4.000.000</td><td><span class="st st-on">Jebol</span></td><td>Internal Team</td></tr>
-      <tr><td>███.████.ac.th</td><td>Rp200.000</td><td><span class="st">terbuka</span></td><td></td></tr>
-      <tr class="hit"><td>████.ac.in</td><td>Rp5.000.000</td><td><span class="st st-on">Jebol</span></td><td>████</td></tr>
+      <tr><td>████.go.██</td><td>Rp4.000.000</td><td><span class="st st-off">Tidak dibountykan lagi</span></td><td></td></tr>
+      <tr class="hit"><td>████.go.██</td><td>Rp4.000.000</td><td><span class="st st-on">Jebol</span></td><td>Internal Team</td></tr>
+      <tr><td>███.████.ac.██</td><td>Rp200.000</td><td><span class="st">terbuka</span></td><td></td></tr>
+      <tr class="hit"><td>████.ac.██</td><td>Rp5.000.000</td><td><span class="st st-on">Jebol</span></td><td>████</td></tr>
     </tbody>
   </table>
   </div>
@@ -189,7 +189,7 @@ Untuk memahami kenapa serangannya tidak berhenti, kami juga mengamati sisi pelak
 
 Beberapa hal yang menurut kami paling relevan untuk defender:
 
-- **Akses adalah komoditas.** Akses ke situs .go.id ditawar mulai sekitar Rp100–500 ribu. Ada juga "event bounty" dengan daftar ribuan target kampus dan pemerintah **Thailand** dan **India**, dihargai Rp200 ribu per subdomain sampai Rp4–5 juta per domain utama, lengkap dengan papan peringkat dan formulir setor bukti. Semuanya dibayar dalam rupiah, artinya pelaku dari sini juga mengekspor jasanya.
+- **Akses adalah komoditas.** Akses ke situs .go.id ditawar mulai sekitar Rp100–500 ribu. Ada juga "event bounty" alias sayembara: daftar ribuan target situs kampus dan pemerintah, dihargai Rp200 ribu per subdomain sampai Rp4–5 juta per domain utama, lengkap dengan papan peringkat dan formulir setor bukti. Targetnya bukan cuma situs Indonesia, tapi semuanya dibayar dalam rupiah.
 - **Pelaku wajib menambal celahnya sendiri.** Salah satu syarat klaim hadiah adalah menambal celah yang dipakai masuk, supaya aksesnya tidak direbut tim lain. Implikasinya untuk admin: hasil scan kerentanan yang bersih **bukan** bukti situsmu tidak dikuasai orang. Yang harus dicari adalah backdoor yang mereka tinggalkan, bukan cuma celah yang terbuka.
 - **Mereka melakukan QA.** Pengelola komunitas itu rutin mengecek apakah domain mereka sudah masuk daftar blokir, dan anggotanya menganggap situs pemerintah lambat bereaksi terhadap insiden. Persepsi itu yang perlu dipatahkan.
 
@@ -211,8 +211,6 @@ Kalau kamu pengelola situs kampus atau instansi dan butuh second opinion soal te
 **Referensi**
 
 - Zagi, Digdo, Shalannanda, [Just Dork and Crawl: Measuring Illegal Online Gambling Defacement in Indonesian Websites](https://arxiv.org/html/2508.19368v1), 2025
-- BSSN, [Langkah-langkah Penanggulangan Insiden Web Defacement: Judi Online](https://www.bssn.go.id/langkah-langkah-penanggulangan-insiden-web-defacement-judi-online/)
 - Google Search Central, [Updating our site reputation abuse policy](https://developers.google.com/search/blog/2024/11/site-reputation-abuse?hl=en) (Nov 2024)
 - Google Search Central, [Verifying Googlebot and other Google crawlers](https://developers.google.com/search/docs/crawling-indexing/verifying-googlebot)
 - UMKO ICT, [Membongkar Cloaking: Saat Google Melihat Hal Berbeda dari Anda](https://ict.umko.ac.id/cloaking-pengalihan-tersembunyi-situs-kampus/)
-- CloudSEK, [The Faux SEO Spiderweb: Black-hat SEO in the Indian Internet Space](https://www.cloudsek.com/blog/the-faux-seo-spiderweb-exploring-how-black-hat-seo-has-riddled-the-indian-internet-space)
