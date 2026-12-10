@@ -433,3 +433,4 @@ mark { background: var(--accent-dim); color: var(--accent); }
 .content li:has(> input[type="checkbox"]) { list-style: none; }
 .content li:has(> input[type="checkbox"])::before { content: none; }
 .content li > input[type="checkbox"] { display: inline-block; width: 14px; height: 14px; padding: 0; margin: 0 10px 0 -1.4em; vertical-align: -2px; accent-color: var(--accent); appearance: auto; -webkit-appearance: checkbox; border: 0; background: none; }
+table code{white-space:nowrap}
