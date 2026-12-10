@@ -35,7 +35,7 @@
 .article-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 56px; align-items: start; padding-bottom: 64px; }
 .article-wrap.no-toc { grid-template-columns: minmax(0, 1fr); }
 .cover { margin: 0 0 32px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
-.cover img { width: 100%; }
+.cover img { width: 100%; height: auto; }
 
 .toc { position: sticky; top: 94px; font-size: .8rem; max-height: calc(100vh - 120px); overflow-y: auto; }
 .toc h4 { font-size: .78rem; font-weight: 400; color: var(--faint); margin-bottom: 10px; }

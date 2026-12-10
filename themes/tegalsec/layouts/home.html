@@ -20,7 +20,7 @@
   {{- if eq $pag.PageNumber 1 }}
   <article class="feature">
     {{- with partial "cover.html" (dict "page" $first "w" 1000) }}
-    <a class="f-img" href="{{ $first.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ .RelPermalink }}" alt=""></a>
+    <a class="f-img" href="{{ $first.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ .RelPermalink }}" alt="" width="{{ .Width }}" height="{{ .Height }}" fetchpriority="high"></a>
     {{- end }}
     <div class="f-body">
       <span class="badge">terbaru</span>

@@ -31,8 +31,8 @@ Ok langsung saja cara mengatasinya… buka terminal kalian kemudian ketikan peri
 Nahh maka otomatis leafped terbuka… delete semua tulisan yang ada, tenang aman kok.. kemudian pastekan sources ini di leafped tadi.
 
 **deb http://http.kali.org/kali kali-rolling main contrib non-free  
-# For source package access, uncomment the following line  
-# deb-src http://http.kali.org/kali kali-rolling main contrib non-free**
+## For source package access, uncomment the following line  
+## deb-src http://http.kali.org/kali kali-rolling main contrib non-free**
 
 Jika sudah kemudian save dan close leafped nya.
 

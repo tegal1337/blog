@@ -17,7 +17,7 @@
   <div class="layout{{ if not $isPost }} single-col{{ end }}">
     <article class="main-col">
       {{- if $isPost }}{{ with partial "cover.html" (dict "page" . "w" 1200) }}
-      <figure class="cover"><img src="{{ .RelPermalink }}" alt="{{ $.Title }}"></figure>
+      <figure class="cover"><img src="{{ .RelPermalink }}" alt="{{ with $.Params.cover }}{{ .alt | default $.Title }}{{ else }}{{ $.Title }}{{ end }}" width="{{ .Width }}" height="{{ .Height }}" fetchpriority="high"></figure>
       {{- end }}{{ end }}
       <div class="content">
         {{ .Content }}

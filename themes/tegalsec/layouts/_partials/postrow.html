@@ -1,6 +1,6 @@
 <article class="post-row">
   {{- with partial "cover.html" (dict "page" . "w" 480) }}
-  <a class="pr-thumb" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ .RelPermalink }}" alt="" loading="lazy"></a>
+  <a class="pr-thumb" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ .RelPermalink }}" alt="" width="{{ .Width }}" height="{{ .Height }}" loading="lazy" decoding="async"></a>
   {{- else }}
   <a class="pr-thumb noimg" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ path.Base (strings.TrimSuffix "/" .RelPermalink) | truncate 22 }}</a>
   {{- end }}

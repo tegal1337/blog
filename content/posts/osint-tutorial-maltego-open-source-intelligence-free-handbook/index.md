@@ -19,7 +19,7 @@ authors:
 - vina21
 ---
 
-# Open Source Intelligence Dengan Maltego Tool
+## Open Source Intelligence Dengan Maltego Tool
 
 ![Maltego tool](maltego1.png)
 
@@ -89,7 +89,7 @@ Jika Anda ingin mengetahui secara lebih lanjut silahkan bisa cek tautan di bawah
 
 <https://github.com/Jieyab89/OSINT-Cheat-sheet->
 
-# Maltego Tool
+## Maltego Tool
 
 ## Installasi Maltego
 

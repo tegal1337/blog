@@ -5,6 +5,9 @@ url: /privacy-policy/
 ShowReadingTime: false
 ShowBreadCrumbs: false
 ShowPostNavLinks: false
+noindex: true
+sitemap:
+  disable: true
 ---
 
 ## Who we are

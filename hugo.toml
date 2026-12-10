@@ -29,7 +29,15 @@ summaryLength = 40
   authors = "/author/"
 
 [outputs]
-  home = ["HTML", "RSS", "JSON"]
+  home = ["HTML", "RSS", "JSON", "WPFEED"]
+
+# keep the old WordPress feed URL (/feed/) working for existing subscribers
+[outputFormats.WPFEED]
+  mediaType = "application/rss+xml"
+  baseName = "index"
+  path = "feed"
+  isHTML = false
+  noUgly = true
 
 [services.rss]
   limit = 20
@@ -49,6 +57,9 @@ summaryLength = 40
   minifyOutput = true
 
 [params]
+  # isi dengan kode verifikasi Google Search Console / Bing Webmaster (opsional)
+  googleSiteVerification = ""
+  bingSiteVerification = ""
   mainSite = "https://tegalsec.org"
   repo = "tegal1337/blog"
   tagline = "Tegal IT Security Community"
