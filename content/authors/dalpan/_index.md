@@ -1,4 +1,4 @@
 ---
 slug: dalpan
-title: Danang Avan M
+title: Danang Avan Maulana
 ---
