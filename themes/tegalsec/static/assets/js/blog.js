@@ -158,6 +158,33 @@
     }
   }
 
+
+  // ---- filter halaman materi ----
+  var dq = document.getElementById('doc-q');
+  if (dq) {
+    var type = 'all';
+    var apply = function () {
+      var v = dq.value.trim().toLowerCase(), shown = 0;
+      document.querySelectorAll('.doc-group').forEach(function (g) {
+        var n = 0;
+        g.querySelectorAll('li.doc').forEach(function (li) {
+          var ok = (type === 'all' || li.dataset.type === type) && (!v || li.dataset.q.indexOf(v) > -1 || g.querySelector('.doc-g').textContent.toLowerCase().indexOf(v) > -1);
+          li.hidden = !ok; if (ok) n++;
+        });
+        g.hidden = !n; shown += n;
+      });
+      document.getElementById('doc-empty').hidden = shown > 0;
+    };
+    dq.addEventListener('input', apply);
+    document.querySelectorAll('.docs-tools .filter button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        type = b.dataset.type;
+        document.querySelectorAll('.docs-tools .filter button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        apply();
+      });
+    });
+  }
+
   // ---- pencarian ----
   var q = document.getElementById('q');
   var list = document.getElementById('results');

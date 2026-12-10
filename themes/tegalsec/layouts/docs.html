@@ -1,0 +1,58 @@
+{{ define "main" }}
+{{- $page := . -}}
+{{- $all := slice -}}
+{{- range .Params.groups }}{{ range .items }}{{ $all = $all | append . }}{{ end }}{{ end -}}
+{{- $total := 0 -}}
+<div class="wrap">
+  <header class="page-head docs-head">
+    <div class="path"><a class="faint" href="{{ "" | relURL }}">~/blog</a>/<b>materi</b></div>
+    <h1>materi</h1>
+    <p>{{ len $all }} file dari {{ len .Params.groups }} kegiatan · gratis diunduh</p>
+  </header>
+  <div class="layout">
+    <div class="main-col">
+      <div class="content docs-intro">{{ .Content }}</div>
+      <div class="docs-tools">
+        <div class="search-box"><input id="doc-q" type="search" placeholder="cari judul atau pembicara..." aria-label="Cari materi"></div>
+        <div class="filter" role="group" aria-label="Jenis file">
+          <button type="button" data-type="all" aria-pressed="true">semua</button>
+          <button type="button" data-type="pdf" aria-pressed="false">pdf</button>
+          <button type="button" data-type="pptx" aria-pressed="false">pptx</button>
+        </div>
+      </div>
+      <p id="doc-empty" class="faint" hidden>// tidak ada materi yang cocok</p>
+      {{- range .Params.groups }}
+      <div class="doc-group">
+        <h2 class="doc-g">{{ .name }}</h2>
+        <div class="doc-term">
+          <div class="term-bar"><i></i><i></i><i></i><span>ls -lh ./{{ .name | urlize }}/</span></div>
+          <ul class="doc-list">
+            {{- range sort .items "date" "desc" }}
+            {{- $r := $page.Resources.Get .file -}}
+            {{- $ext := strings.ToLower (strings.TrimPrefix "." (path.Ext .file)) -}}
+            <li class="doc" data-type="{{ $ext }}" data-q="{{ lower (printf "%s %s" .title .by) }}">
+              <span class="ft ft-{{ $ext }}">{{ $ext }}</span>
+              <div class="doc-main">
+                <a class="doc-title" href="{{ with $r }}{{ .RelPermalink }}{{ end }}" download>{{ .title }}</a>
+                <div class="doc-meta">
+                  {{- with .by }}<span>{{ . }}</span>{{ end }}
+                  {{- with .date }}<time datetime="{{ . }}">{{ (time .) | time.Format "2 Jan 2006" }}</time>{{ end }}
+                  {{- with $r }}<span>{{ lang.FormatNumber 1 (div (float (len .Content)) 1048576) }} MB</span>{{ end }}
+                  {{- with .video }}<a href="{{ . }}" rel="noopener" target="_blank">▶ video</a>{{ end }}
+                </div>
+              </div>
+              <div class="doc-act">
+                {{- if eq $ext "pdf" }}{{ with $r }}<a class="sb" href="{{ .RelPermalink }}" target="_blank" rel="noopener">lihat</a>{{ end }}{{ end }}
+                {{- with $r }}<a class="sb sb-copy-dl" href="{{ .RelPermalink }}" download>unduh</a>{{ end }}
+              </div>
+            </li>
+            {{- end }}
+          </ul>
+        </div>
+      </div>
+      {{- end }}
+    </div>
+    {{ partial "sidebar.html" (dict "page" . "toc" false) }}
+  </div>
+</div>
+{{ end }}
