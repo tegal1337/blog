@@ -1,0 +1,4 @@
+---
+title: Algoritma
+slug: algoritma
+---

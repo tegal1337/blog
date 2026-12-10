@@ -1,0 +1,4 @@
+---
+title: Cryptocoin
+slug: cryptocoin
+---

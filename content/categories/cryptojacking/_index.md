@@ -1,0 +1,4 @@
+---
+title: Cryptojacking
+slug: cryptojacking
+---

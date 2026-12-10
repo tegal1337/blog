@@ -1,0 +1,4 @@
+---
+title: Wireless
+slug: wireless
+---

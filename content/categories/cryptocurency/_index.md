@@ -1,0 +1,4 @@
+---
+title: Cryptocurency
+slug: cryptocurency
+---

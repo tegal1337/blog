@@ -1,0 +1,129 @@
+baseURL = "https://blog.tegalsec.org/"
+locale = "id"
+defaultContentLanguage = "id"
+title = "TEGALSEC"
+theme = "PaperMod"
+timeZone = "Asia/Jakarta"
+enableRobotsTXT = true
+enableEmoji = true
+buildDrafts = false
+buildFuture = false
+mainSections = ["posts"]
+
+[pagination]
+  pagerSize = 10
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+
+[permalinks.term]
+  # keep the old WordPress archive URLs
+  categories = "/category/:slug/"
+  tags = "/tag/:slug/"
+
+[permalinks.taxonomy]
+  categories = "/category/"
+  tags = "/tag/"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true   # keeps embedded YouTube/video iframes from the old posts
+  [markup.highlight]
+    noClasses = false
+    codeFences = true
+    guessSyntax = false
+    style = "monokai"
+
+[minify]
+  minifyOutput = true
+
+[params]
+  env = "production"
+  description = "Official Blog TegalSec | Tegal N00bs Hacker"
+  author = "TegalSec"
+  defaultTheme = "auto"
+  ShowReadingTime = true
+  ShowShareButtons = true
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowToc = true
+  TocOpen = false
+  ShowWordCount = false
+  ShowRssButtonInSectionTermList = true
+  displayFullLangName = true
+  images = ["logo.jpg"]
+
+  [params.homeInfoParams]
+    Title = "TEGALSEC"
+    Content = "Official Blog TegalSec — Tegal N00bs Hacker. Tulisan seputar web & mobile security, bug hunting, CTF, red team, dan social engineering."
+
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/tegal1337"
+  [[params.socialIcons]]
+    name = "instagram"
+    url = "https://www.instagram.com/tegalsec/"
+  [[params.socialIcons]]
+    name = "facebook"
+    url = "https://www.facebook.com/tegal1337"
+  [[params.socialIcons]]
+    name = "rss"
+    url = "/index.xml"
+
+  [params.label]
+    text = "TEGALSEC"
+    icon = "/logo.jpg"
+    iconHeight = 30
+
+  [params.assets]
+    favicon = "/favicon.ico"
+    favicon16x16 = "/favicon-16x16.png"
+    favicon32x32 = "/favicon-32x32.png"
+    apple_touch_icon = "/apple-touch-icon.png"
+    safari_pinned_tab = "/favicon-32x32.png"
+
+  [params.cover]
+    hidden = false
+    hiddenInList = false
+    hiddenInSingle = false
+
+  [params.fuseOpts]
+    isCaseSensitive = false
+    shouldSort = true
+    location = 0
+    distance = 1000
+    threshold = 0.4
+    minMatchCharLength = 2
+    keys = ["title", "permalink", "summary", "content"]
+
+[menu]
+  [[menu.main]]
+    identifier = "archives"
+    name = "Arsip"
+    url = "/archives/"
+    weight = 10
+  [[menu.main]]
+    identifier = "categories"
+    name = "Kategori"
+    url = "/category/"
+    weight = 20
+  [[menu.main]]
+    identifier = "tags"
+    name = "Tag"
+    url = "/tag/"
+    weight = 30
+  [[menu.main]]
+    identifier = "docs"
+    name = "Materi"
+    url = "/latest-docs/"
+    weight = 40
+  [[menu.main]]
+    identifier = "search"
+    name = "Cari"
+    url = "/search/"
+    weight = 50

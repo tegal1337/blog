@@ -1,0 +1,4 @@
+---
+title: Fakeshop
+slug: fakeshop
+---

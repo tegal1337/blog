@@ -1,0 +1,4 @@
+---
+title: Triangulation
+slug: triangulation
+---
