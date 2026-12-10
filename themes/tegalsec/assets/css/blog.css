@@ -315,34 +315,40 @@ mark { background: var(--accent-dim); color: var(--accent); }
 }
 
 /* ---------- halaman materi ---------- */
-.docs-intro { margin-bottom: 22px; font-size: .9rem; }
-.docs-tools { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 28px; }
-.docs-tools .search-box { flex: 1; min-width: 240px; margin: 0; }
+.docs-intro { color: var(--body); margin-bottom: 20px; font-size: .9rem; max-width: 760px; }
+.docs-intro p { margin: 0; }
+.docs-tools { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 18px; }
+.docs-tools .search-box { flex: 1; min-width: 220px; margin: 0; }
 .docs-tools .filter { margin: 0; }
-.doc-group { margin-bottom: 30px; }
-.doc-group[hidden] { display: none; }
-.doc-g { font-size: 1rem; margin-bottom: 12px; }
-.doc-g::before { content: "## "; color: var(--faint); }
 .doc-term { border: 1px solid var(--line-2); border-radius: 6px; background: var(--panel); overflow: hidden; }
-.doc-list li.doc { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 16px; border-top: 1px dashed var(--line); }
-.doc-list li.doc:first-child { border-top: 0; }
-.doc-list li.doc[hidden] { display: none; }
-.doc-list li.doc:hover { background: var(--bg); }
-.ft { font-size: .68rem; text-transform: uppercase; text-align: center; border: 1px solid; border-radius: 3px; padding: 3px 0; letter-spacing: .04em; }
+.doc-row { display: grid; grid-template-columns: 50px minmax(0, 1fr) 78px 62px 82px; gap: 14px; align-items: center; padding: 9px 16px; border-top: 1px solid var(--line); font-size: .84rem; }
+.doc-th { border-top: 0; font-size: .72rem; color: var(--faint); padding-top: 8px; padding-bottom: 8px; }
+.doc-g { display: flex; justify-content: space-between; padding: 14px 16px 6px; border-top: 1px solid var(--line-2); font-size: .78rem; color: var(--accent); }
+.doc-g span:first-child::before { content: "./"; color: var(--faint); }
+.doc-g + .doc-row { border-top: 0; }
+.doc-row.doc:hover { background: var(--bg); }
+.doc-row[hidden], .doc-group[hidden] { display: none; }
+.ft { font-size: .66rem; text-transform: uppercase; text-align: center; border: 1px solid; border-radius: 3px; padding: 2px 0; letter-spacing: .04em; }
 .ft-pdf { color: #f87171; border-color: rgba(248, 113, 113, .45); }
 .ft-pptx, .ft-ppt { color: #fbbf24; border-color: rgba(251, 191, 36, .45); }
 [data-theme="light"] .ft-pdf { color: #c0392b; }
 [data-theme="light"] .ft-pptx { color: #a16207; }
-.doc-title { color: var(--strong); font-size: .9rem; line-height: 1.45; display: block; }
+.c-main { min-width: 0; display: flex; flex-direction: column; }
+.doc-title { color: var(--strong); line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .doc-title:hover { color: var(--accent); text-decoration: none; }
-.doc-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .74rem; color: var(--faint); margin-top: 3px; }
-.doc-meta span:first-child { color: var(--dim); }
-.doc-meta a { color: var(--accent); }
-.doc-act { display: flex; gap: 6px; }
-.doc-act .sb[download] { color: var(--accent); border-color: var(--accent); }
-@media (max-width: 600px) {
-  .doc-list li.doc { grid-template-columns: 44px minmax(0, 1fr); padding: 12px; }
-  .doc-act { grid-column: 2; }
+.doc-by { font-size: .74rem; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.doc-by a { color: var(--accent); }
+.c-date, .c-size { font-size: .76rem; color: var(--dim); white-space: nowrap; }
+.c-size { text-align: right; }
+.c-act { text-align: right; }
+.sb-dl { color: var(--accent); border-color: var(--accent); white-space: nowrap; }
+.sb-dl:hover { background: var(--accent); color: var(--on-accent); }
+.doc-empty { padding: 16px; color: var(--faint); font-size: .84rem; margin: 0; }
+@media (max-width: 700px) {
+  .doc-row { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 10px; padding: 10px 12px; }
+  .doc-th { display: none; }
+  .doc-row .c-date, .doc-row .c-size { display: none; }
+  .doc-title { white-space: normal; }
 }
 .sel-pop[hidden], .lightbox[hidden] { display: none !important; }
-.doc-group { margin-bottom: 34px; }
+

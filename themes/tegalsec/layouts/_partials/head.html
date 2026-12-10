@@ -26,6 +26,5 @@
 <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
 {{- end }}
 <script>(function(){var t='dark';try{t=localStorage.getItem('ts-theme')==='light'?'light':'dark'}catch(e){}document.documentElement.setAttribute('data-theme',t)})();</script>
-<link rel="stylesheet" href="{{ "assets/css/style.css" | relURL }}">
-<link rel="stylesheet" href="{{ "assets/css/blog.css" | relURL }}">
-<link rel="stylesheet" href="{{ "assets/css/chroma.css" | relURL }}">
+{{- $css := slice (resources.Get "css/style.css") (resources.Get "css/blog.css") (resources.Get "css/chroma.css") | resources.Concat "assets/css/tegalsec.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">

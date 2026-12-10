@@ -167,7 +167,7 @@
       var v = dq.value.trim().toLowerCase(), shown = 0;
       document.querySelectorAll('.doc-group').forEach(function (g) {
         var n = 0;
-        g.querySelectorAll('li.doc').forEach(function (li) {
+        g.querySelectorAll('.doc-row.doc').forEach(function (li) {
           var ok = (type === 'all' || li.dataset.type === type) && (!v || li.dataset.q.indexOf(v) > -1 || g.querySelector('.doc-g').textContent.toLowerCase().indexOf(v) > -1);
           li.hidden = !ok; if (ok) n++;
         });

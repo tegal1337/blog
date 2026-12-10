@@ -10,7 +10,7 @@
 </main>
 <button class="to-top" type="button" aria-label="Kembali ke atas">cd ~</button>
 {{ partial "footer.html" . }}
-<script src="{{ "assets/js/main.js" | relURL }}" defer></script>
-<script src="{{ "assets/js/blog.js" | relURL }}" defer></script>
+{{- $js := slice (resources.Get "js/main.js") (resources.Get "js/blog.js") | resources.Concat "assets/js/tegalsec.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
 </body>
 </html>
