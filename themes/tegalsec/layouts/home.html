@@ -7,7 +7,9 @@
     <div>
       <div class="path">~/<b>blog</b></div>
       <h1>catatan &amp; writeup komunitas<span class="cursor"></span></h1>
-      <p>{{ len $posts }} tulisan dari {{ len site.Taxonomies.authors }} penulis sejak {{ (index (last 1 $posts) 0).Date.Year }} — web &amp; mobile security, bug hunting, CTF, red team, social engineering.</p>
+      {{- $topics := slice -}}
+      {{- range site.Taxonomies.categories.ByCount }}{{ if and (lt (len $topics) 5) (ne (lower .Page.Title) "uncategorized") }}{{ $topics = $topics | append (lower .Page.Title) }}{{ end }}{{ end }}
+      <p>{{ len $posts }} tulisan · {{ len site.Taxonomies.authors }} penulis · {{ len site.Taxonomies.categories }} kategori · sejak {{ (index (last 1 $posts) 0).Date.Year }}{{ with $topics }}<br><span class="faint">topik terbanyak:</span> {{ delimit . ", " }}{{ end }}{{ with index $posts 0 }}<br><span class="faint">terakhir update:</span> {{ .Date | time.Format ":date_long" }}{{ end }}</p>
     </div>
     <nav class="cat-strip" aria-label="Kategori">
       <a href="{{ "archives/" | relURL }}" class="on">semua</a>
