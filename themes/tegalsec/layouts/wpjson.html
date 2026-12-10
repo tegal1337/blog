@@ -1,6 +1,6 @@
 {{- /* Kompatibilitas: tegalsec.org mengambil tulisan terbaru via /wp-json/wp/v2/posts (WordPress REST API). */ -}}
 {{- $out := slice -}}
-{{- range first 10 (where site.RegularPages "Section" "posts") -}}
+{{- range first 6 (where site.RegularPages "Section" "posts") -}}
 {{- $img := partial "cover.html" (dict "page" . "w" 720) -}}
 {{- $media := slice -}}
 {{- with $img }}{{ $media = slice (dict "source_url" .Permalink "media_details" (dict "sizes" (dict "medium_large" (dict "source_url" .Permalink)))) }}{{ end -}}
