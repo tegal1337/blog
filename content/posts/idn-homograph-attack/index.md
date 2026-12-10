@@ -108,7 +108,7 @@ Di Indonesia, nama BRI, BNI, dan Danamon juga berulang kali dicatut untuk situs 
 
 Ini konsisten dengan sudut pandang praktisi tadi. Lookalike ASCII seperti `rn` untuk `m` atau `l` untuk `i` tidak akan pernah ditampilkan sebagai `xn--` oleh browser atau klien email mana pun, jadi bagi pelaku justru lebih aman. Homograph Unicode tetap ada, tapi posisinya di ujung spektrum.
 
-Kalau mundur jauh, polanya juga bukan hal baru di Indonesia. Tahun 2001, Steven Haryanto membeli sejumlah domain salah ketik dari `klikbca.com` untuk menunjukkan betapa mudahnya nasabah terjebak. Saat itu modusnya *typosquatting*. Dua dekade kemudian, alfabetnya bertambah dan saluran distribusinya pindah ke iklan pencarian dan chat, tapi intinya tetap sama.
+Kalau mundur jauh, polanya juga bukan hal baru di Indonesia. Tak lama setelah KlikBCA diluncurkan, Steven Haryanto membeli sejumlah domain yang mirip `klikbca.com` hasil salah ketik. Isinya tiruan KlikBCA dengan form login palsu, sehingga nasabah yang salah ketik alamat menyerahkan User ID dan PIN-nya. Kasus ini kemudian jadi contoh klasik *typosquatting* di Indonesia. Sekarang alfabetnya bertambah dan saluran distribusinya pindah ke iklan pencarian dan chat, tapi intinya tetap sama.
 
 ## Hunting: memburu domain lookalike
 
