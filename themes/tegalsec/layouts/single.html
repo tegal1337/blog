@@ -38,11 +38,15 @@
           {{- with .NextInSection }}<a class="next" href="{{ .RelPermalink }}"><small>lebih baru →</small>{{ .Title }}</a>{{ end }}
         </nav>
       </footer>
+      {{ partial "cta.html" . }}
+      {{ partial "comments.html" . }}
       {{- end }}
     </article>
     {{- if $toc }}
     <aside class="toc"><h4>isi</h4>{{ .TableOfContents }}</aside>
     {{- end }}
   </div>
+  {{- if $isPost }}{{ partial "related.html" . }}{{ end }}
 </div>
+{{- if $isPost }}<div class="read-progress" aria-hidden="true"><span></span></div>{{ end }}
 {{ end }}

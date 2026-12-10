@@ -36,4 +36,5 @@
     {{ partial "pager.html" . }}
   </div>
 </section>
+{{- if eq $pag.PageNumber 1 }}{{ partial "community.html" . }}{{ end }}
 {{ end }}

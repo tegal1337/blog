@@ -49,3 +49,34 @@ summaryLength = 40
   mainSite = "https://tegalsec.org"
   tagline = "Tegal IT Security Community"
   description = "Blog komunitas TegalSec: catatan, writeup, dan artikel seputar web & mobile security, bug hunting, CTF, red team, dan social engineering."
+
+  [params.community]
+    discordInvite = "cyKWK59aUC"
+    discordGuild = "836946840250744852"
+    instagram = "tegalsec"
+    github = "tegal1337"
+    # repo yang tampil kalau API GitHub gagal dimuat
+    githubFallback = ["homepage", "blog", "mini-adminer", "PocketPentester"]
+    # ID post Instagram terbaru (bagian setelah instagram.com/p/), urut dari yang terbaru
+    instagramPosts = ["DbRwFSDyfIU", "DM2GgaUyv--", "DJ6q5rayQZx", "DI33oAqSSgb", "DH0splfSbZY", "DAIS07ySgMG"]
+
+  # Komentar via Giscus (GitHub Discussions). Isi repoId & categoryId dari https://giscus.app untuk mengaktifkan.
+  [params.giscus]
+    repo = "tegal1337/blog"
+    repoId = ""
+    category = "Komentar"
+    categoryId = ""
+
+[related]
+  includeNewer = true
+  threshold = 60
+  toLower = true
+  [[related.indices]]
+    name = "tags"
+    weight = 100
+  [[related.indices]]
+    name = "categories"
+    weight = 60
+  [[related.indices]]
+    name = "date"
+    weight = 10

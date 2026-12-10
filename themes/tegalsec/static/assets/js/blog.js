@@ -22,6 +22,88 @@
     if (a.hostname !== location.hostname) { a.target = '_blank'; a.rel = 'noopener'; }
   });
 
+
+  // ---- progress baca & tombol ke atas ----
+  var bar = document.querySelector('.read-progress span');
+  var top = document.querySelector('.to-top');
+  var art = document.querySelector('.content');
+  var onScroll = function () {
+    var y = window.scrollY;
+    if (top) top.classList.toggle('show', y > 700);
+    if (bar && art) {
+      var r = art.getBoundingClientRect(), start = r.top + y - 80, end = start + r.height - window.innerHeight * .6;
+      bar.style.width = Math.max(0, Math.min(1, (y - start) / Math.max(1, end - start))) * 100 + '%';
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  if (top) top.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  // ---- widget discord (data live) ----
+  var nf = function (n) { return Number(n).toLocaleString('id-ID'); };
+  var dc = document.getElementById('w-discord');
+  if (dc) {
+    var k = function (n) { return dc.querySelector('[data-k="' + n + '"]'); };
+    fetch('https://discord.com/api/v10/invites/' + dc.dataset.invite + '?with_counts=true')
+      .then(function (r) { return r.json(); }).then(function (d) {
+        if (d.approximate_member_count) k('members').textContent = nf(d.approximate_member_count);
+        if (d.approximate_presence_count) k('online').textContent = nf(d.approximate_presence_count);
+        if (d.guild && d.guild.name) k('name').textContent = d.guild.name;
+        if (d.guild && d.guild.icon) {
+          var ic = dc.querySelector('.w-icon'), im = document.createElement('img');
+          im.src = 'https://cdn.discordapp.com/icons/' + d.guild.id + '/' + d.guild.icon + '.png?size=80'; im.alt = '';
+          ic.innerHTML = ''; ic.appendChild(im);
+        }
+      }).catch(function () {});
+    fetch('https://discord.com/api/guilds/' + dc.dataset.guild + '/widget.json')
+      .then(function (r) { return r.json(); }).then(function (w) {
+        var box = k('avatars'); box.innerHTML = '';
+        var ms = (w.members || []), max = 14;
+        ms.slice(0, max).forEach(function (m) {
+          var im = document.createElement('img');
+          im.src = m.avatar_url; im.alt = ''; im.title = m.username; im.loading = 'lazy';
+          box.appendChild(im);
+        });
+        if (ms.length > max) { var s = document.createElement('span'); s.className = 'more'; s.textContent = '+' + (ms.length - max); box.appendChild(s); }
+        if (!ms.length) box.innerHTML = '<span class="faint">sepi... ayo ramaikan</span>';
+        var ch = (w.channels || []).sort(function (a, b) { return a.position - b.position; });
+        if (ch.length) {
+          var out = k('channels'); out.innerHTML = '';
+          ch.forEach(function (c) { var sp = document.createElement('span'); sp.textContent = c.name.replace(/^[^a-z0-9]+/i, ''); out.appendChild(sp); out.appendChild(document.createTextNode(' ')); });
+        }
+      }).catch(function () { var box = k('avatars'); if (box) box.innerHTML = '<span class="faint">gagal memuat</span>'; });
+  }
+
+  // ---- widget github ----
+  var gh = document.getElementById('w-github');
+  if (gh) {
+    var org = gh.dataset.org;
+    fetch('https://api.github.com/orgs/' + org).then(function (r) { return r.json(); }).then(function (o) {
+      if (o.public_repos) gh.querySelector('[data-k="repos"]').textContent = o.public_repos;
+    }).catch(function () {});
+    fetch('https://api.github.com/orgs/' + org + '/repos?sort=pushed&per_page=10&type=sources')
+      .then(function (r) { return r.json(); }).then(function (rs) {
+        if (!Array.isArray(rs) || !rs.length) return;
+        var ul = gh.querySelector('[data-k="list"]'); ul.innerHTML = '';
+        rs.filter(function (r) { return !r.fork && !r.archived && r.name !== '.github'; }).slice(0, 4).forEach(function (r) {
+          var li = document.createElement('li'), a = document.createElement('a'), st = document.createElement('span');
+          a.href = r.html_url; a.textContent = r.name; a.target = '_blank'; a.rel = 'noopener';
+          if (r.description) a.title = r.description;
+          st.className = 'st'; st.textContent = '★ ' + r.stargazers_count;
+          li.appendChild(a); li.appendChild(st); ul.appendChild(li);
+        });
+      }).catch(function () {});
+  }
+
+  // ---- embed instagram dimuat saat terlihat ----
+  var igs = document.querySelectorAll('.ig-item iframe[data-src]');
+  if (igs.length) {
+    var load = function (f) { f.src = f.getAttribute('data-src'); f.removeAttribute('data-src'); };
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { load(e.target); io.unobserve(e.target); } }); }, { rootMargin: '200px' });
+      igs.forEach(function (f) { io.observe(f); });
+    } else igs.forEach(load);
+  }
+
   // ---- pencarian ----
   var q = document.getElementById('q');
   var list = document.getElementById('results');
