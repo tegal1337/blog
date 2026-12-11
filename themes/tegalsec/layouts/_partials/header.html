@@ -23,6 +23,7 @@
         {{- range $items }}
         <a href="{{ .url }}"{{ if eq .k $cur }} aria-current="page"{{ end }}>{{ .label }}</a>
         {{- end }}
+        <a class="nav-main" href="https://learn.tegalsec.org/">learn ↗</a>
         <a class="nav-main" href="{{ $main }}/">tegalsec.org ↗</a>
         <div class="nav-soc">
           <a href="https://www.instagram.com/tegalsec/" aria-label="Instagram">{{ partial "icons/instagram.html" . }}</a>
@@ -32,6 +33,7 @@
       </nav>
     </div>
     <div class="hd-right">
+      <a class="hd-main" href="https://learn.tegalsec.org/">learn ↗</a>
       <a class="hd-main" href="{{ $main }}/">← tegalsec.org</a>
       <a class="soc opt" href="{{ "search/" | relURL }}" aria-label="Cari"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.06l4.24 4.24-1.4 1.4-4.24-4.24A7.5 7.5 0 1 1 10.5 3zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></svg></a>
       <a class="soc" href="https://discord.gg/cyKWK59aUC" aria-label="Discord">{{ partial "icons/discord.html" . }}</a>
