@@ -89,7 +89,7 @@ Kabar baiknya untuk defender: karena setiap sertifikat publik wajib dicatat di *
 Kasus situs palsu KlikBCA Bisnis yang ramai di media sosial awal 2026 justru menunjukkan bahwa pelaku tidak butuh Unicode sama sekali. Rantainya memakai anggota lain dari keluarga **lookalike domain**:
 
 <div class="chain">
-  <div class="ch"><b>1 · Umpan</b><span>Korban mencari "KlikBCA Bisnis" atau "VPN BCA" di Google. Yang muncul paling atas justru iklan berbayar yang meniru layanan resmi, temuan yang diungkap Alfons Tanujaya dari Vaksincom.</span></div>
+  <div class="ch"><b>1 · Umpan</b><span>Korban mencari "KlikBCA Bisnis" atau "VPN BCA" di Google. Yang muncul paling atas justru iklan berbayar yang meniru layanan resmi.</span></div>
   <div class="ch"><b>2 · Domain mirip</b><span>Alamat resmi KlikBCA Bisnis berawalan <code>vpn.</code>. Situs palsu memakai awalan <code>vpk</code>. Ini bukan Unicode, tapi tipuan visual yang sama: satu huruf yang mudah terlewat.</span></div>
   <div class="ch"><b>3 · Kloning UI</b><span>Tampilan halaman login dibuat identik, lengkap dengan field Corporate ID dan User ID.</span></div>
   <div class="ch"><b>4 · Panen token</b><span>Korban diminta memasukkan <i>respon KeyBCA</i> lebih dari sekali dengan alasan "verifikasi". Pola ini konsisten dengan phishing <i>real-time</i>: setiap respon token langsung dipakai pelaku untuk mengotorisasi transaksi di situs asli.</span></div>
@@ -108,7 +108,7 @@ Di Indonesia, nama BRI, BNI, dan Danamon juga berulang kali dicatut untuk situs 
 
 Ini konsisten dengan sudut pandang praktisi tadi. Lookalike ASCII seperti `rn` untuk `m` atau `l` untuk `i` tidak akan pernah ditampilkan sebagai `xn--` oleh browser atau klien email mana pun, jadi bagi pelaku justru lebih aman. Homograph Unicode tetap ada, tapi posisinya di ujung spektrum.
 
-Kalau mundur jauh, polanya juga bukan hal baru di Indonesia. Tak lama setelah KlikBCA diluncurkan, Steven Haryanto membeli sejumlah domain yang mirip `klikbca.com` hasil salah ketik. Isinya tiruan KlikBCA dengan form login palsu, sehingga nasabah yang salah ketik alamat menyerahkan User ID dan PIN-nya. Kasus ini kemudian jadi contoh klasik *typosquatting* di Indonesia. Sekarang alfabetnya bertambah dan saluran distribusinya pindah ke iklan pencarian dan chat, tapi intinya tetap sama.
+Kalau mundur jauh, polanya juga bukan hal baru di Indonesia. Tak lama setelah KlikBCA diluncurkan, seseorang membeli sejumlah domain yang mirip `klikbca.com` hasil salah ketik. Isinya tiruan KlikBCA dengan form login palsu, sehingga nasabah yang salah ketik alamat menyerahkan User ID dan PIN-nya. Kasus ini kemudian jadi contoh klasik *typosquatting* di Indonesia. Sekarang alfabetnya bertambah dan saluran distribusinya pindah ke iklan pencarian dan chat, tapi intinya tetap sama.
 
 ## Hunting: memburu domain lookalike
 
