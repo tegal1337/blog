@@ -1,6 +1,6 @@
 ---
 title: "Bug Bounty di Era AI Slop: Ketika Laporan Jadi Murah, Kepercayaan Jadi Mahal"
-date: 2026-12-11T09:00:00+07:00
+date: 2026-11-25T08:45:00+07:00
 url: /bug-bounty-dan-ai-slop/
 author: Danang Avan Maulana
 authors: [dalpan]

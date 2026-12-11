@@ -1,6 +1,6 @@
 ---
 title: "Anatomi Judol di Situs Pemerintah: Cloaking, Parasite SEO, dan Cara Memburunya"
-date: 2026-12-10T17:30:00+07:00
+date: 2026-10-08T20:15:00+07:00
 url: /anatomi-judol-situs-pemerintah/
 author: Danang Avan Maulana
 authors: [dalpan]

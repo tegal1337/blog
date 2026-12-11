@@ -1,6 +1,6 @@
 ---
 title: "AI Nggak Menggantikan Orang Security, Tapi Menggergaji Tangga Kariernya"
-date: 2026-12-11T01:15:00+07:00
+date: 2026-09-27T19:40:00+07:00
 url: /ai-hackbot-dan-tangga-karier/
 author: Danang Avan Maulana
 authors: [dalpan]

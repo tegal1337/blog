@@ -1,6 +1,6 @@
 ---
 title: "Membedah Keamanan QRIS dari Sisi Praktisi: MPM, CPM, dan Mitos \"Scan QRIS Langsung Kena Hack\""
-date: 2026-12-11T01:55:00+07:00
+date: 2026-10-19T09:30:00+07:00
 url: /keamanan-qris-mpm-cpm/
 author: Danang Avan Maulana
 authors: [dalpan]

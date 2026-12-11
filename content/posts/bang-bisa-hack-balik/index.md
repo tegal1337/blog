@@ -1,6 +1,6 @@
 ---
 title: "\"Bang, Bisa Hack Balik?\" Kenapa Permintaan Itu Hampir Selalu Mission Impossible"
-date: 2026-12-11T02:20:00+07:00
+date: 2026-10-30T21:10:00+07:00
 url: /bang-bisa-hack-balik/
 author: Danang Avan Maulana
 authors: [dalpan]

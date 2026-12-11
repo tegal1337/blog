@@ -1,6 +1,6 @@
 ---
 title: "IDN Homograph Attack: Saat klikbcɑ.com Bukan klikbca.com"
-date: 2026-12-10T21:00:00+07:00
+date: 2026-11-12T19:05:00+07:00
 url: /idn-homograph-attack/
 author: Danang Avan Maulana
 authors: [dalpan]
