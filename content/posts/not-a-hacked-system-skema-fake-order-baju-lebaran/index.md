@@ -80,7 +80,7 @@ Pelaku tidak meminta korban membagikan OTP yang diterima dari bank. Sebaliknya, 
 
 Korban kemudian dikirimkan video tutorial yang terlihat sistematis dan meyakinkan. Dalam video tersebut dijelaskan bahwa untuk mengaktifkan pengembalian dana, korban harus membuka aplikasi mobile banking dan melakukan transfer dengan nominal sesuai angka “kode aktivasi” tersebut, lalu menambahkan angka nol di belakangnya.
 
-<video class="wp-video-shortcode" controls="controls" height="848" id="video-5261-1" preload="metadata" width="428"><source src="WhatsApp-Video-2026-02-05-at-17.23.56.mp4" type="video/mp4"/><a href="WhatsApp-Video-2026-02-05-at-17.23.56.mp4">https://blog.tegalsec.org/wp-content/uploads/2026/02/WhatsApp-Video-2026-02-05-at-17.23.56.mp4</a></video>
+<video class="wp-video-shortcode" controls="controls" height="848" id="video-5261-1" preload="metadata" width="428"><source src="WhatsApp-Video-2026-02-05-at-17.23.56.mp4" type="video/mp4"/><a href="WhatsApp-Video-2026-02-05-at-17.23.56.mp4">Unduh video</a></video>
 
 Narasinya dibingkai seolah-olah dana tersebut hanya “diproses sementara” untuk memicu sistem refund dan akan otomatis kembali setelah aktivasi berhasil.
 

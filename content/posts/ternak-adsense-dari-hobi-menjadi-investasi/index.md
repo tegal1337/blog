@@ -7,7 +7,7 @@ author: Danang Avan M
 categories:
 - Info IT
 tags: []
-description: Pada artikel sebelumnya yang membahas…
+description: 'Cara blogger dengan trafik rendah memanfaatkan blog yang pernah diterima Google Adsense untuk mendapatkan beberapa akun Adsense non-hosted.'
 wp_id: 3964
 cover:
   image: Google-Adsense-1.jpg

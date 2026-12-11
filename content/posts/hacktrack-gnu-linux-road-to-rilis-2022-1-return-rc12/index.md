@@ -11,7 +11,7 @@ tags:
 - Distro Pentest
 - HackTrack
 - Linux
-description: <<Hack|Track GNU/Linux “return of dreams come true” Distro Linux Penetrasing Live System Burn to USB Flash Disk &…
+description: 'Catatan rilis Hack|Track GNU/Linux 2022.1 RC12: distro pentest berbasis Debian (MATE) yang bisa dijalankan live dari USB.'
 wp_id: 4394
 cover:
   image: Hacktrack-Linux-Desktop.jpg

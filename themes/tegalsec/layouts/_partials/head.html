@@ -10,6 +10,8 @@
   {{- $base = printf "%s: %s — %s" $label .Title site.Title -}}
 {{- else -}}
   {{- $base = printf "%s — %s" .Title site.Title -}}
+  {{- /* judul panjang: buang suffix situs supaya tidak terpotong di hasil pencarian */ -}}
+  {{- if gt (strings.RuneCount $base) 65 -}}{{- $base = .Title -}}{{- end -}}
 {{- end -}}
 {{- $pageNum := 1 -}}
 {{- $canon := .Permalink -}}
@@ -39,7 +41,8 @@
 {{- else -}}
   {{- $desc = or .Description site.Params.description -}}
 {{- end -}}
-{{- $desc = $desc | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 160 -}}
+{{- $desc = $desc | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 150 -}}
+{{- if gt $pageNum 1 -}}{{- $desc = printf "%s (halaman %d)" $desc $pageNum -}}{{- end -}}
 <meta name="description" content="{{ $desc }}">
 
 {{- /* ---------- robots ---------- */ -}}
