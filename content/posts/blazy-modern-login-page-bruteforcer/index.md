@@ -1,45 +1,47 @@
 ---
 title: '[Blazy] Modern Login Page Bruteforcer'
 date: '2018-07-15T20:40:00+07:00'
-lastmod: '2018-07-15T20:40:00+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /blazy-modern-login-page-bruteforcer/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Tools
 tags: []
-description: Adalah tools penetration yang di kembangkan oleh UltimateHackers untuk para Bruteforcer dengan gabungan antara list admin dan password…
+description: Blazy, tool Python untuk brute force halaman login dengan daftar username dan password sekaligus, plus deteksi CSRF, clickjacking, dan WAF. Fitur, cara pakai, dan catatannya.
 wp_id: 2699
 authors:
 - dalpan
 ---
 
-Adalah tools penetration yang di kembangkan oleh UltimateHackers untuk para Bruteforcer dengan gabungan antara list admin dan password sekaligus. Tools ini begitu modern karena kita dapat melakukan serangan otomatis dengan double list sekaligus.
+**Blazy** adalah tool *penetration testing* yang dikembangkan oleh UltimateHackers (sekarang dikenal sebagai s0md3v) untuk melakukan *brute force* halaman login. Tool ini memakai daftar username dan daftar password sekaligus, lalu mencoba kombinasinya secara otomatis pada form login.
 
-Features :
+## Fitur
 
-- Pilihan sasaran yang mudah
-- Smart form and error detection
-- CSRF dan Clickjacking Scanner
-- Cloudflare dan WAF Detector
-- 90% hasil yang akurat
-- Cek untuk login bypass SQL Injection
-- Multi-threading {Opini}
-- 100% hasil yang akurat {Opini}
-- Deteksi dan kompatibilitas bentuk yang lebih baik {Opini}
+- Penentuan target yang mudah
+- Deteksi form login dan pesan error secara otomatis
+- Pemindai CSRF dan *clickjacking*
+- Deteksi Cloudflare dan WAF
+- Pengecekan *login bypass* dengan SQL injection
+- Rencana pengembangan saat itu: *multi-threading* dan deteksi form yang lebih baik
 
-Requirements :
+## Kebutuhan
 
-- Beautiful Soup]
+- BeautifulSoup
 - Mechanize
 
-Usages :
+## Cara pakai
 
-- Buka terminalmu
-- Ketikan : git clone https://github.com/UltimateHackers/Blazy
-- cd Blazy
-- Sekarang install Modul yang di perlukan untuk menjalankan Blazy
-- pip install -r requirements.txt
-- Sekarang menjalankanya
-- python blazy.py
+```bash
+git clone https://github.com/s0md3v/Blazy
+cd Blazy
+pip install -r requirements.txt
+python blazy.py
+```
 
-Greetz : Ultimate hackers
+> **Catatan pembaruan:**
+>
+> - Blazy ditulis untuk Python 2 dan repository-nya sudah tidak dikembangkan lagi. Untuk pengujian modern, Burp Suite (Intruder), `hydra`, atau `ffuf` lebih andal.
+> - Banyak situs sekarang memakai CAPTCHA, *rate limiting*, dan penguncian akun, sehingga brute force sederhana mudah terdeteksi dan diblokir.
+> - Brute force pada sistem tanpa izin tertulis adalah tindak pidana. Gunakan hanya di lab sendiri atau pada target yang secara eksplisit mengizinkannya.
+
+Credit: UltimateHackers / s0md3v

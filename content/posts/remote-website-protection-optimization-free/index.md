@@ -1,13 +1,13 @@
 ---
 title: Remote Website Protection & Optimization (Free)
 date: '2018-07-18T15:34:00+07:00'
-lastmod: '2018-07-18T15:34:00+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /remote-website-protection-optimization-free/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Security Tips
 tags: []
-description: How does it work ? Yang akan saya jelaskan disini…
+description: Cara kerja layanan perlindungan website berbasis reverse proxy seperti DDoS-Guard, fitur-fiturnya, dan hal yang perlu diperhatikan sebelum memakainya.
 wp_id: 2697
 authors:
 - dalpan
@@ -15,35 +15,42 @@ authors:
 
 [![](Screenshot_2019-10-27-DDoS-Protection-and-Mitigation-Anti-DDoS-DDoS-GUARD-fa3c4b.png)](Screenshot_2019-10-27-DDoS-Protection-and-Mitigation-Anti-DDoS-DDoS-GUARD-fa3c4b.png)
 
-                How does it work ? Yang akan saya jelaskan disini tentang apa itu remote website protection ? bisa di bilang tambahan keamanan pada website. Kalian dapat memperolehnya di https://ddos-guard.net/ secara gratis.
+Yang saya bahas di sini adalah *remote website protection*, yaitu lapisan keamanan tambahan untuk website yang dipasang di depan server kita. Salah satu penyedianya adalah [DDoS-Guard](https://ddos-guard.net/), yang saat artikel ini ditulis menyediakan paket gratis.
 
-Sedikit riview tentang ini :  
-Layanan ini menggunakan teknologi Reverse Proxy.  
-Setelah A record DNS server diubah, permintaan (request) pengguna akan dialihkan ke alamat IP aman DDOS-GUARD. Semua traffic masuk akan dibersihkan dari permintaan anomali (serangan DDoS, brute force, SQL injection, dll.) Dan ditujukan ke server target. Jika opsi CDN diaktifkan, konten statis akan diarahkan oleh permintaan pengguna dari nodus scrubbing DDOS-GUARD terdekat. Ini akan memungkinkan untuk secara signifikan mengurangi beban server target dan meningkatkan speed loading halaman web.
+## Cara kerjanya
 
-Capabilites :  
-Kemampuan teknologi dari layanan:
+Layanan ini memakai teknologi **reverse proxy**. Setelah A record DNS domain kita diubah ke alamat IP milik penyedia, permintaan pengunjung tidak langsung menuju server kita, melainkan ke server penyedia lebih dulu. Lalu lintas yang masuk disaring dari permintaan yang tidak wajar (serangan DDoS, brute force, SQL injection, dan sebagainya), baru kemudian diteruskan ke server asli.
 
-&gt; Perlindungan real-time dan dapat diandalkan terhadap semua jenis serangan DDoS type  
-&gt; menyembunyikan alamat IP dan lokasi server web target Anda  
-&gt; Load balancing antara web server  
-&gt; Kompatibilitas penuh dengan situs web apa pun  
-&gt; Kesempatan untuk mendapatkan saluran khusus untuk pengiriman traffic yang aman dan andal dari web server target (GRE, IPIP, L2 / L3 VPN)
+Jika fitur CDN diaktifkan, konten statis disajikan dari node penyedia yang paling dekat dengan pengunjung. Ini mengurangi beban server asli dan mempercepat waktu muat halaman.
 
-Kemungkinan untuk pemrosesan, pengoptimalan, dan pengiriman traffic web:
+## Fitur yang ditawarkan
 
-&gt; Analisis traffic dan pembersihan  
-&gt; Content Delivery Network (CDN)  
-&gt; Web Aplicatio Firewall (WAF)  
-&gt; HTTPS traffic processing  
-&gt; Free SSL Sertificate oleh Let’s’s Encrypt  
-&gt; Acces control list management  
-&gt; Subdomain protection  
-&gt; HTTP / 2 dan TLS 1.3 support  
-&gt; Realtime visitor monitoring  
-&gt; Free DNS Record yang di tempatkan di server DDoS-Guard  
-&gt; GUI dan API untuk service management
+Menurut penyedianya:
 
-Untuk mendapatkanya kalian cukup mengunjungi https://ddos-guard.net/ dan pilih layanan yang cocok untuk kalian.
+- Perlindungan *real-time* terhadap berbagai jenis serangan DDoS
+- Menyembunyikan alamat IP dan lokasi server asli
+- *Load balancing* antar-web server
+- Kompatibel dengan berbagai jenis website
+- Opsi saluran khusus ke server asli (GRE, IPIP, L2/L3 VPN)
+
+Untuk pemrosesan dan pengiriman lalu lintas web:
+
+- Analisis dan penyaringan lalu lintas
+- *Content Delivery Network* (CDN)
+- *Web Application Firewall* (WAF)
+- Pemrosesan lalu lintas HTTPS
+- Sertifikat SSL gratis dari Let's Encrypt
+- Pengelolaan *access control list*
+- Perlindungan subdomain
+- Dukungan HTTP/2 dan TLS 1.3
+- Pemantauan pengunjung secara *real-time*
+- Layanan DNS gratis di server DDoS-Guard
+- GUI dan API untuk pengelolaan layanan
+
+## Yang perlu diperhatikan
+
+- **Sembunyikan IP asli dengan benar.** Proteksi reverse proxy tidak ada gunanya kalau IP server asli masih bisa ditemukan, misalnya dari riwayat DNS, subdomain lain yang tidak diproksikan, atau header email. Batasi server asli agar hanya menerima koneksi dari IP penyedia.
+- **Semua lalu lintas melewati penyedia**, termasuk HTTPS yang didekripsi di server mereka. Pilih penyedia yang kalian percaya.
+- **Paket dan fitur gratis bisa berubah.** Cek halaman paket terbaru sebelum mendaftar. Alternatif serupa yang populer adalah Cloudflare.
 
 Semoga bermanfaat.

@@ -1,9 +1,9 @@
 ---
-title: Download E-Book Penjelasan Tentang Bug Remote File Inclusion (LFI)
+title: Download E-Book Penjelasan tentang Bug Remote File Inclusion (RFI)
 date: '2018-12-14T07:20:00+07:00'
-lastmod: '2018-12-14T07:20:00+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /download-e-book-penjelasan-tentang-bug-remote-file-inclusion-lfi/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Deface
 - E-Book
@@ -11,16 +11,37 @@ categories:
 - Remote File inclusion
 - RFI
 tags: []
-description: Penjelasan Sedikit Mengenai Remote file inclusion (RFI). Penyertaan file jarak jauh (RFI) merupakan suatu jenis serangan hacker (serangan…
+description: Penjelasan singkat bug Remote File Inclusion (RFI) di aplikasi PHP, cara kerjanya, dampaknya, dan cara mencegahnya, beserta tautan e-book.
 wp_id: 2689
 authors:
 - dalpan
 ---
 
-Penjelasan Sedikit Mengenai Remote file inclusion (RFI).
+## Apa itu Remote File Inclusion (RFI)?
 
-Penyertaan file jarak jauh (RFI) merupakan suatu jenis serangan hacker (serangan hacker) yang berhubungan dengan situs web. Serangan ini muncul jika situs administrator tidak mengandung validasi yang tepat (validasi yang tepat). Dengan serangan ini, hacker menginjeksi (menyuntikkan) file remote dalam server, dan konten file tersebut akan beraksi sesuai dengan apa yang diinginkan oleh hacker. Serangan remote file inclusion hanya mengirimkan sebuah teks atau string acak (acak) pada situs web, sementara serangan lain dapat menyebabkan sesuatu hal yang lebih berbahaya, seperti penolakan layanan (DoS), pencurian data, atau memanfaatkan celah di balik situs web.Mayoritas situs web terdiri dari banyak file semisal gambar, kode HTML, dan beberapa file yang dibutuhkan lainnya. Jika seorang administrator tidak menggunakan aturan validasi (aturan validasi) untuk memeriksa file yang masuk (file yang masuk), maka serangan file jarak jauh inklusi merupakan salah satu serangan yang paling mudah dilakukan oleh hacker. Hacker hanya Perlu memanipulasi alamat website (alamat website) sebagai trik untuk memasukkan file baru, dan file jarak jauh pun akan memuat ke server. File remote itu sendiri biasanya berupa file teks yang terdiri dari semacam kode berbahaya. Pada skenario yang paling ―baik‖, peretas menggunakan penyertaan file jarak jauh hanya untuk menambahkan teks acak pada situs web untuk mengubah tampilannya (deface). Hal-hal tersebut memang jarang dilakukan tetapi tidak terlalu berbahaya.Administrator akan menyediakan cekungan, dan masalah untuk hacker karena telah menunjukkan gagalnya kehidupan tersebut tanpa menyalahgunakannya. Namun akan menjadi masalah bagi para hacker yang jahat yang menemukan celah-celah tersebut, di mana mereka dapat memanfaatkannya untuk melakukan aksi yang lebih merusak dan mengarah pada tindak kejahatan.
+**Remote File Inclusion (RFI)** adalah kerentanan pada aplikasi web yang membuat aplikasi memuat dan menjalankan file dari server lain. Kerentanan ini muncul ketika aplikasi memakai input pengguna untuk menentukan file yang di-*include*, tanpa validasi yang benar.
 
-Unduh E-Booknya di sini
+Contoh kode PHP yang rentan:
 
-[Download](https://drive.google.com/file/d/1fzY6PjoACXp5i60PCEXLus-IyHUGg0mj/view?usp=sharing)
+```php
+<?php
+// index.php?page=kontak.php
+include($_GET['page']);
+?>
+```
+
+Kalau parameter `page` diisi alamat file milik penyerang, misalnya `?page=http://server-penyerang/kode.txt`, server korban akan mengunduh file itu dan **menjalankannya sebagai kode PHP**. Akibatnya penyerang bisa menjalankan perintah apa pun di server korban (*remote code execution*): menanam web shell, mencuri data, mengubah tampilan situs (*deface*), atau menjadikan server sebagai batu loncatan untuk serangan lain.
+
+Di PHP, RFI hanya bisa terjadi jika pengaturan `allow_url_include` aktif. Sejak PHP 5.2 pengaturan ini mati secara bawaan, sehingga RFI sekarang jauh lebih jarang ditemukan. Namun pola kode yang sama tetap rentan terhadap **Local File Inclusion (LFI)**, yaitu memuat file yang sudah ada di server, seperti file konfigurasi atau log.
+
+## Cara mencegahnya
+
+- Jangan pernah memakai input pengguna langsung di `include`, `require`, atau fungsi sejenis.
+- Gunakan **daftar file yang diizinkan** (*allowlist*), misalnya memetakan nilai `page=kontak` ke file `kontak.php` di dalam kode.
+- Pastikan `allow_url_include` tetap `Off` di konfigurasi PHP.
+
+## Unduh e-book
+
+E-book berisi penjelasan lebih lengkap tentang RFI bisa diunduh di sini:
+
+[Download e-book](https://drive.google.com/file/d/1fzY6PjoACXp5i60PCEXLus-IyHUGg0mj/view?usp=sharing)

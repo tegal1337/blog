@@ -1,82 +1,82 @@
 ---
 title: Berikut Istilah-Istilah dalam Dunia Hacking yang Perlu Kamu Ketahui
 date: '2018-12-14T06:55:00+07:00'
-lastmod: '2018-12-14T06:55:00+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /berikut-istilah-istilah-dalam-dunia-hacking-yang-perlu-kamu-ketahui/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Backdoor
 - Exploit
 - Hacking
 - SQL Injection
 tags: []
-description: 'Berikut Istilah-Istilah dalam Dunia Hacking yang PerluKamu Ketahui : 1). Bug-> Kesalahan pada pemrograman yang menyebabkan sistem dapat…'
+description: Daftar istilah dasar dunia hacking dan keamanan siber beserta artinya, dari bug, patch, dan vulnerability sampai RFI, LFI, XSS, phishing, trojan, dan backdoor.
 wp_id: 2690
 authors:
 - dalpan
 ---
 
-Berikut Istilah-Istilah dalam Dunia Hacking yang Perlu  
-Kamu Ketahui :
+Berikut istilah-istilah dasar dalam dunia hacking dan keamanan siber yang perlu kamu ketahui.
 
-**1). Bug**  
--&gt; Kesalahan pada pemrograman yang menyebabkan sistem dapat dieksploitasi atau error dengan kondisi tertentu.  
-Dalam web hacking, terdapat beberapa bug seperti RFI, LFI, SQLi, RCE, XSS, dll.
+**1. Bug**
+Kesalahan dalam program yang membuat sistem berperilaku tidak semestinya, misalnya error pada kondisi tertentu. Bug yang bisa dimanfaatkan untuk menyerang disebut kerentanan. Di aplikasi web, contohnya RFI, LFI, SQL injection, RCE, dan XSS.
 
-**2). Patch**  
--&gt; Perbaikan terhadap bug dengan mengupdate sistem yang memiliki vurnerable system.
+**2. Patch**
+Perbaikan untuk menutup bug atau kerentanan, biasanya dirilis dalam bentuk pembaruan perangkat lunak.
 
-**3). Vurnerable**  
--&gt; Sistem yang memiliki bug sehingga rentan terhadap serangan.
+**3. Vulnerability (kerentanan)**
+Kelemahan pada sistem yang bisa dimanfaatkan penyerang. Sistem yang memiliki kerentanan disebut *vulnerable* (rentan).
 
-**4). RFI**  
--&gt; Penyisipan sebuah file dari luar ke dalam sebuah webserver dengan tujuan script didalam akan dieksekusi pada saat file yang disisipi di-load.
+**4. Exploit**
+Kode atau teknik untuk memanfaatkan sebuah kerentanan.
 
-**5). LFI**  
--&gt; Suatu bug dimana kita bisa menginclude kan file (file yang berada didalam server yg bersangkutan) ke page yang vulnerable ( Vulnerable LFI maksudnya ).
+**5. RFI (Remote File Inclusion)**
+Kerentanan yang membuat aplikasi memuat dan menjalankan file dari server lain milik penyerang, sehingga kode penyerang ikut dieksekusi di server korban.
 
-**6). SQL Injection**  
--&gt; Salah satu jenis penyerangan yang mengijinkan user tidak sah(penyerang)untuk mengakses database server.
+**6. LFI (Local File Inclusion)**
+Kerentanan yang membuat aplikasi memuat file yang sudah ada di server itu sendiri, misalnya file konfigurasi atau `/etc/passwd`, ke dalam halaman yang rentan.
 
-**7). DDoS**  
--&gt; Membuat suatu sistem crash & karena overload sehingga tidak bisa diakses atau mematikan service.
+**7. SQL Injection**
+Serangan dengan menyisipkan perintah SQL lewat input aplikasi, sehingga penyerang bisa membaca, mengubah, atau menghapus isi database tanpa hak.
 
-**8). Shell**  
--&gt; Inti dari sistem operasi. Shell dapat digunakan untuk mengendalikan kerja sistem operasinya.
+**8. DDoS (Distributed Denial of Service)**
+Serangan yang membanjiri sebuah layanan dengan lalu lintas dari banyak sumber sekaligus, sehingga layanan menjadi lambat atau tidak bisa diakses.
 
-**9). Deface**  
--&gt; Merubah tampilan halman suatu website secara paksa dan illegal.
+**9. Shell**
+Program antarmuka untuk memberi perintah ke sistem operasi, misalnya `bash` di Linux. Dalam konteks web hacking, *web shell* adalah script yang ditanam di server agar penyerang bisa menjalankan perintah lewat browser.
 
-**10). Debug**  
--&gt; Kegiatan mencari bug pada aplikasi dan memperbaiki bug yang ditemukan.
+**10. Deface**
+Mengubah tampilan halaman sebuah website secara paksa dan tanpa izin.
 
-**11). XSS**  
--&gt; Adalah suatu cara memasukan code/script HTML kedalam suatu web site dan dijalankan melalui browser di client.
+**11. Debugging**
+Kegiatan mencari penyebab bug dalam program lalu memperbaikinya.
 
-**12). Phising**  
--&gt; Adalah tindakan memperoleh informasi pribadi seperti User ID, password, PIN, nomor rekening bank, nomor kartu kredit Anda secara ilegal.
+**12. XSS (Cross-Site Scripting)**
+Kerentanan yang memungkinkan penyerang menyisipkan script (biasanya JavaScript) ke halaman web, yang kemudian dijalankan di browser pengguna lain.
 
-**13). Keylogger**  
--&gt; Adalah mesin atau software yang dipasang atau diinstal di komputer agar mencatat semua aktivitas yang terjadi pada keyboard (bekerja diam diam alias tidak terketahui oleh kita secara kasat mata)
+**13. Phishing**
+Upaya memancing korban menyerahkan informasi pribadi seperti username, password, PIN, nomor rekening, atau kode OTP, biasanya lewat pesan atau situs yang menyamar sebagai pihak tepercaya.
 
-**14). Fake Login**  
--&gt; Halaman tiruan/palsu yang dibuat untuk mengelabui user, bertujuan untuk mencuri informasi penting dari user (eg. username, password, email). Seperti pada kasus pencurian email n password Friendster, Facebook, dll.
+**14. Keylogger**
+Perangkat keras atau perangkat lunak yang diam-diam merekam semua ketikan keyboard di komputer korban.
 
-**15). Fake Process**  
--&gt; Proses tiruan yang dibuat untuk menyembunyikan nama proses asli, bertujuan untuk mengelabui admin sistem. Seperti mem-fake “./backdoor” menjadi “usr/sbin/httpd”, sehingga ketika di “ps -ax”, proses “./backdoor” berubah menjadi “usr/sbin/httpd”.
+**15. Fake login**
+Halaman login palsu yang meniru situs asli untuk mencuri username, password, dan data penting lain. Ini salah satu bentuk phishing yang paling umum.
 
-**16). Malicious Code/Script**  
--&gt; Kode yang dibuat untuk tujuan jahat atau biasa disebut kode jahat.
+**16. Fake process**
+Proses yang namanya disamarkan agar terlihat seperti proses sistem, untuk mengelabui admin. Misalnya proses `./backdoor` diberi nama `/usr/sbin/httpd` sehingga terlihat normal saat dicek dengan `ps aux`.
 
-**17). Virus**  
--&gt; Kode jahat yang sistim kerjanya seperti virus pada manusia, menggandakan diri dan seperti parasit  
-menopang pada file yang diinfeksinya. File yang terinfeksi menjadi rusak atau ukurannya bertambah. Sekarang kode jenis ini akan sangat mudah terdeteksi pada aplikasi yang memeriksa crc32 dari dirinya.
+**17. Malicious code / malware**
+Kode atau program yang dibuat untuk tujuan jahat.
 
-**18). Worm**  
--&gt; Kode jahat yang sistim kerjanya seperti cacing, menggandakan diri dan menyebar, tidak menopang pada file. Kebanyakan di Indonesia adalah kode jenis ini.
+**18. Virus**
+Malware yang menempel pada file lain (misalnya program) dan menyebar ketika file yang terinfeksi dijalankan.
 
-**19). Trojan**  
--&gt; Kode jahat yang sistim kerjanya seperti kuda trojan pada zaman kerajaan Romawi, masuk ke dalam sistem untuk mengintip dan mencuri informasi penting yg ada didalamnya kemudian mengirimnya kepada pemilik trojan.
+**19. Worm**
+Malware yang bisa menggandakan diri dan menyebar sendiri lewat jaringan, tanpa harus menempel pada file lain.
 
-**20). Backdoor**  
--&gt; Pintu belakang untuk masuk ke sistem yang telah brhasil di exploitasi oleh attacker. Bertujuan untuk jalan masuk lagi ke sistem korban sewaktu-waktu.
+**20. Trojan**
+Malware yang menyamar sebagai program yang berguna agar dipasang oleh korban, lalu diam-diam menjalankan aksi jahat seperti mencuri data atau membuka akses jarak jauh. Namanya diambil dari kisah kuda Troya dalam mitologi Yunani.
+
+**21. Backdoor**
+"Pintu belakang" yang ditanam penyerang di sistem yang sudah berhasil dibobol, supaya bisa masuk lagi kapan saja tanpa melewati autentikasi normal.
