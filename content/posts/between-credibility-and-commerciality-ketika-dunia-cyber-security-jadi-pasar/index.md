@@ -138,5 +138,5 @@ tapi kalau ekosistemnya berubah jadi pasar ego,
 maka yang kita bangun bukan keamanan  
 melainkan ilusi tentangnya.
 
-*Van Lyubov  – Tegalsec*  
+*Danang Avan Maulana – Tegalsec*  
 *“Curiosity builds skills, but integrity defines credibility.”*

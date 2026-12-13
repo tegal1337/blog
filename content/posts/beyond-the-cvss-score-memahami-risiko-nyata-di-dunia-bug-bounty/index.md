@@ -25,7 +25,7 @@ authors:
 *Nilai, dinamika, dan cara memaksimalkan kolaborasi antara peneliti dan vendor*
 
 *“Hadiah” adalah kata paling dangkal ketika orang bicara tentang bug bounty. Di balik nominal dollar/euro/IDR ada jaringan kepercayaan, proses, dan konsekuensi jangka panjang – untuk produk, untuk peneliti, dan untuk ekosistem.*  
-— Van Lyubov / Tegalsec
+— Danang Avan Maulana / Tegalsec
 
 **Pembuka : Dari Hadiah ke Kontrak Sosial**
 
