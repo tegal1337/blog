@@ -1,16 +1,16 @@
 ---
-title: Mengenal XSS (Cross Site Scripting) | Tegal1337
+title: Mengenal XSS (Cross-Site Scripting) | Tegal1337
 date: '2019-10-01T17:25:00+07:00'
-lastmod: '2019-10-01T17:25:00+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /mengenal-xss-cross-site-scripting-tegal1337/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Exploit
 - Hacking
 - Javascript
 - XSS
 tags: []
-description: Hello sobat bounty hunter.. pada kesempatan kali ini saya ingin menuliskan salah satu exploit favorit saya di dunia…
+description: Pengertian XSS (Cross-Site Scripting), dampaknya, contoh lab sederhana dengan PHP, dan cara mencegahnya dengan htmlspecialchars, encoding sesuai konteks, serta CSP.
 wp_id: 2683
 authors:
 - dalpan
@@ -18,24 +18,30 @@ authors:
 
 [![](mengenal-xss-tegal1337-cdd335.png)](mengenal-xss-tegal1337-cdd335.png)
 
-Hello sobat bounty hunter.. pada kesempatan kali ini saya ingin menuliskan salah satu exploit favorit saya di dunia underground, yakni XSS.  
-**Apa sih itu XSS ?**
+Halo, sobat bounty hunter. Kali ini saya ingin membahas salah satu jenis bug favorit saya, yaitu XSS.
 
-XSS (Cross Site Scripting) adalah salah satu jenis serangan yang sangat umum terjadi di web-web manapun, bahkan sekelas Google, Yahoo, Facebook, Etc. jika kita lihat laporan bug didalamnya, kita akan menemukan banyak sekali laporan tentang XSS ini.
+## Apa itu XSS?
 
-Terus impact dari penyerangan ini juga bisa dikatakan sangat berbahaya diantaranya Stealing Cookie (pencurian cookie), Session Hijacking (pembajakan session), Malicious Redirect (pembelokan tujuan) dan masih banyak lagi.
+**XSS (Cross-Site Scripting)** adalah kerentanan yang memungkinkan penyerang menyisipkan script, biasanya JavaScript, ke dalam halaman web, sehingga script tersebut dijalankan oleh browser pengguna lain. XSS termasuk kerentanan yang paling sering ditemukan di aplikasi web, bahkan di perusahaan besar seperti Google, Yahoo, dan Facebook, laporan XSS di program bug bounty mereka sangat banyak.
 
-Typical dari serangan ini ialah melakukan injeksi kode javascript pada sebuah website (target) yang nantinya browser akan mengeksekusi kode/script yang sudah diinjeksi oleh attacker (penyerang) tadi.
+Dampaknya bisa serius, antara lain:
 
-Oh iya kenapa disebut XSS bukan CSS ? pada dasarnya CSS sudah lebih familiar pada dunia desain web yaitu Cascading Style Sheet, maka dipilihlah XSS itu sendiri
+- **Pencurian cookie** (*cookie stealing*) dan **pembajakan sesi** (*session hijacking*), jika cookie sesi tidak dilindungi dengan atribut `HttpOnly`;
+- melakukan aksi atas nama korban di aplikasi tersebut;
+- **pengalihan berbahaya** (*malicious redirect*) ke situs phishing;
+- mengubah tampilan halaman untuk menipu korban.
 
-Ok setelah sedikit memahami tentang pengertian XSS, sekarang kita lanjut pada bagian Testing / Percobaan.
+Pola dasarnya: penyerang memasukkan kode JavaScript ke input yang kemudian ditampilkan kembali oleh website tanpa di-*encode*, sehingga browser menganggapnya sebagai bagian dari halaman dan menjalankannya.
 
-Silahkan buka lab mini saya <https://dalpan.co/lab/xss/form.php>
+Kenapa disebut XSS, bukan CSS? Karena singkatan CSS sudah lebih dulu dipakai untuk *Cascading Style Sheets* di dunia desain web.
 
-Isi dari file form.php tersebut adalah :
+Jenis XSS yang umum dikenal ada tiga: **reflected** (payload ikut di request dan langsung dipantulkan di respons), **stored** (payload tersimpan di database dan tampil ke pengguna lain), dan **DOM-based** (terjadi sepenuhnya di JavaScript sisi browser).
 
-```
+## Percobaan di lab
+
+Buat file `form.php` berikut di komputer sendiri:
+
+```php
 <html>
 <head>
 <title>Mengenal XSS | Tegal1337</title>
@@ -47,85 +53,65 @@ Isi dari file form.php tersebut adalah :
 <input type="submit" value="Search" />
 </form>
 <?php
-if (isset($_POST['q'])) echo 'Kamu mencari: '. $_POST['q'];
+if (isset($_POST['q'])) echo 'Kamu mencari: ' . $_POST['q'];
 ?>
 </body>
 </html>
 ```
 
-Kita coba tuliskan simple payload berikut :
+Jalankan dengan server bawaan PHP, lalu buka `http://localhost:8000/form.php`:
 
-```
-<script>alert(document.domain);</script>
+```bash
+php -S localhost:8000
 ```
 
-Nantinya akan muncul pop up seperti ini :
+Masukkan payload sederhana berikut ke kolom pencarian:
+
+```html
+<script>alert(document.domain)</script>
+```
+
+Akan muncul pop-up seperti ini:
 
 [![](xss-0edf1e.png)](xss-0edf1e.png)
 
-Sudah jelas script/kode yang kita inputkan tadi tereksekusi, ini menandakan web tersebut vuln terhadap serangan XSS ini.
+Script yang kita masukkan tereksekusi, artinya halaman tersebut rentan XSS (jenis *reflected*).
 
-Selanjutnya, bagaimana cara mencegah atau memperbaiki bug XSS ini ?  
-Untuk memperbaiki (patching) bug ini kita bisa gunakan PHP Function yang nantinya akan menfilter sebuah tag yang diinputkan.
+## Cara mencegahnya
 
-- htmlspecialchars() yang mentransmutasikan semua karakter “&lt;” dan “&gt;” ke “& lt;” dan “& gt”.
-- Atau htmlentities(), yang menggantikan semua karakter dalam entitas yang sesuai.
+**1. Encode output sesuai konteks.** Di PHP, gunakan `htmlspecialchars()` setiap kali menampilkan data dari pengguna ke dalam HTML. Fungsi ini mengubah karakter khusus menjadi *HTML entity*: `<` menjadi `&lt;`, `>` menjadi `&gt;`, `&` menjadi `&amp;`, `"` menjadi `&quot;`, dan dengan flag `ENT_QUOTES`, `'` menjadi `&#039;`.
 
-PHP Code :
-
-```
-<?
-
-$input = '<script>alert(1);</script>';
-
-echo htmlspecialchars($input) . '<br />';
-echo htmlentities($input);
-
+```php
+<?php
+if (isset($_POST['q'])) {
+    echo 'Kamu mencari: ' . htmlspecialchars($_POST['q'], ENT_QUOTES, 'UTF-8');
+}
 ?>
 ```
 
-Contoh htmlentities() :
+`htmlentities()` bekerja serupa, tetapi mengubah **semua** karakter yang punya padanan entity (misalnya huruf beraksen), bukan hanya karakter khusus HTML. Untuk mencegah XSS, `htmlspecialchars()` sudah cukup.
 
-```
+```php
 <?php
 $str = "A 'quote' is <b>bold</b>";
-
-echo htmlentities($str);
-echo htmlentities($str, ENT_QUOTES);
+echo htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
+// Output: A &#039;quote&#039; is &lt;b&gt;bold&lt;/b&gt;
 ?>
 ```
 
-Maka nantinya akan menghasilkan output seperti berikut :
+**2. Perhatikan konteks.** `htmlspecialchars()` aman untuk isi elemen HTML dan nilai atribut yang diberi tanda kutip. Tapi tidak cukup untuk konteks lain, misalnya di dalam tag `<script>`, di atribut event seperti `onclick`, atau di URL `href="javascript:..."`. Untuk konteks tersebut, perlu encoding atau validasi yang berbeda. Template engine modern (seperti Twig atau Blade) melakukan *auto-escaping* sehingga lebih aman.
 
-Pertama : A ‘quote’ is &lt;b&gt;bold&lt;/b&gt;  
-Kedua : A &#039;quote&#039; is &lt;b&gt;bold&lt;/b&gt;
+**3. Jangan andalkan `strip_tags()`.** Fungsi ini menghapus tag HTML, dan bisa diberi pengecualian untuk tag tertentu seperti `<b>` atau `<p>`. Namun tag yang diizinkan tetap bisa disisipi atribut berbahaya, misalnya `<p onmouseover=...>`. Kalau memang perlu mengizinkan sebagian HTML, gunakan *sanitizer* khusus seperti HTML Purifier.
 
-Contoh htmlspecialchars() :
-
-```
-<?php
-$new = htmlspecialchars("<a href='test'>Test</a>", ENT_QUOTES);
-echo $new;
-?>
-```
-
-Output code diatas : &lt;a href=’test’&gt;Test&lt;/a&gt;
-
-Strip_tags() function, sebagai gantinya, menghapus semua elemen HTML, kecuali elemen tertentu yang perlu diizinkan seperti &lt;i&gt;, &lt;b&gt; atau &lt;p&gt;.
-
-Contoh strip_tags () :
-
-```
+```php
 <?php
 $text = '<p>Test paragraph.</p><!-- Comment --> Other text';
-echo strip_tags($text);
-
-echo "n";
-// allow <p>
-echo strip_tags($text, '<p>');
+echo strip_tags($text);         // Test paragraph. Other text
+echo "\n";
+echo strip_tags($text, '<p>');  // <p>Test paragraph.</p> Other text
 ?>
 ```
 
-Sekarang kita tahu setidaknya bahwa dengan fungsi-fungsi PHP diatas bisa menanggulangi resiko serangan XSS walaupun masih ada bebera code bypass nya.
+**4. Tambahkan lapisan pertahanan.** Pasang *Content Security Policy* (CSP) untuk membatasi script yang boleh dijalankan, dan atribut `HttpOnly` pada cookie sesi agar tidak bisa dibaca JavaScript.
 
-Mungkin itu saja yang bisa saya jelaskan, kurang lebihnya mohon dimaafkan 🙂
+Dengan langkah-langkah di atas, risiko XSS bisa ditekan jauh, meskipun selalu ada kemungkinan bypass kalau encoding tidak sesuai konteks.

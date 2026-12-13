@@ -1,16 +1,16 @@
 ---
-title: 'Metasploit 5.0 releases : bring many features and capabilities'
+title: 'Metasploit 5.0 Rilis: Bawa Banyak Fitur dan Kemampuan Baru'
 date: '2019-01-12T15:55:00+07:00'
-lastmod: '2019-01-12T15:55:00+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /metasploit-5-0-releases-bring-many-features-and-capabilities/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Exploit
 - Hacking Tools
 - Metasploit
 - Tools
 tags: []
-description: Proyek Metasploit adalah proyek keamanan komputer yang menyediakan informasi tentang kerentanan keamanan dan bantuan dalam pengujian penetrasi dan…
+description: Ringkasan fitur baru Metasploit Framework 5.0, dari database sebagai layanan RESTful, API JSON-RPC, modul evasion, sampai dukungan modul Python dan Go, plus cara instalnya.
 wp_id: 2687
 authors:
 - dalpan
@@ -18,30 +18,34 @@ authors:
 
 [![](metasploit-framework-tegal1337-5643a9.png)](metasploit-framework-tegal1337-5643a9.png)
 
-Proyek Metasploit adalah proyek keamanan komputer yang menyediakan informasi tentang kerentanan keamanan dan bantuan dalam pengujian penetrasi dan pengembangan signature IDS. Metasploit adalah platform pengujian penetrasi yang memungkinkan kalian menemukan, mengeksploitasi, dan memvalidasi kerentanan. Platform ini mencakup Kerangka Metasploit dan mitra komersialnya, seperti Metasploit Pro.
+Proyek Metasploit adalah proyek keamanan komputer yang menyediakan informasi tentang kerentanan dan membantu pengujian penetrasi serta pengembangan *signature* IDS. Metasploit adalah platform untuk menemukan, mengeksploitasi, dan memvalidasi kerentanan. Platform ini terdiri dari **Metasploit Framework** yang open source dan versi komersialnya, **Metasploit Pro**, yang dikembangkan oleh Rapid7.
 
 > Metasploit Framework 5.0 telah dirilis!
 >
-> Metasploit 5.0 menghadirkan banyak fitur baru, termasuk basis data baru dan API otomatisasi, modul dan pustaka evasion, dukungan bahasa, peningkatan kinerja, dan kemudahan penggunaan.
+> Metasploit 5.0 menghadirkan banyak fitur baru, termasuk database dan API otomatisasi yang baru, modul dan pustaka *evasion*, dukungan bahasa tambahan, peningkatan kinerja, dan kemudahan penggunaan.
 
-Lihat pengumuman lebih detail [disini](https://blog.rapid7.com/2019/01/10/metasploit-framework-5-0-released/)
+Pengumuman lengkapnya bisa dibaca di [blog Rapid7](https://blog.rapid7.com/2019/01/10/metasploit-framework-5-0-released/).
 
-Berikut ini adalah high-lever overview dari fitur dan kemampuan Metasploit 5.0.
+Berikut gambaran umum fitur dan kemampuan Metasploit 5.0:
 
-- Pengguna Metasploit sekarang dapat menjalankan database PostgreSQL dengan sendirinya sebagai layanan RESTful, yang memungkinkan beberapa konsol Metasploit dan alat eksternal untuk berinteraksi dengannya.
-- Pemrosesan paralel basis data dan operasi msfconsole reguler meningkatkan kinerja dengan melepas beberapa operasi massal ke layanan basis data.
-- API JSON-RPC memungkinkan pengguna untuk mengintegrasikan Metasploit dengan alat dan bahasa tambahan.
-- Rilis ini menambahkan web service framework umum untuk mengekspos database dan API otomasi; kerangka kerja ini mendukung otentikasi tingkat lanjut dan operasi bersamaan. Baca lebih lanjut tentang cara mengatur dan menjalankan layanan baru ini disini.
-- Menambahkan jenis modul dan pustaka evasion untuk memungkinkan pengguna menghasilkan muatan penghindaran tanpa harus menginstal alat eksternal. Baca penelitian yang mendukung modul penghindaran [disini.](https://www.rapid7.com/info/encapsulating-antivirus-av-evasion-techniques-in-metasploit-framework) Modul penghindaran pertama Rapid7 ada [disini.](https://github.com/rapid7/metasploit-framework/pull/10759)
-- Fitur metashell memungkinkan pengguna untuk menjalankan pada background session dan berinteraksi dengan shell sessions tanpa perlu meningkatkan ke parameter sessions
-- Modul eksternal menambahkan dukungan Metasploit untuk Python dan Go di samping Ruby.
-- Modul apa pun dapat menargetkan beberapa host dengan menetapkan RHOSTS ke kisaran IP, atau dengan merujuk file host dengan file: // opsi. Metasploit sekarang memperlakukan RHOST dan RHOSTS sebagai opsi yang identik.
-- Mekanisme pencarian yang diperbarui meningkatkan waktu mulai Famework dan menghilangkan ketergantungan basis data.
+- **Database sebagai layanan.** Database PostgreSQL kini bisa dijalankan sebagai layanan RESTful tersendiri, sehingga beberapa `msfconsole` dan tool eksternal bisa memakainya bersama.
+- **Kinerja lebih baik.** Sebagian operasi massal dipindahkan ke layanan database dan dijalankan paralel dengan operasi `msfconsole` biasa.
+- **API JSON-RPC** untuk mengintegrasikan Metasploit dengan tool dan bahasa lain.
+- **Web service framework** untuk mengekspos database dan API otomatisasi, lengkap dengan autentikasi dan dukungan operasi bersamaan.
+- **Modul dan pustaka evasion** untuk membuat payload yang menghindari deteksi antivirus tanpa perlu tool eksternal. Modul evasion pertamanya bisa dilihat di [pull request ini](https://github.com/rapid7/metasploit-framework/pull/10759).
+- **Metashell**, yang memungkinkan sesi shell dijalankan di *background* dan diakses kembali tanpa harus meng-*upgrade* ke sesi Meterpreter.
+- **Modul eksternal** kini bisa ditulis dalam Python dan Go, selain Ruby.
+- **Banyak target sekaligus.** Modul apa pun bisa menargetkan banyak host dengan mengisi `RHOSTS` berupa rentang IP atau file daftar host dengan format `file://`. Opsi `RHOST` dan `RHOSTS` kini diperlakukan sama.
+- **Pencarian modul yang diperbarui** mempercepat waktu mulai framework dan tidak lagi bergantung pada database.
 
-Cara Menginstall Metasploit 5.0 di Linux :
+## Cara menginstal di Linux
 
-```
-$ curl https://raw.githubusercontent.com/rapid7/metasploit-omnibus/master/config/templates/metasploit-framework-wrappers/msfupdate.erb > msfinstall && 
-chmod 755 msfinstall && 
+```bash
+curl https://raw.githubusercontent.com/rapid7/metasploit-omnibus/master/config/templates/metasploit-framework-wrappers/msfupdate.erb > msfinstall && \
+chmod 755 msfinstall && \
 ./msfinstall
 ```
+
+Di Kali Linux, Metasploit sudah tersedia di repository dan cukup diperbarui lewat `sudo apt update && sudo apt install metasploit-framework`.
+
+> **Catatan pembaruan:** Metasploit 5 sudah lama digantikan oleh versi 6 dan seterusnya. Script instalasi di atas akan memasang versi terbaru, bukan versi 5.

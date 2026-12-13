@@ -1,13 +1,13 @@
 ---
 title: Atribut Pemrograman Bahasa C++ | Tegal1337
 date: '2019-08-31T08:18:00+07:00'
-lastmod: '2019-08-31T08:18:00+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /atribut-pemrograman-bahasa-c-tegal1337/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Cpp
 tags: []
-description: Sebelumnya kita sudah belajar tentang Fungsi dan Struktur Dasar Bahasa C++, Bagi anda yang belum membacanya, anda bisa…
+description: Belajar atribut dasar pemrograman C++, yaitu komentar, pengenal (identifier), konstanta, variabel, dan tipe data, lengkap dengan contoh benar dan salah.
 wp_id: 2684
 authors:
 - dalpan
@@ -15,145 +15,113 @@ authors:
 
 [![](Atribute-Pemrograman-C-2B-2B-defeb9.png)](Atribute-Pemrograman-C-2B-2B-defeb9.png)
 
-Sebelumnya kita sudah belajar tentang [Fungsi dan Struktur Dasar Bahasa C++](/fungsi-dan-struktur-dasar-pemrograman-bahasa-c-tegal1337/), Bagi anda yang belum membacanya, anda bisa klik [disini](/fungsi-dan-struktur-dasar-pemrograman-bahasa-c-tegal1337/).  
-sekarang kita lanjut pada bagian Atribut yang digunakan dalam Bahasa C++
+Sebelumnya kita sudah belajar tentang [Fungsi dan Struktur Dasar Bahasa C++](/fungsi-dan-struktur-dasar-pemrograman-bahasa-c-tegal1337/). Sekarang kita lanjut ke atribut-atribut yang dipakai dalam bahasa C++.
 
-**1. Komentar**
+## 1. Komentar
 
-Komentar pada suatu baris program merupakan suatu hal yang sangat penting sebagai dokumentasi jika suatu saat dilakukan modifikasi dan tidak ikut dibaca pada saat proses kompilasi.  
-komentar menggunakan tanda //, digunakan untuk memberikan komentar atas perintah yang ada dibawahnya.
+Komentar adalah catatan di dalam kode yang tidak ikut diproses saat kompilasi. Komentar sangat penting sebagai dokumentasi, misalnya ketika suatu saat program perlu diubah.
 
-Contoh :
+Komentar satu baris menggunakan tanda `//`. Semua teks setelah `//` sampai akhir baris diabaikan oleh compiler.
 
-```
+```cpp
 // Program ini dibuat pada tahun 2019
-
-int luas; //deklarasi variabel luas
+int luas; // deklarasi variabel luas
 ```
 
-Ada lagi koomentar yang menggunakan /\*komentar\*/, ini digunakan untuk menuliskan komentar yang banyaknya satu baris atau lebih.
+Untuk komentar satu baris atau lebih, gunakan `/* ... */`:
 
-Contoh :
-
-```
-/* Program dibuat pada tahun 2019
-
-pada saat saya masih kuliah disemester 3*/
-
+```cpp
+/* Program dibuat pada tahun 2019,
+   saat saya masih kuliah semester 3 */
 int /* bertipe data integer */ luas;
- 
 ```
 
-**2. Pengenal**
+## 2. Pengenal (identifier)
 
-Pengenal merupakan pengidentifikasi dari nama-nama yang akan dideklarasikan agar kompiler dapat mengenalnya, meliputi nama variabel, konstanta, fungsi, kelas, template, maupun namespace.
+Pengenal adalah nama yang kita berikan agar dikenali compiler, misalnya nama variabel, konstanta, fungsi, kelas, template, atau namespace.
 
-Adapaun hal-hal yang berkaitan dengan pengenal antara lain :
+Aturan penulisan pengenal:
 
-– C++ bersifat case sensitive, misalnya penulisan huruf kecil dan kapital dianggap berbeda Luas dan luas.
+- **C++ bersifat case sensitive.** `Luas` dan `luas` dianggap dua nama yang berbeda.
+- **Tidak boleh diawali angka.** Angka boleh dipakai setelah huruf atau garis bawah.
 
-– Tidak boleh diawali dengan angka atau seluruh pengenal berupa angka. Tetapi jika huruf awal dengan karakter dan selanjutnya adalah angka diperbolehkan. Contoh :
+  ```cpp
+  int gaji;       // benar
+  int gajike13;   // benar
+  int 2006;       // salah, seluruhnya angka
+  int 2kali;      // salah, diawali angka
+  ```
 
-```
-int gaji; //benar
+- **Tidak boleh mengandung spasi.**
 
-int gajike13; //benar
+  ```cpp
+  int tgllahir;   // benar
+  int tgl_lahir;  // benar, garis bawah diperbolehkan
+  int tgl lahir;  // salah, mengandung spasi
+  ```
 
-int 2006; //salah karena seluruhnya angka
+- **Tidak boleh mengandung tanda baca atau simbol** seperti `#`, `@`, `?`, `!`, `&`, atau `-`.
 
-int 2kali; //salah karena diawali dengan angka
-```
+  ```cpp
+  int tgllahir;   // benar
+  int tgl&lahir;  // salah
+  int tgl-lahir;  // salah
+  ```
 
-– Tidak boleh mengandung spasi, Contoh :
+- **Tidak boleh memakai kata kunci (keyword)** C++.
 
-```
-int tgllahir; //benar
+  ```cpp
+  int break;      // salah, break adalah keyword
+  int while;      // salah, while adalah keyword
+  int panjang;    // benar
+  ```
 
-int tgl lahir; //salah karena menggunakan spasi
-```
+## 3. Konstanta
 
-– Tidak boleh menggunakan tanda baca dan simbol-simbol (#, @, ?,!, & dan lainya). Contoh :
+Konstanta adalah pengenal yang nilainya tetap dan tidak bisa diubah selama program berjalan, misalnya nilai π (pi) yang selalu sekitar 3.14.
 
-```
-int tgllahir; //benar
+Ada dua cara membuat konstanta.
 
-int tgl&lahir; //salah
+**Dengan preprocessor directive `#define`.** Perhatikan bahwa `#define` **tidak** diakhiri titik koma. Kalau diberi titik koma, titik koma itu ikut tersalin setiap kali nama konstanta dipakai dan bisa menimbulkan error.
 
-int tgl-lahir; //salah
-```
-
-– Tidak boleh menggunakan kata kunci (keywords). Contoh :
-
-```
-int break; //salah, karena break merupakan keywords
-
-int while; //salah, karena while merupakan keywords
-
-int panjang; //benar
-```
-
-**3. Konstanta**
-
-Konstanta adalah jenis pengenal yang bersifat konstan atau tetap, sehingga nilai dari konstanta di dalam program tidak dapat diubah. Konstanta berguna untuk menentukan nilai yang bersifat tetapan, misalnya phi selalu bernilai 3.14.
-
-Penggunaan konstanta dapat dilakukan dengan 2 cara yaitu :
-
-–  Menggunakan Prepocessor Directive #define
-
-```
-#define phi 3.14; 
-
-#define max 1000;
+```cpp
+#define PI 3.14
+#define MAX 1000
 ```
 
-– Menggunakan kata kunci Const
+**Dengan kata kunci `const`** (cara yang lebih dianjurkan di C++, karena konstanta punya tipe data yang jelas):
 
-```
-const double phi=3.14;
-
-const long max=1000;
-
-const char lagi=Y';
+```cpp
+const double PI = 3.14;
+const long MAX = 1000;
+const char LAGI = 'Y';
 ```
 
-**4 Variabel**
+## 4. Variabel
 
-Variabel adalah pengenal yang mempunyai nilai dinamis sehingga nilai yang disimpan didalamnya dapat diubah selama program berjalan sesuai dengan kebutuhan. Contoh :
+Variabel adalah pengenal yang nilainya bisa berubah selama program berjalan.
 
-```
-int panjang; //deklarasi variabel 'panjang' bertipe integer
-
-int lebar, luas; //deklarasi variabel 'lebar' dan 'luas', keduanya bertipe integer
-```
-
-pada deklarasi variabel bisa juga dilakukan inisialisai (pemberian nilai awal), contoh :
-
-```
-int panjang=10; //deklarasi variabel 'panjang' bertipe integer bernilai 10
-
-double tunjangan=1.25; //variabel 'tunjangan' bertipe double dengan nilai awal 1.25
+```cpp
+int panjang;      // deklarasi variabel 'panjang' bertipe integer
+int lebar, luas;  // deklarasi 'lebar' dan 'luas', keduanya integer
 ```
 
-**5. Tipe Data**
+Variabel juga bisa langsung diberi nilai awal (inisialisasi):
 
-Tipe data berfungsi untuk mempresentasikan jenis dari sebuah nilai yang terdapat dalam program. Penggunaan tipe data yang benar sangat mendukung efisiensi program karena tipe data yang juga berpengaruh terhadap kapasitas data.
+```cpp
+int panjang = 10;         // 'panjang' bernilai 10
+double tunjangan = 1.25;  // 'tunjangan' bertipe double dengan nilai awal 1.25
+```
 
-Dalam C++ terdapat beberapa tipe data dasar yang telah didefinisikan yaitu tipe bilangan bulat (integer), bilangan riil (floating point), logika (boolean), dan teks (character/string).
+## 5. Tipe data
 
-– Tipe bilangan bulat (Integer)
+Tipe data menentukan jenis nilai yang disimpan dan berapa banyak memori yang dipakai. Memilih tipe data yang tepat membuat program lebih efisien.
 
-Tipe ini digunakan untuk data-data angka bilangan bulat  (yang tidak mengandung angka dibelakang koma), misal 21, 100, 200, 1928 dan seterusnya.
+Tipe data dasar di C++:
 
-– Tipe bilangan riil (Floating point)
+- **Bilangan bulat (`int`, `long`, dan sejenisnya)** untuk angka tanpa koma, misalnya 21, 100, atau 1928.
+- **Bilangan riil (`float`, `double`)** untuk angka pecahan, misalnya 21.67 atau 100.567.
+- **Logika (`bool`)** yang hanya punya dua nilai, `true` dan `false`. Saat dikonversi ke angka, `true` bernilai 1 dan `false` bernilai 0, sedangkan angka selain 0 dianggap `true`.
+- **Karakter dan teks.** Satu karakter memakai `char`, misalnya `'A'`. Untuk teks (kumpulan karakter), C++ modern memakai `std::string` dari header `<string>`. Gaya lama peninggalan C memakai `char*` atau array `char`.
 
-Tipe data ini digunakan untuk data-data angak bilangan riil atau pecahan (mengandung angka dibelakang koma), misal 21.67, 100.567, 1929.156, dan seterusnya.
-
-– Tipe logika (Boolean)
-
-Tipe data boolean digunakan untuk mempresentasikan data-data yang hanya mengandung dua buah nilai, yaitu nilai true (yang dipresentasikan selain 0) dan nilai false (dipresentasikan dengan 0).
-
-– Teks (character/string)
-
-Tipe data ini mempresentasikan data-data yang berupa karakter. Tipe data ini dinyatakan dengan char, sedangkan untuk string (=kumpulan karakter) dinyatakan sebagai pointer dari char, yang ditulis dengan char\*.
-
-Setelai mempelajari mengenai Atribut pemrograman dalam Bahasa C++, selanjutnya kita akan membahas mengenai “Statement Menampilkan Teks atau Nilai Konstanta dan Variabel”
+Setelah memahami atribut pemrograman C++, selanjutnya kita akan membahas cara menampilkan teks, nilai konstanta, dan variabel ke layar.

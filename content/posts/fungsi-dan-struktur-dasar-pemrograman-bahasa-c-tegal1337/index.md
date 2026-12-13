@@ -1,13 +1,13 @@
 ---
 title: Fungsi dan Struktur Dasar Pemrograman Bahasa C++ | Tegal1337
 date: '2019-08-31T08:02:00+07:00'
-lastmod: '2019-08-31T08:02:00+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /fungsi-dan-struktur-dasar-pemrograman-bahasa-c-tegal1337/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Cpp
 tags: []
-description: Bahasa pemrograman Bahasa C atau C language Programming pada awalnya dikembangkan untuk digunakan pada system operasi Unix dan…
+description: Sejarah singkat bahasa C dan C++, pengertian fungsi, dan struktur dasar program C++, mulai dari preprocessor directive
 wp_id: 2685
 authors:
 - dalpan
@@ -15,54 +15,64 @@ authors:
 
 [![](Fungsi-dan-Struktur-Dasar-C-2B-2B-b81ee0.png)](Fungsi-dan-Struktur-Dasar-C-2B-2B-b81ee0.png)
 
-Bahasa pemrograman Bahasa C atau C language Programming pada awalnya dikembangkan untuk digunakan pada system operasi Unix dan dikembangkan dari bahasa pemrograman yang muncul terlebih dahulu, yaitu Algol-60 (1960), CPL (1963), BPCL (1967) dan B (1970). Seiring dengan perkembangan bahasa pemrograman, bahasa C kemudian dikenal dengan C++. Bahasa pemrograman ini berorientasi pada objek sehingga memungkinkan pembuatan program menjadi lebih mudah dan cepat.
+Bahasa pemrograman **C** awalnya dikembangkan oleh Dennis Ritchie di Bell Labs untuk membangun sistem operasi Unix. Bahasa C merupakan pengembangan dari bahasa-bahasa sebelumnya, yaitu ALGOL 60, CPL, BCPL, dan B.
 
-Fasilitas penting yang ada pada C++ adalah pembentukan class yang akan mampu melakukan operasi-operasi pemrograman enkapsulasi (perlindungan atas data dan fungsi class), inheritance (pewarisan data dan fungsi class) dan polymorphism (menggunakan satu nama fungsi untuk beberapa tujuan operasi program).  
- **Fungsi di Dalam Bahasa Pemrograman C++**
+**C++** adalah bahasa terpisah yang dikembangkan oleh Bjarne Stroustrup sebagai perluasan dari C. C++ menambahkan dukungan **pemrograman berorientasi objek**, sehingga program besar lebih mudah disusun dan dikelola. Sebagian besar kode C tetap bisa dikompilasi sebagai C++.
 
-Fungsi merupakan sub program yang sengaja ditulis untuk mengerjakan tugas tertentu sehingga memberikan suatu keluaran nilai. Ketika program sudah berjalan fungsi dapat dipandang sebagai kotak hitam (Black Box) dimana kita tidak perlu berfikir apa yang dikerjakan dalam fungsi itu, tetapi dengan parameter yang telah disiapkan secara otomatis akan menghasilkan nilai yang kita inginkan.
+Fasilitas penting di C++ adalah **class**, yang mendukung tiga konsep utama:
 
-Program yang dibuat dengan menggunakan C++ dapat memiliki beberapa fungsi, tetapi setidaknya memiliki fungsi utama, yaitu main(). Selanjutnya definisi fungsi-fungsi lain dilakukan diluar fungsi itu. Dalam C++ kode yang dibaca adalah kode-kode yang terdapat pada fungsi utama, sehingga jika terdapat pemanggilan fungsi lain maka program akan mencari nama fungsi tersebut untuk dieksekusi dan akan kembali ke fungsi utama setelah fungsi itu selesai dikerjakan.
+- **Enkapsulasi:** melindungi data dan fungsi di dalam class.
+- **Pewarisan (inheritance):** class baru bisa mewarisi data dan fungsi dari class lain.
+- **Polimorfisme (polymorphism):** satu nama fungsi bisa dipakai untuk beberapa perilaku berbeda.
 
-**Struktur Dasar Bahasa Pemrograman C++**  
-Program yang dibuat dengan bahasa C++ selalu diawali dengan *Prepocessor Directive*, yaitu perintah yang diawali dengan tanda pound (#). Khusu untuk bagian awal program, selalu menggunakan *Directive #include* yang digunakan  untuk mendefinisikan file header didalam kode program. File header file yang berekstensi *.h*) adalah file yang berisi fungsi-fungsi dan telah dikompilasi sebelumnya. Cara penulisanya adalah :
+## Fungsi dalam C++
 
-#include “nama_file”
+Fungsi adalah subprogram yang ditulis untuk mengerjakan tugas tertentu, dan biasanya menghasilkan sebuah nilai. Saat dipakai, fungsi bisa dianggap sebagai **kotak hitam** (*black box*): kita cukup memberi parameter yang dibutuhkan, dan fungsi akan mengembalikan hasilnya tanpa kita perlu memikirkan isinya.
 
-contoh :
+Program C++ bisa punya banyak fungsi, tapi minimal harus punya satu fungsi utama, yaitu `main()`. Program selalu mulai dijalankan dari `main()`. Ketika `main()` memanggil fungsi lain, program menjalankan fungsi tersebut, lalu kembali ke `main()` setelah fungsi itu selesai.
 
+## Struktur dasar program C++
+
+Program C++ biasanya diawali dengan **preprocessor directive**, yaitu perintah yang diawali tanda pagar (`#`). Yang paling sering dipakai adalah `#include`, untuk memasukkan *header file* berisi deklarasi fungsi dan class yang sudah disediakan.
+
+Ada dua cara penulisan:
+
+```cpp
+#include <iostream>    // header standar, dicari di direktori sistem
+#include "hitung.h"    // header buatan sendiri, dicari di folder project dulu
 ```
-#include "stdio.h";
-#include "termios.h";
-#include "iostream.h";
-```
 
-Setelah prepocessor didefinisikan, diikuti dengan deklarasi fungsi. Adapun fungsi pertama yang harus ada di dalam program C++ sudah ditentukan namanya, yaitu bernama fungsi main() yang ditulis dengan di awali tipe fungsi, misal void main(), int main() ataupun char main(). fungsi selalu dibuka dengan kurung kurawal buka ‘{‘ dan diakhiri dengan kurung kurawal tutup ‘}’
+Catatan:
 
-Struktur dasar program :
+- Directive **tidak** diakhiri titik koma.
+- Header standar C++ modern ditulis tanpa `.h`, misalnya `<iostream>`, bukan `<iostream.h>` yang sudah usang.
+- Header dari bahasa C bisa dipakai dengan awalan `c`, misalnya `<cstdio>` untuk `stdio.h`.
 
-```
-Prepocessor directive;
+Setelah directive, ditulis definisi fungsi. Fungsi `main()` **wajib** mengembalikan `int` menurut standar C++, jadi tulis `int main()`, bukan `void main()`. Isi fungsi selalu diapit kurung kurawal `{` dan `}`.
 
-Fungsi Utama()
+Struktur dasar program:
 
-{
+```cpp
+#include <iostream>
+using namespace std;
 
- deklarasi Variabel;
+// deklarasi fungsi lain
+int tambah(int a, int b);
 
- statement-statement;
+int main() {
+    // deklarasi variabel
+    int hasil;
 
+    // statement-statement
+    hasil = tambah(2, 3);
+    cout << "Hasil: " << hasil << endl;
+
+    return 0;
 }
 
-Fungsi lain()
-
-{
-
- Deklarasi Variabel;
-
- statement-statement;
-
+int tambah(int a, int b) {
+    return a + b;
 }
 ```
 
-Setelah memehami Fungsi dan Struktur dasar dalam Bahasa Pemrograman C++, selanjutnya kita akan belajar [Atribut-atribut yang digunakan dalam C++](/atribut-pemrograman-bahasa-c-tegal1337/)
+Setelah memahami fungsi dan struktur dasar C++, selanjutnya kita akan belajar [atribut-atribut yang digunakan dalam C++](/atribut-pemrograman-bahasa-c-tegal1337/).
