@@ -14,7 +14,7 @@ authors:
 - dalpan
 ---
 
-Sebelumnya kita sudah belajar tentang [Percabangan (Selection) dengan IF, Nested IF dan Switch di C++](https://www.tegal-1337.com/2019/10/mengenal-percabangan-selection-dengan.html), Bagi anda yang belum membacanya, anda bisa klik [disini](https://www.tegal-1337.com/2019/10/mengenal-percabangan-selection-dengan.html).  
+Sebelumnya kita sudah belajar tentang [Percabangan (Selection) dengan IF, Nested IF dan Switch di C++](/mengenal-percabangan-selection-dengan-if-nested-if-dan-switch-c/), Bagi anda yang belum membacanya, anda bisa klik [disini](/mengenal-percabangan-selection-dengan-if-nested-if-dan-switch-c/).  
 sekarang kita lanjut pada bagian Mengenal Array pada C++
 
 [![](mengenal-array-c-2B-2B-tegal1337-7ed848.png)](mengenal-array-c-2B-2B-tegal1337-7ed848.png)
@@ -125,4 +125,4 @@ Maka hasilnya akan seperti ini :
 
 [![](array2-81514b.png)](array2-81514b.png)
 
-Setelah mempelajari mengenai [Array di C++](https://www.tegal-1337.com/2019/10/mengenal-array-di-c-tegal1337.html), selanjutnya kita akan membahas mengenai “Fungsi Prosedural (Fungsi Tanpa Nilai Balik) pada C++”
+Setelah mempelajari mengenai [Array di C++](/mengenal-array-di-c-tegal1337/), selanjutnya kita akan membahas mengenai “Fungsi Prosedural (Fungsi Tanpa Nilai Balik) pada C++”

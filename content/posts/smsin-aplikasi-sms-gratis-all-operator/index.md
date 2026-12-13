@@ -1,46 +1,44 @@
 ---
 title: SMSin | Aplikasi SMS Gratis All Operator
 date: '2018-03-10T22:34:00+07:00'
-lastmod: '2018-03-10T22:34:00+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /smsin-aplikasi-sms-gratis-all-operator/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Info IT
 tags: []
-description: Semakin banyaknya aplikasi yang memudahkan dalam komunikasi, Sekarang telah hadir aplikasi sms gratis yang bernama SMSin. Apa aja…
+description: SMSin, aplikasi Android untuk mengirim SMS gratis ke semua operator hanya dengan koneksi internet. Fitur, perbedaan dua versinya, dan catatan keamanan.
 wp_id: 3967
 authors:
 - dalpan
 ---
 
-Semakin banyaknya aplikasi yang memudahkan dalam komunikasi, Sekarang telah hadir aplikasi sms gratis yang bernama SMSin. Apa aja sih fitur dalam aplikasi ini ? Berikut beberapa fiturnya
+> **Catatan pembaruan:** kedua aplikasi yang dibahas di artikel ini sudah tidak tersedia lagi di Google Play Store, sehingga tautan unduhannya sudah saya hapus. Artikel ini dibiarkan sebagai arsip. Jangan mengunduh APK aplikasi semacam ini dari situs pihak ketiga, karena aplikasi "SMS gratis" palsu termasuk kedok malware yang umum di Android.
+
+Aplikasi komunikasi makin banyak, dan salah satunya adalah aplikasi SMS gratis bernama **SMSin**. Berikut fiturnya.
 
 [![](export--284-29-16e752.png)](export--284-29-dfb980.png)
 
-- SMS gratis tanpa pulsa hanya membutuhkan koneksi internet
-- Fast dalam mengirim pesan
-- Terdapat Kotak Masuk
-- Mempunyai informasi detail dari pengiriman SMS
-- Verifikasi Captcha
+- Mengirim SMS tanpa pulsa, cukup dengan koneksi internet
+- Pengiriman pesan cepat
+- Ada kotak masuk
+- Ada informasi detail status pengiriman SMS
+- Verifikasi captcha sebelum mengirim
 
-Aplikasi ini memberikan kemudahan berkomunikasi, sama halnya penggunaan aplikasi WhatsApp namun penerima harus mempunyai koneksi internet. Sedangkan aplikasi SMSin ini hanya si pengirim lah yang membutuhkan koneksi internet.
+Konsepnya mirip WhatsApp, bedanya di WhatsApp penerima juga harus punya koneksi internet. Di SMSin, hanya pengirim yang butuh internet. Penerima menerima SMS biasa.
 
-Kalian bisa download **[disini](https://play.google.com/store/apps/details?id=com.habibihza.smsin&hl=in)**
-
-Adapun aplikasi serupa dan memeliki nama yang sama yaitu SMSin namun logonya berbeda.
+Ada juga aplikasi lain dengan nama yang sama, SMSin, tapi logonya berbeda.
 
 [![](export--287-29-7b544f.png)](export--287-29-1d4f55.png)
 
-Fitur untuk aplikasi ini hampir sama dengan aplikasi yang di atas yaitu :
+Fiturnya hampir sama dengan aplikasi pertama:
 
-- SMS gratis tanpa pulsa hanya perlu koneksi internet
-- Fast dalam mengirim pesan
-- Terdapat Kotak Masuk
-- Mempunyai informasi detail dari pengiriman pesan
+- SMS tanpa pulsa, cukup koneksi internet
+- Pengiriman pesan cepat
+- Ada kotak masuk
+- Ada informasi detail status pengiriman
 - Tanpa captcha
 
-Kalian bisa download **[disini](https://play.google.com/store/apps/details?id=com.ngakali.smsin&hl=in)**
+Fungsi kedua aplikasi tersebut sebenarnya sama, tinggal pilih yang kalian suka.
 
-Fungsi kedua aplikasi tersebut sama sebenernya so, tergantung kalian mana yang kalian pilih dan suka.
-
-Please and share if you like. Terima kasih.
+**Catatan keamanan:** SMS dari layanan seperti ini dikirim lewat *gateway* milik pengembang aplikasi, jadi isi pesan dan nomor tujuan melewati server mereka. Jangan gunakan untuk mengirim data sensitif, dan jangan percaya begitu saja pada SMS yang kalian terima dari nomor tak dikenal, karena layanan sejenis juga sering disalahgunakan untuk penipuan.

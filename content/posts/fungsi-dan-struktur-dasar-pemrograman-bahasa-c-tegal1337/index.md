@@ -65,4 +65,4 @@ Fungsi lain()
 }
 ```
 
-Setelah memehami Fungsi dan Struktur dasar dalam Bahasa Pemrograman C++, selanjutnya kita akan belajar [Atribut-atribut yang digunakan dalam C++](https://www.tegal1337.com/2019/08/atribut-pemrograman-bahasa-c.html)
+Setelah memehami Fungsi dan Struktur dasar dalam Bahasa Pemrograman C++, selanjutnya kita akan belajar [Atribut-atribut yang digunakan dalam C++](/atribut-pemrograman-bahasa-c-tegal1337/)

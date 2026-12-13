@@ -1,13 +1,13 @@
 ---
-title: Tutorial Setting Costum Domain Tech Di Blogspot
+title: Tutorial Setting Custom Domain .tech di Blogspot
 date: '2018-03-08T01:19:00+07:00'
-lastmod: '2018-03-08T01:19:00+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /tutorial-setting-costum-domain-tech-di-blogspot/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Tutorial
 tags: []
-description: Selamat malam sebelumnya.. dikarenakan banyak buyer ane yang minta di tuliskan tutorial bagaimana cara setting domain tech di…
+description: Langkah menghubungkan domain .tech (atau domain lain) ke blog Blogspot dengan A record dan CNAME, plus catatan soal promo domain gratis yang sudah tidak berlaku.
 wp_id: 3972
 authors:
 - dalpan
@@ -15,43 +15,50 @@ authors:
 
 [![](tech-c89430.png)](tech-8a7d00.png)
 
-Selamat malam sebelumnya.. dikarenakan banyak buyer ane yang minta di tuliskan tutorial bagaimana cara setting domain tech di blogspot, maka ane akan ngasih sedikti tutorialnya. Untuk kalian yang belum tau cara mendapatkan domain tech secara free bisa kalian baca di <https://www.newbiengapak.cf/2018/01/get-free-top-level-domain-tech.html>  
-ok langsung saja tanpa basa-basi.
+Banyak yang bertanya bagaimana cara memasang domain .tech di Blogspot (Blogger), jadi saya tulis tutorial singkatnya.
 
-Hal yang pertama di lakukan adalah :
+> **Catatan pembaruan:** dulu ada promo domain .tech gratis lewat program tertentu, dan tautan panduannya yang sempat saya cantumkan di sini sudah tidak aktif. Langkah di bawah tetap berlaku untuk domain apa pun yang kamu kelola sendiri, karena yang menentukan hanyalah pengaturan DNS-nya. Tampilan panel di registrar kamu mungkin berbeda dengan screenshot.
 
-- Login di akun domain tech kalian di http://controlpanel.tech
-- Pilih Manage Domain -&gt; Klik List Order
-- Pilih nama domain yang ingin di setting.
+## Langkah 1: Siapkan domain di panel registrar
+
+- Login ke panel pengelola domain kalian (untuk domain .tech saat itu `controlpanel.tech`).
+- Pilih **Manage Domain → List Order**.
+- Pilih nama domain yang ingin diatur.
 
 [![](export--281-29-4148e9.png)](export--281-29-01d035.png)
 
-- Selanjutnya klik Theft Protection , ubah dari Desabled menjadi Enable
+- Aktifkan **Theft Protection** (ubah dari *Disabled* menjadi *Enabled*). Fitur ini mengunci domain agar tidak bisa dipindah ke registrar lain tanpa izin. Ini langkah keamanan yang baik, meski tidak wajib untuk menghubungkan domain ke Blogger.
 
 [![](export--282-29-3e9951.png)](export--282-29-a6163a.png)
 
-- Selanjutnya di bagian DNS Management, Klik Add A Record
-- Tambahkan IP Sebagai berikut secara berurutan :
-- 216.239.32.21
-- 216.239.34.21
-- 216.239.36.21
-- 216.239.38.21
+- Masuk ke **DNS Management**, lalu klik **Add A Record**.
+- Tambahkan empat A record untuk domain utama (*apex*) yang mengarah ke IP Google berikut:
+  - `216.239.32.21`
+  - `216.239.34.21`
+  - `216.239.36.21`
+  - `216.239.38.21`
 
-Nahh pada tahap kedua, login di akun blogger kalian, pilih setting kemudian klik Siapkan URL Pihak Ketiga. dan tulis nama domainnya.
+## Langkah 2: Atur domain di Blogger
 
-Jika terjadi error itu wajar seperti ini.
+Login ke Blogger, buka **Settings (Setelan)**, lalu di bagian **Custom domain (Domain kustom)** tulis nama domain kalian lengkap dengan `www`, misalnya `www.namadomain.tech`.
+
+Pada percobaan pertama, Blogger biasanya menampilkan pesan error berisi dua record CNAME yang harus ditambahkan. Itu wajar.
 
 [![](export--284-29-1badac.png)](export--284-29-a2ed28.png)
 
-- Kembali lagi ke control panel domain pilih CNAME Record
-- Tambahkan 2 record tadi secara berurutan.
+## Langkah 3: Tambahkan dua CNAME
+
+Kembali ke panel domain dan tambahkan dua **CNAME record** sesuai yang diminta Blogger:
+
+- `www` → `ghs.google.com`
+- CNAME kedua berupa kode verifikasi unik milik akun kalian (nama dan tujuannya disebutkan di pesan error tadi).
 
 [![](export--285-29-ff183c.png)](export--285-29-a2458f.png)
 
-- Jika sudah kembali lagi ke akun blogger anda, kemudian klik save
-- Jika masih terjadi error tunggu beberapa menit kemudian klik save lagi
-- Dan selamat domain anda telah berubah sepenuhnya.
+## Langkah 4: Simpan
 
-Mungkin  begitu saja yang bisa saya jelaskan, jika ada kesalahan atau tulisan yang kurang dipahami silahkan tulis komentar anda di bawah.
+- Kembali ke Blogger dan klik **Save**.
+- Kalau masih error, tunggu beberapa saat sampai DNS terpropagasi, lalu klik **Save** lagi.
+- Setelah tersimpan, aktifkan juga **Redirect domain** (agar `namadomain.tech` diarahkan ke `www.namadomain.tech`) dan **HTTPS** di setelan Blogger.
 
-Sekian.. if you like monggo di share.
+Selesai, blog kalian sekarang memakai domain sendiri. Kalau ada langkah yang kurang jelas, silakan tulis di kolom komentar.

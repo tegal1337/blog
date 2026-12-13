@@ -1,60 +1,70 @@
 ---
-title: Pesan Error DI Terminal Kali Linux Dan Cara Mengatasinya
+title: Pesan Error di Terminal Kali Linux dan Cara Mengatasinya
 date: '2018-03-09T07:09:00+07:00'
-lastmod: '2018-03-09T07:09:00+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /pesan-error-di-terminal-kali-linux-dan-cara-mengatasinya/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Linux
 tags: []
-description: Malam para linux user.. Jika kalian membaca artikel ini mungkin kalian sedang mengalami masalah pada terminal kesayangan kalian,…
+description: Cara mengatasi error yang sering muncul saat update Kali Linux, termasuk masalah kunci GPG repository (dengan cara terbaru) dan error dpkg returned an error code (1).
 wp_id: 3970
 authors:
 - dalpan
 ---
 
-Malam para linux user..  Jika kalian membaca artikel ini mungkin kalian sedang mengalami masalah pada terminal kesayangan kalian, bisa jadi muncul tulisan error pada saat ingin meng update dan upgrade repository kali linux yang kalian punya. Kali ini saya akan membahas berbagai pesan error yang sering terjadi di terminal dan cara mengatasinya.
+Kalau kalian membaca artikel ini, mungkin kalian sedang mengalami masalah di terminal, misalnya muncul error saat menjalankan update dan upgrade di Kali Linux. Berikut beberapa error yang sering terjadi dan cara mengatasinya.
 
 [![](1_x1BE4941v8loKN3yPMMFQQ-c75130.png)](1_x1BE4941v8loKN3yPMMFQQ-3ca8e7.png)
 
-- Pesan error **GPG Error Key**
+## 1. Error kunci GPG repository
 
-Untuk mengatasinya kita bisa ketikan perintah di terminal :
+Contoh pesannya:
 
-*“gpg -keyserver pgpkeys.mit.edu -recv-key AAFF4A5B336064B5”* tanpa tanda petik.
+```text
+The following signatures were invalid: ...
+The following signatures couldn't be verified because the public key is not available: NO_PUBKEY ...
+```
 
-Kemudian tulisakan peritah lagi :
+Error ini muncul ketika kunci (*key*) yang dipakai Kali untuk menandatangani repository sudah kedaluwarsa atau diganti, sementara sistem kalian masih memakai kunci lama.
 
-*“gpg -a –export CCC158AFC1289A29 | sudo apt-key add -”* tanpa tanda petik juga.
+> **Catatan pembaruan:** versi lama artikel ini memakai perintah `apt-key add`. Cara itu sudah usang (*deprecated*) di Debian dan Kali. Gunakan cara di bawah ini.
 
-Ganti huruf yang bertanda merah dengan key yang pertama kali error, kita ganti dengan key itu kemudian kita update dengan perintah *apt-get update*
+Unduh keyring resmi Kali yang terbaru langsung ke lokasi yang dibaca apt:
 
-- Pesan error **Sub-process /usr/bin/dpkg returned an error code (1)**
+```bash
+sudo wget https://archive.kali.org/archive-keyring.gpg -O /usr/share/keyrings/kali-archive-keyring.gpg
+```
 
-Untuk mengatasinya ketikan beberapa perintah dibawah ini secara berurutan di terminal :
+Ini juga cara resmi yang dianjurkan tim Kali saat mereka mengganti kunci repository pada April 2025. Setelah itu, perbarui seperti biasa:
 
-*apt-get clean*
+```bash
+sudo apt update && sudo apt full-upgrade
+```
 
-*apt-get autoclean*
+Untuk memastikan isi keyring-nya, kalian bisa melihat daftar kuncinya:
 
-*apt-get autoremove*
+```bash
+gpg --no-default-keyring --keyring /usr/share/keyrings/kali-archive-keyring.gpg -k
+```
 
-*apt-get -f install*
+## 2. Error `Sub-process /usr/bin/dpkg returned an error code (1)`
 
-Jika perintah di atas masih error kita bisa coba dengan perintah,
+Error ini biasanya muncul karena instalasi paket sebelumnya terputus atau ada paket yang rusak. Jalankan perintah berikut secara berurutan:
 
-*dpkg –configure -a*
+```bash
+sudo dpkg --configure -a
+sudo apt -f install
+sudo apt clean
+sudo apt autoremove
+```
 
-Setelah itu kita tinggal upgrade dengan perintah *apt-get upgrade*
+`dpkg --configure -a` menyelesaikan konfigurasi paket yang tertunda, sedangkan `apt -f install` memperbaiki dependensi yang rusak. Setelah itu jalankan lagi:
 
-- Pesan error **The following signatures were invalid ED444XXXXXXX Kali Linux Repository**
+```bash
+sudo apt update && sudo apt full-upgrade
+```
 
-Untuk cara mengatasinya kalian bisa ketikan di terminal dengan perintah :
+Kalau error masih muncul, baca beberapa baris di atas pesan error. Biasanya di situ tertulis nama paket yang bermasalah, dan itu petunjuk utama untuk langkah berikutnya.
 
-*sudo wget -q -O – https://archive.kali.org/archive-key.asc | sudo apt-key add*
-
-Kemudian update dan upgrade repository kalian dengan perintah *apt-get update && apt-get upgrade*
-
-Mungkin itu saja yang bisa saya jelaskan. Jika ada salah-salah kata mohon di maafkan.
-
-Sekian dari saya.
+Semoga membantu.

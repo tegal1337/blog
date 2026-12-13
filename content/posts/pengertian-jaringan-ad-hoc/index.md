@@ -1,13 +1,13 @@
 ---
 title: Pengertian Jaringan Ad Hoc
 date: '2018-03-15T08:42:00+07:00'
-lastmod: '2022-01-16T07:47:48+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /pengertian-jaringan-ad-hoc/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - TKJ
 tags: []
-description: Jaringan Ad hoc adalah salah satu jenis jaringan Wireless Local Area Network (WLAN)…
+description: Pengertian jaringan ad hoc (WLAN tanpa access point), karakteristiknya, serta kelebihan dan kekurangannya, termasuk dari sisi keamanan.
 wp_id: 3962
 cover:
   image: export-2B-252819-2529.png
@@ -17,28 +17,29 @@ authors:
 - dalpan
 ---
 
-**Jaringan Ad** **hoc** adalah salah satu jenis jaringan Wireless Local Area Network (WLAN) yang terdiri dari sekumpulan node-node yang berkomunikasi satu sama lain secara langsung tanpa melibatkan node perantara seperti access point. Setiap node pada jaringan ad-hoc memiliki interface wireless. Node-node dalam jaringan ad hoc bersifat dinamis dan dapat berubah-ubah. Di dalam jaringan ad hoc setiap node bukan hanya berfungsi sebagai pengirim dan penerima informasi tetapi juga berfungsi sebagai pendukung jaringan tersebut seperti router. Karena itu jaringan ad hoc memerlukan routing protokol yang digunakan.
+**Jaringan ad hoc** adalah salah satu jenis jaringan *Wireless Local Area Network* (WLAN) yang terdiri dari sekumpulan *node* (perangkat) yang berkomunikasi satu sama lain secara langsung, tanpa perangkat perantara seperti *access point*. Setiap node memiliki antarmuka nirkabel, dan susunannya bisa berubah-ubah karena perangkat bisa bergabung, keluar, atau berpindah.
+
+Di jaringan ad hoc, setiap node tidak hanya berperan sebagai pengirim dan penerima data, tetapi juga bisa ikut meneruskan data untuk node lain, mirip fungsi router. Karena itu, jaringan ad hoc yang terdiri dari banyak node membutuhkan *routing protocol* khusus (misalnya AODV atau OLSR).
 
 [![](export-2B-252819-2529.png)](export-2B-252819-2529.png)
 
-**Karakteristik Jaringan Ad Hoc**  
-Pada jaringan ad hoc, node – node tidak hanya berperan sebagai pengirim dan penerima data, namun dapat berperan sebagai penunjang node yang lainnya, misalnya mempunyai kemampuan layaknyarouter. Dengan demikian diperlukan adanya routing protokol dalam jaringan Ad Hoc untuk menunjang proses kirim terima antar node-nodenya. Berikut merupakan beberapa karakteristik pada jaringan Ad Hoc :
+## Karakteristik jaringan ad hoc
 
-- Dynamic topology – Sifat node yang mobile, maka topologi jaringannya sewaktu – waktu dapat berupa. Sebagai akibatnya routing protocol mempunyai masalah yang lebih kompleks dibandingkan dengan jaringan wired dengan node yang tetap.
-- Limited resources – Seperti jaringan wireless lainnya, jaringan Ad Hoc dibatasi oleh masalah daya dan kapasitas memori.
-- Multiple wireless link – Setiap node yang mempunyai sifat mobility dapat memiliki beberapa interface yang terhubung ke beberapa node lainnya.
+- **Topologi dinamis** (*dynamic topology*). Node bisa berpindah-pindah, sehingga topologi jaringannya dapat berubah sewaktu-waktu. Akibatnya, routing di jaringan ini lebih rumit dibandingkan jaringan kabel yang node-nya tetap.
+- **Sumber daya terbatas** (*limited resources*). Seperti jaringan nirkabel lain, jaringan ad hoc dibatasi oleh daya baterai, kapasitas memori, dan *bandwidth*.
+- **Banyak tautan nirkabel** (*multiple wireless links*). Setiap node yang bergerak bisa terhubung ke beberapa node lain sekaligus.
 
-**Kelebihan & Kurangan Jaringan Ad Hoc**
+## Kelebihan dan kekurangan
 
-Kelebihan :
+**Kelebihan:**
 
-- Bentuk komunikasi jaringan wireless yang sederhana sehingga konfigurasinya tidak rumit. Selain itu mode ini akan lebih cocok diterapkan ketika tidak infrastruktur wireless dan layanan seperti client server tidak diperlukan
+- Bentuk komunikasi nirkabel yang sederhana, konfigurasinya tidak rumit, dan tidak membutuhkan infrastruktur. Mode ini cocok dipakai ketika tidak ada access point, misalnya untuk berbagi file antarlaptop secara langsung atau di lokasi darurat.
 
-Kekurangan :
+**Kekurangan:**
 
-- keamanan jaringan utama yang menjadi terbuka. Jaringan wireless Ad-Hoc ini dapat dijadikan gateway bagi para penyusup untuk masuk ke dalam jaringan utamanya. Hal ini disebabkan karena jaringan ini sangat sulit untuk diatur secara terpusat selain itu sulit juga memonitor jaringan
-- Jaringan wireless Ad-Hoc dapat menimbulkan kekacauan bagi jaringan wireless yang sebenarnya, karena jaringan Ad-Hoc akan menggunakan bandwidth frekuensi yang terbatas yang juga digunakan oleh jaringan wireless sesungguhnya. Jadi, antara jaringan Ad-Hoc dengan jaringan wireless sesungguhnya harus saling berbagi bandwidth frekuensi.
+- **Keamanan.** Jaringan ad hoc sulit diatur dan dipantau secara terpusat. Kalau sebuah laptop di kantor terhubung ke jaringan kabel perusahaan sekaligus membuka jaringan ad hoc, laptop itu bisa menjadi pintu masuk bagi penyusup ke jaringan utama.
+- **Interferensi.** Jaringan ad hoc memakai pita frekuensi yang sama dengan jaringan nirkabel berbasis access point (*infrastructure mode*), sehingga keduanya harus berbagi kanal dan bisa saling mengganggu.
 
-Mungkin itu saya yang bisa saya jelaskan. mohon maaf jika ada salah kata dalam penulisan, sekian semoga bermanfaat.
+Semoga bermanfaat.
 
-Sumber : tutorial-komputer.net
+Sumber: tutorial-komputer.net

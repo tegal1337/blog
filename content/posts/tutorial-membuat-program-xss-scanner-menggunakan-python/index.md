@@ -18,7 +18,7 @@ authors:
 
 [![](xss-a475e2.jpg)](xss-a475e2.jpg)
 
-Hello sobat bounty hunter.. Setelah memahami tentang [apa itu XSS](https://www.tegal-1337.com/2019/10/mengenal-xss-cross-site-scripting.html), kali ini saya ingin membahas mengenai cara membuat program sederhana XSS Scanner menggunakan bahasa pemrograman Python.
+Hello sobat bounty hunter.. Setelah memahami tentang [apa itu XSS](/mengenal-xss-cross-site-scripting-tegal1337/), kali ini saya ingin membahas mengenai cara membuat program sederhana XSS Scanner menggunakan bahasa pemrograman Python.
 
 Hal pertama kita butuhkan adalah menginstal salah satu library python sendiri yaitu :
 

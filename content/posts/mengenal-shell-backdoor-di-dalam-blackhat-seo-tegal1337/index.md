@@ -20,7 +20,7 @@ Selamat malam semua.. pada kesempatan kali ini saya ingin membahas mengenai sala
 
 **Apa sih itu webshell ?**
 
-Webshell / Backdoor atau orang-orang juga biasa hanya menyebutnya shell adalah sekumpulan script yang dapat mengeksekusi perintah shell, dengan webshell ini kita tidak perlu lagi login melalui halaman admin dari suatu web, hanya dengan mengeksekusi [shell backdoor](https://www.tegal-1337.com/2018/07/ternak-akun-adsense-dengan-shell.html) yang sudah ditanamkan. dengan begitu kita diibaratkan sudah menjadi admin web tersebut.  
+Webshell / Backdoor atau orang-orang juga biasa hanya menyebutnya shell adalah sekumpulan script yang dapat mengeksekusi perintah shell, dengan webshell ini kita tidak perlu lagi login melalui halaman admin dari suatu web, hanya dengan mengeksekusi [shell backdoor](/ternak-akun-adsense-dengan-shell-backdoor/) yang sudah ditanamkan. dengan begitu kita diibaratkan sudah menjadi admin web tersebut.  
 Ada banyak metode yang dilakukan untuk menanamkan shell backdoor pada suatu website, namun saya tidak akan membahasnya kali ini. Yang  akan saya bahas adalah mengenai pemanfaatan webshell ini untuk kegiatan Blackhat SEO
 
 **Apa itu Blachat SEO ?**
@@ -36,7 +36,7 @@ Dari kriteria webshell yang diinginkan pembeli diatas kita sudah bisa menganalis
 
 - **Backlink**
 
-Backlink sendiri adalah hyperlink yang menghubungkan dari halaman web ke halaman web lain atau web itu sendiri. Biasanya si pelaku blackhat seo akan menanamkan backlink pada webshell tersebut dengan berbagai metode. Semakin banyak jumlah backlink yang mengarah ke website kita maka semakin tinggi pula kesempatan untuk menempati halaman satu dan peringkat satu di [Google Search](https://www.tegal-1337.com/2019/11/menggunakan-google-search-operator.html). Adapun dampak buruk dari memakai teknik ini yaitu web kita bisa saja di deindex oleh google karena telah dianggap memanipulasi PageRank atau peringkat situs di Google. Kalian bisa baca selengkapnya disini.<https://support.google.com/webmasters/answer/66356>
+Backlink sendiri adalah hyperlink yang menghubungkan dari halaman web ke halaman web lain atau web itu sendiri. Biasanya si pelaku blackhat seo akan menanamkan backlink pada webshell tersebut dengan berbagai metode. Semakin banyak jumlah backlink yang mengarah ke website kita maka semakin tinggi pula kesempatan untuk menempati halaman satu dan peringkat satu di [Google Search](/menggunakan-google-search-operator-untuk-mencari-informasi-yang-spesifik/). Adapun dampak buruk dari memakai teknik ini yaitu web kita bisa saja di deindex oleh google karena telah dianggap memanipulasi PageRank atau peringkat situs di Google. Kalian bisa baca selengkapnya disini.<https://support.google.com/webmasters/answer/66356>
 
 - **Keyword stuffing**
 
@@ -44,7 +44,7 @@ Keyword stuffing sendiri adalah kegiatan mengulangi kata kunci yang sama secara 
 
 - **Link Farming**
 
-Hampir sama dengan backlink, bedanya link farming ini memanen semua backlink yang telah ada pada webshell tersebut dan menggantinya dengan backlink kita sendiri. Karena search engine seperti google sendiri memberi bobot pada web yang mendapat backlink. Semakin banyak backlink berkualitas yang didapat, semakin tinggi pula ranking dari website kita. Namun untuk metode ini menurut saya sangat jarang digunakan sekarang karena mudah terdeteksi oleh [Google](https://www.tegal-1337.com/2019/11/menggunakan-google-search-operator.html) dan memiliki resiko yang tinggi.
+Hampir sama dengan backlink, bedanya link farming ini memanen semua backlink yang telah ada pada webshell tersebut dan menggantinya dengan backlink kita sendiri. Karena search engine seperti google sendiri memberi bobot pada web yang mendapat backlink. Semakin banyak backlink berkualitas yang didapat, semakin tinggi pula ranking dari website kita. Namun untuk metode ini menurut saya sangat jarang digunakan sekarang karena mudah terdeteksi oleh [Google](/menggunakan-google-search-operator-untuk-mencari-informasi-yang-spesifik/) dan memiliki resiko yang tinggi.
 
 - **Private Blog Networks (PBN)**
 

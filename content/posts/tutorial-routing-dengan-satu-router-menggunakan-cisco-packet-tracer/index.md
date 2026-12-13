@@ -15,7 +15,7 @@ authors:
 - dalpan
 ---
 
-Oit lurrr.. apa kabar ? Pada pembahasan kali ini saya tidak akan membahas mengenai web atau [programming](https://www.tegal-1337.com/2019/08/atribut-pemrograman-bahasa-c.html) dulu, namun mengenai Jaringan Komputer yang juga termasuk mata kuliah saya. Langsung saja ke pembahasan.
+Oit lurrr.. apa kabar ? Pada pembahasan kali ini saya tidak akan membahas mengenai web atau [programming](/atribut-pemrograman-bahasa-c-tegal1337/) dulu, namun mengenai Jaringan Komputer yang juga termasuk mata kuliah saya. Langsung saja ke pembahasan.
 
 Awal yang menarik yang akan saya bahas ini berjudul “Routing dengan Satu Router Menggunakan Cisco Packet Tracer”
 

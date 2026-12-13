@@ -16,7 +16,7 @@ authors:
 
 [![](MENGENAL-SORTING-PADA-C-2B-2B--7C-TEGAL1337-7fb0f6.png)](MENGENAL-SORTING-PADA-C-2B-2B--7C-TEGAL1337-7fb0f6.png)
 
-Sebelumnya kita sudah belajar tentang [Pointer pada C++](https://www.tegal-1337.com/2019/12/mengenal-pointer-pada-c-tegal1337.html), Bagi anda yang belum membacanya, kalian bisa klik [disini](https://www.tegal-1337.com/2019/12/mengenal-pointer-pada-c-tegal1337.html).  
+Sebelumnya kita sudah belajar tentang [Pointer pada C++](/mengenal-pointer-pada-c-tegal1337/), Bagi anda yang belum membacanya, kalian bisa klik [disini](/mengenal-pointer-pada-c-tegal1337/).  
 sekarang kita lanjut pada bagian Mengenal Sorting pada C++
 
 Sort adalah suatu proses pengurutan data yang sebelumnya disusun secara acak atau tidak teratur menjadi urut dan teratur menurut suatu aturan tertentu.
@@ -120,4 +120,4 @@ void Partition (array A, int L, int N)
 }
 ```
 
-Setelah [mengenal Sorting dalam Bahasa Pemrograman C++](https://www.tegal-1337.com/2019/12/mengenal-sorting-pada-c-tegal1337.html), selanjutnya kita akan belajar mengenai penggunaan Searching dan penulisanya di C++
+Setelah [mengenal Sorting dalam Bahasa Pemrograman C++](/mengenal-sorting-pada-c-tegal1337/), selanjutnya kita akan belajar mengenai penggunaan Searching dan penulisanya di C++

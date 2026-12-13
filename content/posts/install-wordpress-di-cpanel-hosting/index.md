@@ -1,14 +1,14 @@
 ---
-title: Install WordPress Di cPanel Hosting
+title: Install WordPress di cPanel Hosting
 date: '2018-03-16T11:43:00+07:00'
-lastmod: '2022-01-16T07:47:48+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /install-wordpress-di-cpanel-hosting/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Tutorial
 - Wordpress
 tags: []
-description: WordPress merupakan salah satu CMS ( Content Management System ) bersifat open source yang…
+description: Cara menginstal WordPress di hosting cPanel memakai auto installer Softaculous, plus tips keamanan dasar setelah instalasi.
 wp_id: 3961
 cover:
   image: wp-1.png
@@ -20,47 +20,47 @@ authors:
 
 [![](wp-1.png)](wp-1.png)
 
-        WordPress merupakan salah satu CMS ( Content Management System ) bersifat open source yang digunakan untuk membuat website. Sifatnya yang open source membuat WordPress memiliki banyak komunitas dan dukungan. Karenanya wordpress menjadi software paling mudah untuk membuat website atau blog yang kuat.
+WordPress adalah CMS (*Content Management System*) *open source* untuk membuat website. Karena open source, WordPress punya komunitas dan dukungan yang sangat besar, sehingga menjadi salah satu cara termudah untuk membuat website atau blog.
 
-Karena cara penggunaanya yang mudah, WordPress juga dapat digunakan oleh orang yang kurang memahi pemrograman. WordPress dibuat menggunakan bahasa pemograman PHP dan MySQL sebagai database.
+WordPress juga bisa dipakai oleh orang yang belum paham pemrograman. WordPress dibangun dengan bahasa PHP dan memakai MySQL atau MariaDB sebagai database.
 
-Hal yang perlu di persiapkan untuk menginstall wordpress adalah hosting+domain, Di dalam hosting ini biasanya sudah tersedia aplikasi untuk mengelola hosting itu sendiri seperti cPanel  
-Sebenarnya untuk instalasi wordpress sangatlah mudah, kita hanya perlu bantuan aplikasi auto installer yang sudah tersedia di cPanel.
+Yang perlu disiapkan untuk menginstal WordPress adalah **hosting dan domain**. Hosting biasanya sudah dilengkapi panel untuk mengelolanya, seperti **cPanel**. Instalasi WordPress sebenarnya sangat mudah, karena kita cukup memakai aplikasi *auto installer* yang tersedia di cPanel, misalnya:
 
-Berikut beberapa contoh aplikasi auto installer yang sering orang gunakan :  
-– Fantastico de Luxe  
-– QuickInstall  
-– Softaculous
+- Softaculous
+- Installatron
+- WP Toolkit (di beberapa hosting)
 
-Sekarang saya akan mempraktekan menggunakan aplikasi Softaculous. Hal yang pertama kita lakukan adalah login di cPanel kalian.
+Di sini saya memakai **Softaculous**. Langkah pertama, login ke cPanel kalian.
 
 [![](export-2B-252820-2529.png)](export-2B-252820-2529.png)
 
-Jika sudah, kemudian cari aplikasi tadi yang bernama Softaculous yang biasanya terletak di bagian bawah dashboard. kemudian klik
+Setelah itu, cari **Softaculous Apps Installer**, biasanya ada di bagian bawah dashboard, lalu klik.
 
 [![](export-2B-252821-2529.png)](export-2B-252821-2529.png)
 
-Sesudah itu pilih CMS Wordpess dan klik.
+Pilih **WordPress**, lalu klik **Install**.
 
 [![](export-2B-252822-2529.png)](export-2B-252822-2529.png)
 
-Di tahap ini yang perlu kita perhatikan, isi data-data form penginstallan wordpress dengan benar dan lengkap karena jika salah nantinya akan gagal.
+Di tahap ini, isi formulir instalasi dengan benar dan lengkap:
 
-data-data form tersebut di antaranya :
-
-- Choose protocol, pilih salah satu http:// atau http://www, dan apabila domain kalian mendukung SSL, kalian bisa gunakan yang HTTPS. Namun jika kalian belum paham maksud dari penggunaan protokol ini, lebih baik untuk awal-awal pilih yang HTTP biasa saja.
-- Choose domain, pilih domain yang akan diinstal WordPress
-- In directory, maksudnya mau di install di directory mana, saran sih kosongkan saja
-- Site name, isi dengan nama atau judul situs kalian
-- Site description, berisi tagline atau penjelasan singkat akan situs kalian
-- Username, nama pengguna yang akan digunakan saat login ke halaman dashboard admin WordPress (tips, hindari penggunaan kata “ADMIN”)
-- Password, kata sandi untuk login
-- Email, pastikan gunakan alamat email kalian yang masih aktif, karena nantinya segala notifikasi default yang berasal dari situs, akan dikirimkan ke alamat email ini
+- **Choose Protocol.** Pilih `https://` (atau `https://www.`). Hampir semua hosting sekarang menyediakan SSL gratis lewat AutoSSL/Let's Encrypt, jadi tidak ada alasan memakai HTTP biasa. Pastikan sertifikat SSL domain sudah aktif sebelum menginstal.
+- **Choose Domain.** Pilih domain yang akan dipasangi WordPress.
+- **In Directory.** Folder tempat WordPress diinstal. Kosongkan kalau ingin WordPress langsung tampil di domain utama.
+- **Site Name.** Nama atau judul situs.
+- **Site Description.** Tagline atau deskripsi singkat situs.
+- **Admin Username.** Nama pengguna untuk login ke dashboard. Hindari `admin` atau nama domain, karena itu yang pertama kali ditebak saat serangan *brute force*.
+- **Admin Password.** Gunakan password yang panjang dan unik.
+- **Admin Email.** Gunakan email yang masih aktif, karena semua notifikasi dan reset password akan dikirim ke alamat ini.
 
 [![](export-2B-252823-2529.png)](export-2B-252823-2529.png)
 
-JIka data-data kalian sudah terisi dengan benar selanjutnya scrool kebawah dan klik Install, Tunggu beberapa saat proses instalasinya selesai. dan selamat sekarang kalian telah mempunyai website yang menggunakan CMS WordPress.
+Setelah semua terisi, gulir ke bawah dan klik **Install**. Tunggu beberapa saat sampai prosesnya selesai. Sekarang kalian sudah punya website dengan WordPress. Detail instalasinya juga dikirim ke email admin.
 
-Silahkan chek email kalian untuk melihat detail / data penginstalan.
+**Setelah instalasi, jangan lupa:**
 
-Mungkin itu saja yang bisa saya utarakan, mohon maaf jika ada salah kata dalam penulisan. Jika masih kurang paham silahkan bertanya pada kolom komentar terima kasih.
+- Aktifkan pembaruan otomatis untuk WordPress, tema, dan plugin.
+- Pasang hanya plugin dan tema dari sumber resmi. Plugin atau tema "nulled" (bajakan) sangat sering berisi *backdoor*.
+- Aktifkan autentikasi dua faktor (2FA) untuk akun admin.
+
+Kalau masih ada yang kurang jelas, silakan tanya di kolom komentar.

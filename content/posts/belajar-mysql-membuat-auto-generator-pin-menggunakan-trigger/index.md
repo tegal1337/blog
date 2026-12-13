@@ -21,7 +21,7 @@ authors:
 
 [![](628.jpg)](https://www.freepik.com/vectors/abstract)
 
-Sebelumnya kita telah mempelajari tentang penggunaan [SQL Multitable dan Subquery](https://www.tegal-1337.com/2020/05/belajar-mysql-query-dan-subquery-sql.html). Kali ini saya ingin melanjutkan tentang Trigger.
+Sebelumnya kita telah mempelajari tentang penggunaan [SQL Multitable dan Subquery](/belajar-mysql-mengenal-sql-multitable-dan-subquery/). Kali ini saya ingin melanjutkan tentang Trigger.
 
 Trigger merupakan store procedure yang dijalankan secara automatis saat user melakukan modifikasi data pada tabel. Modifikasi data yang dilakukan pada tabel yaitu berupa perintah INSERT, UPDATE, dan DELETE. INSERT , UPDATE dan DELETE bisa digabung jadi satu trigger yang dinamakan Multiple Trigger. ada beberapa event yang bisa kita gunakan untuk mengekseskusi triger yaitu :
 

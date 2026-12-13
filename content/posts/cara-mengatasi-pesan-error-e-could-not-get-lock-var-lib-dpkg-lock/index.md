@@ -1,48 +1,73 @@
 ---
-title: 'Cara Mengatasi Pesan Error E: Could not get lock /var/lib/dpkg/lock'
+title: 'Cara Mengatasi Pesan Error "E: Could not get lock /var/lib/dpkg/lock"'
 date: '2018-03-08T01:10:00+07:00'
-lastmod: '2018-03-08T01:10:00+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /cara-mengatasi-pesan-error-e-could-not-get-lock-var-lib-dpkg-lock/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Linux
 tags: []
-description: Selamat sore… kali ini saya akan menulis tentang pengalaman saya di dunia perlinux’an, yapss pesan error yang sering…
+description: Penyebab error "Could not get lock /var/lib/dpkg/lock" di Debian, Ubuntu, dan Kali Linux, serta cara mengatasinya dengan aman tanpa merusak database paket.
 wp_id: 3973
 authors:
 - dalpan
 ---
 
-Selamat sore… kali ini saya akan menulis tentang pengalaman saya di dunia perlinux’an, yapss pesan error yang sering terjadi di terminal, bagi kalangan user linux seperti kita yang masih baru problem ini cukup merepotkan bahkan kadang membuat kita bingung.
+Error ini termasuk yang paling sering ditemui pengguna Linux berbasis Debian (Ubuntu, Kali Linux, dan lainnya), terutama yang masih baru. Bagi pemula, pesan ini cukup membingungkan.
 
 [![](Fix-Could-not-get-lock-Error-Ubuntu-c80536.png)](Fix-Could-not-get-lock-Error-Ubuntu-917f96.png)
 
-Permasalahan yang saya akan bahas kali ini adalah pesan error **E: Could not get lock /var/lib/dpkg/lock**
+Pesannya biasanya muncul saat kita menginstal sesuatu lewat terminal:
 
-Pesan error tersebut biasa muncul ketika kita akan menginstall sesuatu memalui terminal dengan pesan seperti ini :
+```text
+E: Could not get lock /var/lib/dpkg/lock - open (11: Resource temporarily unavailable)
+E: Unable to lock the administration directory (/var/lib/dpkg/), is another process using it?
+```
 
-**E: Could not get lock /var/lib/dpkg/lock – open (11: Resource temporarily unavailable)**
+Di versi yang lebih baru, nama filenya bisa juga `/var/lib/dpkg/lock-frontend`.
 
-**E: Unable to lock the administration directory (/var/lib/dpkg/), is another process using it?**
+## Apa penyebabnya?
 
-Sebenarnya apa penyebabnya dan bagaimana solusinya?  
-***“could not get lock”***  
-***“unable to lock the administration directory”***  
-Dari pesan eror tersebut dapat kita ketahui bahwa DPKG tidak dapat mengunci direktori untuk kemudian melakukan sesuatu.
+Dari pesannya sudah terlihat: *could not get lock* dan *unable to lock the administration directory*. Artinya `dpkg` tidak bisa mengunci direktori `/var/lib/dpkg/` karena direktori itu sedang dikunci oleh proses lain. Kunci ini sengaja ada supaya dua proses tidak mengubah database paket secara bersamaan.
 
-***“is another process using it?”***  
-Kemudian di akhir pesan eror ada pertanyaan, apakah ada proses lain yang menggunakannya (menggunakan **/var/lib/dpkg/)?** Menggunakan untuk apa?
+Pertanyaan di akhir pesan, *is another process using it?*, adalah petunjuknya. Proses yang sering memegang kunci ini antara lain:
 
-Bagai mana cara memperbaikinya ? Sebenarnya sangat mudah, kita hanya perlu ketikan perintah di bawah ini di terminal ;
+- `apt` atau `apt-get` lain yang masih berjalan di terminal lain;
+- pembaruan otomatis (`unattended-upgrades`) yang berjalan di latar belakang, biasanya beberapa menit setelah komputer dinyalakan;
+- aplikasi grafis seperti Software Center atau Update Manager.
 
-**$ *sudo rm /var/lib/dpkg/lock***
+## Cara mengatasinya
 
-**$ *sudo rm /var/cache/apt/archives/lock***
+**1. Cek proses yang sedang memakai apt/dpkg.**
 
-Kemudian reboot komputer anda, setelah itu lakukan update dan upgrade dengan perintah :
+```bash
+ps aux | grep -E 'apt|dpkg' | grep -v grep
+```
 
-**$ sudo apt-get update && apt-get upgrade**
+Kalau ada proses pembaruan yang berjalan, cara paling aman adalah **menunggu** sampai selesai. Setelah selesai, kuncinya akan dilepas dengan sendirinya.
 
-Sampai disini seharusnya tidak ada masalah lagi, mungkin sampai disini mohon maaf jika ada salah-salah kata.
+**2. Kalau prosesnya macet (hang), hentikan proses tersebut**, bukan langsung menghapus file kuncinya:
 
-Please like and share.
+```bash
+sudo kill <PID>
+```
+
+**3. Hapus file kunci hanya jika sudah dipastikan tidak ada proses apt/dpkg yang berjalan.** Misalnya setelah komputer mati mendadak saat menginstal:
+
+```bash
+sudo rm /var/lib/dpkg/lock-frontend /var/lib/dpkg/lock
+sudo rm /var/cache/apt/archives/lock /var/lib/apt/lists/lock
+```
+
+Menghapus file kunci ketika masih ada proses yang berjalan bisa merusak database paket, jadi jangan dijadikan langkah pertama.
+
+**4. Perbaiki konfigurasi paket yang mungkin terputus di tengah jalan**, lalu perbarui seperti biasa:
+
+```bash
+sudo dpkg --configure -a
+sudo apt update && sudo apt upgrade
+```
+
+Perhatikan bahwa `sudo` perlu ditulis untuk setiap perintah. Pada `sudo apt-get update && apt-get upgrade`, perintah kedua berjalan tanpa hak root dan akan gagal. Komputer juga tidak perlu di-reboot.
+
+Semoga membantu.

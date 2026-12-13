@@ -1,13 +1,13 @@
 ---
-title: Lomba Blog IDCloudHost Berhadiah Puluhan Juta !!
+title: Lomba Blog IDCloudHost Berhadiah Puluhan Juta
 date: '2018-04-22T12:21:00+07:00'
-lastmod: '2022-01-16T07:47:29+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /lomba-blog-idcloudhost-berhadiah-puluhan-juta/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Info IT
 tags: []
-description: Berita gembira bagi kalangan blogger !!Mengulang tahun lalu pada ulang tahun ke-2 IDCloudHost mengadakan lomba untuk kalangan blogger…
+description: Arsip pengumuman lomba blog ulang tahun ke-3 IDCloudHost bertema "Go Digital untuk Indonesia", lengkap dengan syarat dan hadiahnya saat itu.
 wp_id: 3952
 cover:
   image: export-2B-252827-2529.png
@@ -17,32 +17,30 @@ authors:
 - dalpan
 ---
 
-Berita gembira bagi kalangan blogger !!  
-Mengulang tahun lalu pada ulang tahun ke-2 IDCloudHost mengadakan lomba untuk kalangan blogger kali ini IDCloudHost pun mengadakan lomba kembali pada ulang tahunya yang ke-3. Dengan bertema kan **Go Digital Untuk indonesia**
+> **Catatan:** ini arsip pengumuman lomba yang diadakan pada 2018. Lomba sudah lama berakhir dan pendaftarannya sudah ditutup.
+
+Kabar gembira bagi para blogger! Setelah sukses mengadakan lomba blog pada ulang tahun ke-2, IDCloudHost kembali mengadakan lomba blog untuk merayakan ulang tahun ke-3, dengan tema **Go Digital untuk Indonesia**.
 
 [![](export-2B-252827-2529.png)](export-2B-252827-2529.png)
 
-Kompetisi ini di peruntungkan bagi kalangan blogger agar lebih giat dan semangat dalam mengembangkan potensi/keahlian menulis mereka, dengan hadiah yang begitu besar bertaksir mencapai puluhan juta.  
-Adapun tata cara yang harus di perhatikan jika ingin berpartisipasi dalam lomba tersebut.
+Kompetisi ini ditujukan agar para blogger lebih semangat mengembangkan kemampuan menulis, dengan total hadiah mencapai puluhan juta rupiah.
 
-- Silahkan Like & Follow akun social media milik IDCloudHost. [Facebook](https://www.facebook.com/Idcloudhostcom) [Twitter](https://twitter.com/Idcloudhostcom) [Instagram](https://www.instagram.com/idcloudhost/)
-- Isi formulir pendaftaran, Sebelumnya siapkan lah sebuah artikel susai tema yang di tetapkan oleh pihak IDCloudHost
-- Share artikel yang telah anda buat agar banyak yang membaca dan mendapat rekomendasi dari pembaca.
-- Registrasi Submit : 13 April – 15 mei 2018
-- Penjurian Lomba : 6 – 8 Mei 2018
-- Pengumuman Pemenang : 9 Mei 2018
+Tata cara mengikuti lomba:
 
-Berikut ulasan hadiah :
+- Like dan follow akun media sosial IDCloudHost: [Facebook](https://www.facebook.com/Idcloudhostcom), [Twitter](https://twitter.com/Idcloudhostcom), dan [Instagram](https://www.instagram.com/idcloudhost/).
+- Siapkan artikel sesuai tema yang ditetapkan, lalu isi formulir pendaftaran.
+- Bagikan artikel kalian agar banyak dibaca dan mendapat dukungan pembaca.
+- Jadwal pendaftaran, penjurian, dan pengumuman pemenang mengikuti pengumuman resmi IDCloudHost saat itu (pendaftaran dibuka mulai 13 April 2018).
 
-- Juara I : Paket Hosting Advance Pro 2 tahun. Diskon Hosting 50% Selama 1 tahun. Domain Website 2 tahun. Total hadiah Rp. 10.000.000,-
-- Juara II : Paket Hosting Advance Pro 1,5 tahun. Diskon Hosting 40% Selama 1 tahun. Domain Website 1 tahun. Total hadiah Rp. 9.000.000,-
-- Juara III : Paket Hosting Advance Pro 1 tahun. Diskon Hosting 30% Selama 1 tahun. Domain Website 1 tahun. Total hadiah Rp. 8.000.000,-
-- Juara Favorit : Paket Hosting Business Pro 1 tahun. Domain Website 1 tahun. Total Hadiah Rp. 1.500.000,-
-- Juara Customer Terbaik : Paket Hosting Business Pro 1 tahun. Domain Website 1 tahun. Total Hadiah Rp. 1.500.000,-
-- 100 Pendaftar Pertama : Diskon 50% Cloud Hosting Apapun.
+Hadiah yang diumumkan:
 
-Note : Pemenang akan di infomasikan di email.
+- **Juara I:** paket hosting Advance Pro 2 tahun, diskon hosting 50% selama 1 tahun, dan domain 2 tahun. Total hadiah Rp10.000.000.
+- **Juara II:** paket hosting Advance Pro 1,5 tahun, diskon hosting 40% selama 1 tahun, dan domain 1 tahun. Total hadiah Rp9.000.000.
+- **Juara III:** paket hosting Advance Pro 1 tahun, diskon hosting 30% selama 1 tahun, dan domain 1 tahun. Total hadiah Rp8.000.000.
+- **Juara Favorit:** paket hosting Business Pro 1 tahun dan domain 1 tahun. Total hadiah Rp1.500.000.
+- **Juara Customer Terbaik:** paket hosting Business Pro 1 tahun dan domain 1 tahun. Total hadiah Rp1.500.000.
+- **100 pendaftar pertama:** diskon 50% untuk paket cloud hosting apa pun.
 
-Mungkin itu saja yang bisa saya utarakan, sekian dan terima kasih.
+Pemenang diinformasikan lewat email.
 
-Read More : https://idcloudhost.com/lomba-blog/
+Sumber: idcloudhost.com/lomba-blog/ (halaman pengumuman saat itu)

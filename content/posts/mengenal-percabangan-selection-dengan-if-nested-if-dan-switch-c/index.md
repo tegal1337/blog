@@ -14,7 +14,7 @@ authors:
 - dalpan
 ---
 
-Sebelumnya kita sudah belajar tentang [Atribut yang digunakan dalam Bahasa C++](https://www.tegal-1337.com/2019/08/atribut-pemrograman-bahasa-c.html), Bagi anda yang belum membacanya, anda bisa klik [disini](https://www.tegal-1337.com/2019/08/atribut-pemrograman-bahasa-c.html).  
+Sebelumnya kita sudah belajar tentang [Atribut yang digunakan dalam Bahasa C++](/atribut-pemrograman-bahasa-c-tegal1337/), Bagi anda yang belum membacanya, anda bisa klik [disini](/atribut-pemrograman-bahasa-c-tegal1337/).  
 sekarang kita lanjut pada bagian Mengenal Percabangan (Selection) dengan IF, Nested IF dan Switch| C++
 
 [![](IF_Nested-IF_dan_Switch_C-2B-2B_Tegal117-54fdd7.png)](IF_Nested-IF_dan_Switch_C-2B-2B_Tegal117-54fdd7.png)
@@ -221,4 +221,4 @@ int main(){
 }
 ```
 
-Setelah mempelajari mengenai [Percabangan (Selection) dengan IF, Nested IF dan Switch | C++](https://www.tegal-1337.com/2019/10/mengenal-percabangan-selection-dengan.html), selanjutnya kita akan membahas mengenai “Pengulangan (Looping) Menggunakan FOR | C++”
+Setelah mempelajari mengenai [Percabangan (Selection) dengan IF, Nested IF dan Switch | C++](/mengenal-percabangan-selection-dengan-if-nested-if-dan-switch-c/), selanjutnya kita akan membahas mengenai “Pengulangan (Looping) Menggunakan FOR | C++”

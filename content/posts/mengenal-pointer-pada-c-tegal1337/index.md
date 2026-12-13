@@ -16,12 +16,12 @@ authors:
 
 [![](MENGENAL-POINTER-PADA-C-2B-2B--7C-TEGAL1337-0c0e3b.png)](MENGENAL-POINTER-PADA-C-2B-2B--7C-TEGAL1337-0c0e3b.png)
 
-Sebelumnya kita sudah belajar tentang [Array pada C++](https://www.tegal-1337.com/2019/10/mengenal-array-di-c-tegal1337.html), Bagi anda yang belum membacanya, kalian bisa klik [disini](https://www.tegal-1337.com/2019/10/mengenal-array-di-c-tegal1337.html).  
+Sebelumnya kita sudah belajar tentang [Array pada C++](/mengenal-array-di-c-tegal1337/), Bagi anda yang belum membacanya, kalian bisa klik [disini](/mengenal-array-di-c-tegal1337/).  
 sekarang kita lanjut pada bagian Mengenal Pointer pada C++
 
 **Apa sih Pointer itu ?**
 
-Salah satu kelebihan dari bahasa C adalah karena bahasa ini mendukung sepenuhnya untuk pemanipulasian memori dengan menggunakan pointer. Namun dibalik itu, pointer juga merupakan salah satu fitur [C++](https://www.tegal-1337.com/2019/08/fungsi-dan-struktur-dasar-pemrograman_31.html) yang berbahaya karena dapat mengakibatkan sistem operasi pada komputer kita menjadi crash (rusak). Penggunaan pointer dengan cara yang salah juga dapat menyebabkan bug yang sangat sulit ditemukan pada program kita.
+Salah satu kelebihan dari bahasa C adalah karena bahasa ini mendukung sepenuhnya untuk pemanipulasian memori dengan menggunakan pointer. Namun dibalik itu, pointer juga merupakan salah satu fitur [C++](/fungsi-dan-struktur-dasar-pemrograman-bahasa-c-tegal1337/) yang berbahaya karena dapat mengakibatkan sistem operasi pada komputer kita menjadi crash (rusak). Penggunaan pointer dengan cara yang salah juga dapat menyebabkan bug yang sangat sulit ditemukan pada program kita.
 
 **Variabel Pointer**
 
@@ -205,4 +205,4 @@ int main(){
 }
 ```
 
-Setelah [mengenal Pointer dalam Bahasa Pemrograman C++](https://www.tegal-1337.com/2019/12/mengenal-pointer-pada-c-tegal1337.html), selanjutnya kita akan belajar mengenai [penggunaan Sorting dan penulisanya di C++](https://www.tegal-1337.com/2019/12/mengenal-sorting-pada-c-tegal1337.html)
+Setelah [mengenal Pointer dalam Bahasa Pemrograman C++](/mengenal-pointer-pada-c-tegal1337/), selanjutnya kita akan belajar mengenai [penggunaan Sorting dan penulisanya di C++](/mengenal-sorting-pada-c-tegal1337/)

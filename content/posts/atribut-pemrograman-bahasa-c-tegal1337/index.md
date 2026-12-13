@@ -15,7 +15,7 @@ authors:
 
 [![](Atribute-Pemrograman-C-2B-2B-defeb9.png)](Atribute-Pemrograman-C-2B-2B-defeb9.png)
 
-Sebelumnya kita sudah belajar tentang [Fungsi dan Struktur Dasar Bahasa C++](https://www.tegal1337.com/2019/08/fungsi-dan-struktur-dasar-pemrograman_31.html), Bagi anda yang belum membacanya, anda bisa klik [disini](https://www.tegal1337.com/2019/08/fungsi-dan-struktur-dasar-pemrograman_31.html).  
+Sebelumnya kita sudah belajar tentang [Fungsi dan Struktur Dasar Bahasa C++](/fungsi-dan-struktur-dasar-pemrograman-bahasa-c-tegal1337/), Bagi anda yang belum membacanya, anda bisa klik [disini](/fungsi-dan-struktur-dasar-pemrograman-bahasa-c-tegal1337/).  
 sekarang kita lanjut pada bagian Atribut yang digunakan dalam Bahasa C++
 
 **1. Komentar**

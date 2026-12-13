@@ -14,7 +14,7 @@ authors:
 - dalpan
 ---
 
-(XSS Filter Evasion) mengacu pada berbagai metode yang digunakan oleh attacker untuk mem-bypass filter [XSS (Cross-Site Scripting)](https://www.tegal-1337.com/2019/10/mengenal-xss-cross-site-scripting.html). Ada banyak cara untuk menginjeksi JavaScript code ke dalam halaman web yang dijalankan oleh klien, dan dengan browser, si attacker juga tidak hanya harus mengeksploitasi kerentanan aplikasi, tapi juga harus menghindari input validation yang dilakukan oleh aplikasi dan server. Pada kesempatan kali ini saya akan membahas bagaimana menghindari penyerangan dan beberapa bypass filter XSS agar nantinya web kita bisa lebih aman.   
+(XSS Filter Evasion) mengacu pada berbagai metode yang digunakan oleh attacker untuk mem-bypass filter [XSS (Cross-Site Scripting)](/mengenal-xss-cross-site-scripting-tegal1337/). Ada banyak cara untuk menginjeksi JavaScript code ke dalam halaman web yang dijalankan oleh klien, dan dengan browser, si attacker juga tidak hanya harus mengeksploitasi kerentanan aplikasi, tapi juga harus menghindari input validation yang dilakukan oleh aplikasi dan server. Pada kesempatan kali ini saya akan membahas bagaimana menghindari penyerangan dan beberapa bypass filter XSS agar nantinya web kita bisa lebih aman.   
 [![](xss-2c871c.jpg)](xss-2c871c.jpg) **Apa itu XSS Filter dan Kapan Digunakan?**
 
 Sebelum kita membahas lebih jauh mengenai bagaimana menghindari penyerangan dan beberapa bypass filter XSS, mari kita lihat konsep filter XSS. Pada tingkat aplikasi, input validation dilakukan untuk mendeteksi dan mencegah injeksi code. Pemfilteran dapat dilakukan secara lokal di browser atau selama pemrosesan di sisi server.
@@ -99,7 +99,7 @@ Menggunakan slash tanpa whitespace diseluruh string
 <img/src="funny.jpg"onload=&#x6A;avascript:eval(alert('Successful&#32XSS'))>
 ```
 
-contoh lain tanpa whitespace ([menggunakan tag svg](https://www.tegal-1337.com/2019/10/xss-file-upload-vulnerability-tegal1337.html))
+contoh lain tanpa whitespace ([menggunakan tag svg](/bug-bounty-xss-file-upload-vulnerability/))
 
 ```
 <svg/onload=alert('XSS')>

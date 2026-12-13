@@ -14,12 +14,12 @@ authors:
 - dalpan
 ---
 
-Sebelumnya kita sudah belajar tentang [Percabangan (Selection) dengan IF, Nested IF dan Switch| C++](https://www.tegal-1337.com/2019/10/mengenal-percabangan-selection-dengan.html), Bagi anda yang belum membacanya, anda bisa klik [disini](https://www.tegal-1337.com/2019/10/mengenal-percabangan-selection-dengan.html).  
+Sebelumnya kita sudah belajar tentang [Percabangan (Selection) dengan IF, Nested IF dan Switch| C++](/mengenal-percabangan-selection-dengan-if-nested-if-dan-switch-c/), Bagi anda yang belum membacanya, anda bisa klik [disini](/mengenal-percabangan-selection-dengan-if-nested-if-dan-switch-c/).  
 sekarang kita lanjut pada bagian Mengenal Perulangan (Looping) Pada C++
 
 [![](mengenal-looping-tegal1337-d68127.png)](mengenal-looping-tegal1337-d68127.png)
 
-Meskipun kita telah mampu mendefinisikan permasalahan kita dalam bentuk [percabangan (if-conditional)](https://www.tegal-1337.com/2019/10/mengenal-percabangan-selection-dengan.html), terkadang hal tersebut tidaklah cukup. Misalnya kita telah memilih salah satu alternatif yang ada, namun apabila alternatif tersebut tidak sesuai dengan yang diharapkan, kita perlu kembali ke langkah-langkah sebelumnya untuk mencari alternatif lain. Pada bagian inilah kita menggunakan proses perulangan, atau dalam bahasa pemrograman bisa disebut dengan looping.
+Meskipun kita telah mampu mendefinisikan permasalahan kita dalam bentuk [percabangan (if-conditional)](/mengenal-percabangan-selection-dengan-if-nested-if-dan-switch-c/), terkadang hal tersebut tidaklah cukup. Misalnya kita telah memilih salah satu alternatif yang ada, namun apabila alternatif tersebut tidak sesuai dengan yang diharapkan, kita perlu kembali ke langkah-langkah sebelumnya untuk mencari alternatif lain. Pada bagian inilah kita menggunakan proses perulangan, atau dalam bahasa pemrograman bisa disebut dengan looping.
 
 Selain untuk menyelesaikan permasalahan di atas, looping dapat digunakan untuk menghasilkan program agar dapat berjalan lebih efektif. Andaikata kita perlu menuliskan nomor urut dari no.1 hingga no.100. Tanpa menggunakan looping, maka kita perlu menuliskannya satu per satu. Hal tersebut tentu banyak menyita waktu, energi, dan filesize. Akan tetapi, bila kita menggunakan looping, maka setidaknya hanya butuh beberapa baris perintah untuk mencapai tujuan tersebut
 

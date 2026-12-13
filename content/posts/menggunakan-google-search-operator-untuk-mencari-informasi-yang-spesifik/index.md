@@ -23,7 +23,7 @@ Contoh kasus seperti ini, saya ingin mencari sebuah artikel tentang permasalahan
 [![](Screenshot_2019-11-08-ImportError-no-module-named-scappy-all---Penelusuran-Googl-85e569.png)](Screenshot_2019-11-08-ImportError-no-module-named-scappy-all---Penelusuran-Googl-85e569.png)
 
 Bisa dilihat hasilnya ? Untuk pencarian tentang library yang selalu update secara aktif, sebuah artikel dari 2014 masih menjadi prioritas untuk hasil yang disajikan pada 2019.  
-Satu contoh kasus lagi, disini saya ingin mencari [Standar](https://www.tegal-1337.com/search/label/Cpp?max-results=8) [list feature C++](https://www.blogger.com/u/1/null), dengan query “std :: list”. But.. tapi apa yang saya dapat ? Kebanyakan tidak relevan bahkan ada artikel tentang Penyakit sexual menular apaan dahh -_
+Satu contoh kasus lagi, disini saya ingin mencari [Standar](/category/cpp/) [list feature C++](https://www.blogger.com/u/1/null), dengan query “std :: list”. But.. tapi apa yang saya dapat ? Kebanyakan tidak relevan bahkan ada artikel tentang Penyakit sexual menular apaan dahh -_
 
 [![](Screenshot_2019-11-08-std-list---Penelusuran-Google-d2cc9d.png)](Screenshot_2019-11-08-std-list---Penelusuran-Google-d2cc9d.png)
 

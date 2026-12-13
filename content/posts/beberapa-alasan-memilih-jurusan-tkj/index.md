@@ -1,13 +1,13 @@
 ---
 title: Beberapa Alasan Memilih Jurusan TKJ
 date: '2018-03-07T22:16:00+07:00'
-lastmod: '2018-03-07T22:16:00+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /beberapa-alasan-memilih-jurusan-tkj/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Info IT
 tags: []
-description: Teknik Komputer dan Jaringan. Jurusan yang cukup di minati apalagi pada era modern saat ini, Banyak orang…
+description: Alasan yang paling sering membuat orang memilih jurusan Teknik Komputer dan Jaringan (TKJ), dari minat pada komputer sampai peluang kerja.
 wp_id: 3974
 authors:
 - dalpan
@@ -15,30 +15,28 @@ authors:
 
 [![](images--282-29-9039d6.png)](images--282-29-a84569.png)
 
-  Teknik Komputer dan Jaringan. Jurusan yang cukup di minati apalagi pada era modern saat ini, Banyak orang memilih jurusan ini dengan berbagai alasan. Berikut alasan tersebut ;
+Teknik Komputer dan Jaringan (TKJ) adalah jurusan yang cukup diminati, apalagi di era ketika hampir semua pekerjaan bersentuhan dengan komputer. Orang memilih jurusan ini dengan berbagai alasan. Berikut beberapa yang paling sering saya temui.
 
-- Perkembangan Zaman
+- **Perkembangan zaman**
 
-Maksud dari perkembangan zaman ini adalah di era modern ini yang serba komputer dalam berkerja ataupun aktifitas lainya. Dimana seseorang dituntut untuk mengetahui tentang komputer.
+  Hampir semua pekerjaan dan aktivitas sekarang memakai komputer, sehingga orang dituntut untuk memahaminya.
 
-- Keinginan Mengetahui Tentang Komputer
+- **Ingin memahami komputer lebih dalam**
 
-Untuk alasan yang satu ini bisa dibilang orang yang sudah matang akan niatnya menggeluti dunia komputer dan jaringan.
+  Untuk alasan yang satu ini, biasanya orangnya memang sudah mantap ingin menggeluti dunia komputer dan jaringan.
 
-- Belajar Bahasa Pemograman
+- **Ingin belajar bahasa pemrograman**
 
-Sebenernya alasan ini tidak terlalu relevan ,tapi jika di lihat di kehidupan nyata banyak orang yang masuk jurusan tkj karena ingin mempelajari bahasa pemrograman. Faktanya jurusan tkj lebih mementingkan hardware dibandingkan software.
+  Alasan ini sebenarnya kurang tepat. Di dunia nyata banyak orang masuk TKJ karena ingin belajar pemrograman, padahal fokus TKJ lebih ke perangkat keras dan jaringan, bukan pengembangan perangkat lunak. Kalau tujuan utamamu pemrograman, jurusan Rekayasa Perangkat Lunak (RPL) biasanya lebih cocok.
 
-- Faktor Lingkungan
+- **Faktor lingkungan**
 
-Alasan yang mencolok kenapa orang memilih TKJ karena faktor lingkungan. Bisa jadi karena memiliki keluarga ataupun teman yang paham tentang IT dan ingin melanjutkanya.
+  Alasan yang cukup mencolok adalah lingkungan. Bisa jadi ada keluarga atau teman yang paham IT dan ingin mengikuti jejaknya.
 
-- Melihat Peluang Kerja
+- **Melihat peluang kerja**
 
-Dimasa yang akan datang pastinya dipastikan manusia harus bisa berinteraksi dengan mesin-mesin halnya komputer dimana manusia sebagai pengontrol
+  Ke depan, manusia akan semakin banyak berinteraksi dengan mesin seperti komputer, dengan manusia sebagai pengendalinya. Orang yang paham perangkat dan jaringan akan selalu dibutuhkan.
 
-Apapun jurusan yang kalian pilih, sebenernya tergantung dari niat atapun passion dari diri kalian, berfikirlah secara bijak karena itu semua bisa menentukan masa depan kalian akan seperti apa nantinya.
-
-Mohon maaf jika ada kata-kata yang salah mohon koreksinya juga.
+Jurusan apa pun yang kalian pilih, pada akhirnya yang menentukan adalah niat dan minat kalian sendiri. Pikirkan dengan matang, karena pilihan ini ikut menentukan arah kalian nantinya.
 
 Terima kasih sudah berkunjung.

@@ -1,39 +1,50 @@
 ---
-title: Ubuntu Linux Di Windows 10
+title: Ubuntu Linux di Windows 10
 date: '2018-03-11T09:00:00+07:00'
-lastmod: '2018-03-11T09:00:00+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /ubuntu-linux-di-windows-10/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Info IT
 tags: []
-description: Sebenarnya berita ini telah lama ada dan sudah di bahas di berbagai tempat, namun sama halnya technlogy siapa…
+description: Ubuntu kini bisa dipasang dari Microsoft Store dan berjalan di Windows 10 lewat Windows Subsystem for Linux (WSL). Cara instal versi lama dan versi terbaru.
 wp_id: 3965
 authors:
 - dalpan
 ---
 
-Sebenarnya berita ini telah lama ada dan sudah di bahas di berbagai tempat, namun sama halnya technlogy siapa yang menyangka banyak orang yang belum mengetahuinya.
+Berita ini sebenarnya sudah lama dan sudah dibahas di banyak tempat, tapi ternyata masih banyak orang yang belum tahu.
 
-Ya sejak bulan mei 2017 lalu Microsoft mengumumkan bahwa pihaknya telah membawa Ubuntu ke Windows 10 Store.
+Pada Mei 2017, Microsoft mengumumkan bahwa Ubuntu akan hadir di Windows Store (sekarang Microsoft Store).
 
-[![](ubu-cea5a8.png)](ubu-cea5a8.png)Ubuntu sekarang telah ditambahkan ke Windows Store, dengan deskripsi: “Ubuntu di Windows memungkinkan seseorang untuk menggunakan Terminal Ubuntu dan menjalankan utilitas comandline Ubuntu termasuk bash, ssh, git, apt dan banyak lagi.” Ubuntu berjalan di sandbox bersama Windows 10, akses sharing ke file.
+[![](ubu-cea5a8.png)](ubu-cea5a8.png)
 
-Kembali pada bulan Mei 2017, Microsoft Terry Myerson menjelaskan,
+Ubuntu kini sudah tersedia di Store dengan deskripsi kurang lebih: "Ubuntu di Windows memungkinkan kamu memakai terminal Ubuntu dan menjalankan utilitas command line Ubuntu, termasuk bash, ssh, git, apt, dan banyak lagi." Ubuntu berjalan berdampingan dengan Windows 10 lewat **Windows Subsystem for Linux (WSL)** dan bisa mengakses file di Windows.
 
-*“Kami telah menyederhanakan instalasi Ubuntu dengan membawanya ke Windows Store. Kami juga mengumumkan bahwa kami bekerja dengan SUSE Linux dan Fedora Linux yang berjalan di Subsistem Windows untuk Linux – untuk membawa mereka ke Windows Store. Kini, Windows adalah satu-satunya platform yang bisa menjalankan aplikasi Windows dan aplikasi Linux secara berdampingan. “*
+Saat pengumuman itu, Terry Myerson dari Microsoft menjelaskan kurang lebih seperti ini:
 
-Untuk mendownload dan menginstal Ubuntu Linux di Windows 10 bisa ikuti langkah di bawah ini :
+*"Kami menyederhanakan instalasi Ubuntu dengan menghadirkannya di Windows Store. Kami juga bekerja sama dengan SUSE dan Fedora agar keduanya bisa berjalan di Windows Subsystem for Linux dan hadir di Windows Store. Windows kini menjadi satu-satunya platform yang bisa menjalankan aplikasi Windows dan Linux secara berdampingan."*
+
+## Cara instal (Windows 10 versi lama)
 
 [![](ubuntuwin-bd853d.png)](ubuntuwin-6369e6.png)
 
-**[Download Ubuntu Linux For Windows 10](https://www.microsoft.com/en-us/store/p/ubuntu/9nblggh4msv6?activetab=pivot%3Aoverviewtab)**
+- Buka **Control Panel** dan klik **Programs**.
+- Pilih **Turn Windows features on or off**.
+- Centang **Windows Subsystem for Linux**, lalu klik **OK**.
+- Restart komputer.
+- Unduh [Ubuntu dari Microsoft Store](https://apps.microsoft.com/detail/9nblggh4msv6), jalankan, lalu buat username dan password Linux.
 
-- *Buka Control Panel di Windows 10 dan klik “Programs”*
-- *Cari dan pilih “Turn Windows features on or off”*
-- *Pilih “Windows Subsystem for Linux” dan klik “OK”*
-- *Reboot PC kalian untuk mulai menggunakan Ubuntu di Windows 10*
+## Cara instal di Windows versi terbaru
 
-Mungkin itu saja yang bisa saya sampaikan, mohon maaf jika ada salah-salah kata yang tidak berkenan di hati kalian.
+> **Catatan pembaruan:** di Windows 10 versi baru dan Windows 11, cukup satu perintah.
 
-Sumber : https://www.techlinu.com/
+Buka PowerShell sebagai Administrator, lalu jalankan:
+
+```powershell
+wsl --install
+```
+
+Secara bawaan, perintah ini mengaktifkan WSL dan memasang Ubuntu. Untuk melihat distro lain yang tersedia, gunakan `wsl --list --online`.
+
+Sumber: techlinu.com
