@@ -9,7 +9,7 @@ tags: [AI Agent, ARTEX, Deception, Context Bombs, Canary Token, Honeytoken, Dete
 description: "Bedah riset Tracebit yang viral: AI agent penyerang rela berhenti menyerang demi main Tetris dan NetHack. Apa yang benar-benar terbukti, apa batasannya, dan cara menerapkan deception sederhana untuk memperlambat agent seperti ARTEX."
 cover:
   image: cover.png
-  alt: "Log AI agent penyerang yang beralih bermain NetHack"
+  alt: "Canary memegang kunci di samping papan Tetris, umpan untuk AI agent penyerang"
   relative: true
 ---
 
