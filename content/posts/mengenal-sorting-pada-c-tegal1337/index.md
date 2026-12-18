@@ -1,14 +1,14 @@
 ---
-title: Mengenal Sorting Pada C++ | Tegal1337
+title: Mengenal Sorting pada C++ | Tegal1337
 date: '2019-12-02T15:46:00+07:00'
-lastmod: '2019-12-02T15:46:00+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /mengenal-sorting-pada-c-tegal1337/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - C++
 - Cpp
 tags: []
-description: Sebelumnya kita sudah belajar tentang Pointer pada C++, Bagi anda yang belum membacanya, kalian bisa klik disini.sekarang kita…
+description: Belajar sorting (pengurutan data) di C++ dengan bubble sort, selection sort, dan quick sort, lengkap dengan contoh program yang bisa langsung dikompilasi.
 wp_id: 2667
 authors:
 - dalpan
@@ -16,108 +16,110 @@ authors:
 
 [![](MENGENAL-SORTING-PADA-C-2B-2B--7C-TEGAL1337-7fb0f6.png)](MENGENAL-SORTING-PADA-C-2B-2B--7C-TEGAL1337-7fb0f6.png)
 
-Sebelumnya kita sudah belajar tentang [Pointer pada C++](/mengenal-pointer-pada-c-tegal1337/), Bagi anda yang belum membacanya, kalian bisa klik [disini](/mengenal-pointer-pada-c-tegal1337/).  
-sekarang kita lanjut pada bagian Mengenal Sorting pada C++
+Sebelumnya kita sudah belajar tentang [pointer pada C++](/mengenal-pointer-pada-c-tegal1337/). Sekarang kita lanjut ke **sorting**.
 
-Sort adalah suatu proses pengurutan data yang sebelumnya disusun secara acak atau tidak teratur menjadi urut dan teratur menurut suatu aturan tertentu.
+**Sorting** adalah proses mengurutkan data yang sebelumnya acak menjadi teratur menurut aturan tertentu. Ada dua jenis urutan:
 
-Biasanya pengurutan terbagi 2 yaitu :
+- **Ascending**: dari nilai kecil ke besar.
+- **Descending**: dari nilai besar ke kecil.
 
-- Ascending ( pengurutan dari karakter / angka kecil ke karakter / angka besar )
-- Descending ( pengurutan dari karakter / angka besar ke karakter / angka kecil )
+Ada banyak algoritma untuk mengurutkan data. Pada array, pengurutan dilakukan dengan menukar posisi elemen (*swap*).
 
-Ada banyak cara yang dapat kita lakukan untuk melakukan proses pengurutan dari paling tinggi ke paling rendah atau sebaliknya. Untuk masalah pengurutan pada array kita tidak dapat langsung menukar isi dari variabel yang ada, tetapi menggunakan metode penukaran (swap).
+## Bubble sort
 
-**Metode Sorting**
+Bubble sort membandingkan setiap elemen dengan elemen di sebelahnya. Jika elemen sekarang lebih besar dari elemen berikutnya, posisinya ditukar. Proses ini diulang sampai tidak ada lagi yang perlu ditukar, sehingga nilai terbesar "menggelembung" ke akhir array.
 
-- **Bubble Sort**
-
-Bubble sort adalah suatu metode pengurutan yang membandingkan elemen yang sekarang dengan elemen berikutnya. Apabila elemen yang sekarang lebih besar dari elemen yang berikutnya, maka posisinya akan ditukar, bila tidak posisinya akan tetap.
-
-Contoh program :
-
-```
-#include <iostream.h>
-#include <iomanip.h>
-
+```cpp
+#include <iostream>
+#include <iomanip>
 using namespace std;
 
-void main() {
-    int NumList[8] = {5, 34, 32, 25, 75, 42, 22, 2};
-    int Swap;
+int main() {
+    int numList[8] = {5, 34, 32, 25, 75, 42, 22, 2};
 
-    cout<<"Data sebelum diurutkan : n";
-    for (int ctr=0; ctr<8; ctr++)
-    {
-        cout<< setw(3) <<NumList[ctr];
+    cout << "Data sebelum diurutkan:\n";
+    for (int i = 0; i < 8; i++) cout << setw(3) << numList[i];
+    cout << "\n\n";
+
+    for (int i = 0; i < 7; i++) {
+        for (int j = 0; j < 7 - i; j++) {
+            if (numList[j] > numList[j + 1]) {
+                int swap = numList[j];
+                numList[j] = numList[j + 1];
+                numList[j + 1] = swap;
+            }
+        }
     }
-    cout<<"nn";
-    for (int i=0; i<7; i++)
-        for(int ii=0; ii<7; ii++)
-            if (NumList[ii] > NumList[ii + 1])
-            {
-                Swap = NumList[ii];
-                NumList[ii] = NumList[ii + 1];
-                NumList[ii + 1] = Swap;
+
+    cout << "Data setelah diurutkan:\n";
+    for (int i = 0; i < 8; i++) cout << setw(3) << numList[i];
+    cout << endl;
+    return 0;
+}
+```
+
+Output:
+
+```text
+Data sebelum diurutkan:
+  5 34 32 25 75 42 22  2
+
+Data setelah diurutkan:
+  2  5 22 25 32 34 42 75
+```
+
+Batas loop dalam ditulis `7 - i`, karena setelah putaran ke-*i*, sebanyak *i* elemen terbesar sudah berada di posisi akhirnya dan tidak perlu dibandingkan lagi.
+
+## Selection sort
+
+Selection sort mencari elemen **terkecil** dari bagian array yang belum terurut, lalu menukarnya dengan elemen pertama di bagian tersebut. Proses diulang untuk posisi berikutnya sampai seluruh array terurut.
+
+```cpp
+void selectionSort(int array[], int size) {
+    for (int i = 0; i < size - 1; i++) {
+        int smallest = i;
+        for (int j = i + 1; j < size; j++) {
+            if (array[j] < array[smallest]) {
+                smallest = j;
             }
-
-        cout<<"Data setelah diurutkan : n";
-        for (int iii=0; iii<8; iii++)
-            cout<< setw(3) <<NumList[iii];
+        }
+        // tukar setelah elemen terkecil ditemukan, di dalam loop luar
+        int temp = array[i];
+        array[i] = array[smallest];
+        array[smallest] = temp;
+    }
 }
 ```
 
-Output :  
-Data sebelum diurutkan : 5, 34, 32, 25, 75, 42, 22, 2   
-Data setelah diurutkan : 2, 5, 22, 25, 32, 34, 42, 75
+## Quick sort
 
-- **Selection Sort**
+Quick sort memilih satu elemen sebagai **pivot**, lalu menyusun array sehingga elemen yang lebih kecil dari pivot berada di sebelah kiri dan elemen yang lebih besar berada di sebelah kanan. Hasilnya dua sub-array, kiri dan kanan pivot. Kedua sub-array itu kemudian diurutkan lagi dengan cara yang sama (rekursif) sampai setiap bagian hanya berisi satu elemen.
 
-Selection sort adalah suatu metode pengurutan yang membandingkan elemen yang sekarag dengan elemen berikutnya sampai ke elemen terakhir. Jika ditemukan elemen yang lain yang lebih kecil dari elemen sekarang maka dicatat posisinya dan langsung ditukar
+```cpp
+int partition(int a[], int low, int high) {
+    int pivot = a[high];  // elemen terakhir sebagai pivot
+    int i = low - 1;
+    for (int j = low; j < high; j++) {
+        if (a[j] < pivot) {
+            i++;
+            int t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+    }
+    int t = a[i + 1]; a[i + 1] = a[high]; a[high] = t;
+    return i + 1;  // posisi akhir pivot
+}
 
-Contoh Program :
-
-```
-void SelectionSort (int Array[], const int Size){
-    int i, j, smallest, temp;
-    for (i=0; i<Size; i++)
-    {
-        smallest=i;
-        for (j=i; j<Size; j++)
-            if (array[smallest]>array[j])
-            {
-                smallest=j;
-            }
-    }  
-    temp = array[i];
-    array[i] = array[smallest];
-    array[smallest] = temp;
-    
+void quickSort(int a[], int low, int high) {
+    if (low < high) {
+        int p = partition(a, low, high);
+        quickSort(a, low, p - 1);
+        quickSort(a, p + 1, high);
+    }
 }
 ```
 
-- **Quick Sort**
+Cara memanggilnya: `quickSort(data, 0, n - 1);` dengan `n` adalah jumlah elemen.
 
-Quick sort adalah suatu metode pengurutan yang membandingkan suatu elemen (pivot) dengan elemen yang lain dan menyusunya sedemikian rupa sehingga elemen yang lain yang lebih kecil dari pada pivot terletak disebelah kiri pivot sedangkan elemen yang lebih besar dari pivot diletakan disebelah kanan pivot. Sehingga akan terbentuk dua sub list yaitu yang terletak disebelah kiri pivot dan sebelah kanan pivot.
+Di program sungguhan, biasanya kita cukup memakai `std::sort` dari header `<algorithm>`, misalnya `std::sort(data, data + n);`, yang sudah teroptimasi dengan baik.
 
-List yang sebelah kiri pivot juga diterapkan aturan seperti pivot, yaitu membandingkan dengan elemen yang lain. Jika lebih kecil akan diletakan di sebelah kiri, jika lebih besar akan diletakan di sebelah kanan
-
-Contoh program :
-
-```
-void QuickSort (array A, int L, int N)
-{
-    if L < N
-    M:=Partition (A,L,N)
-    QuickSort(A,L,M-1)
-    QuickSort(A,M+1,N)
-    endif
-}
-void Partition (array A, int L, int N)
-{
-    select M, where L <= M <=N
-        reorder A(L) ... A (N) so that |< M implies A(|) <= A(M), and |>M implies A(|)>=A(M)
-}
-```
-
-Setelah [mengenal Sorting dalam Bahasa Pemrograman C++](/mengenal-sorting-pada-c-tegal1337/), selanjutnya kita akan belajar mengenai penggunaan Searching dan penulisanya di C++
+Setelah mengenal sorting di C++, selanjutnya kita akan belajar searching dan cara penulisannya di C++.

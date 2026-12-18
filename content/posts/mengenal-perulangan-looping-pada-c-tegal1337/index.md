@@ -1,149 +1,124 @@
 ---
-title: Mengenal Perulangan (Looping) Pada C++ | Tegal1337
+title: Mengenal Perulangan (Looping) pada C++ | Tegal1337
 date: '2020-05-01T15:01:00+07:00'
-lastmod: '2020-05-01T15:01:00+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /mengenal-perulangan-looping-pada-c-tegal1337/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - C++
 - Cpp
 tags: []
-description: Sebelumnya kita sudah belajar tentang Percabangan (Selection) dengan IF, Nested IF dan Switch| C++, Bagi anda yang belum…
+description: Belajar perulangan di C++ dengan for, while, dan do-while, termasuk bagian-bagian sintaksnya, perbedaan while dan do-while, serta contoh program.
 wp_id: 2658
 authors:
 - dalpan
 ---
 
-Sebelumnya kita sudah belajar tentang [Percabangan (Selection) dengan IF, Nested IF dan Switch| C++](/mengenal-percabangan-selection-dengan-if-nested-if-dan-switch-c/), Bagi anda yang belum membacanya, anda bisa klik [disini](/mengenal-percabangan-selection-dengan-if-nested-if-dan-switch-c/).  
-sekarang kita lanjut pada bagian Mengenal Perulangan (Looping) Pada C++
+Sebelumnya kita sudah belajar tentang [percabangan (selection) dengan IF, nested IF, dan switch di C++](/mengenal-percabangan-selection-dengan-if-nested-if-dan-switch-c/). Sekarang kita lanjut ke **perulangan (looping)**.
 
 [![](mengenal-looping-tegal1337-d68127.png)](mengenal-looping-tegal1337-d68127.png)
 
-Meskipun kita telah mampu mendefinisikan permasalahan kita dalam bentuk [percabangan (if-conditional)](/mengenal-percabangan-selection-dengan-if-nested-if-dan-switch-c/), terkadang hal tersebut tidaklah cukup. Misalnya kita telah memilih salah satu alternatif yang ada, namun apabila alternatif tersebut tidak sesuai dengan yang diharapkan, kita perlu kembali ke langkah-langkah sebelumnya untuk mencari alternatif lain. Pada bagian inilah kita menggunakan proses perulangan, atau dalam bahasa pemrograman bisa disebut dengan looping.
+Dengan [percabangan](/mengenal-percabangan-selection-dengan-if-nested-if-dan-switch-c/), program bisa memilih jalur berdasarkan kondisi. Tapi sering kali kita juga perlu menjalankan sekumpulan perintah berulang kali, misalnya terus meminta input sampai pengguna memasukkan nilai yang valid. Di sinilah kita memakai **perulangan** atau *looping*.
 
-Selain untuk menyelesaikan permasalahan di atas, looping dapat digunakan untuk menghasilkan program agar dapat berjalan lebih efektif. Andaikata kita perlu menuliskan nomor urut dari no.1 hingga no.100. Tanpa menggunakan looping, maka kita perlu menuliskannya satu per satu. Hal tersebut tentu banyak menyita waktu, energi, dan filesize. Akan tetapi, bila kita menggunakan looping, maka setidaknya hanya butuh beberapa baris perintah untuk mencapai tujuan tersebut
+Looping juga membuat program lebih ringkas. Misalnya kita ingin menampilkan nomor urut 1 sampai 100. Tanpa looping, kita harus menulis 100 baris perintah. Dengan looping, cukup beberapa baris.
 
-**JENIS PERULANGAN**
+## 1. Perulangan for
 
-**1. Perulangan dengan fungsi for**
+Bentuk umum:
 
-Penulisan dasar format perulangan for dalam C++ adalah sebagai berikut:
-
-```
-for (start; condition; increment)
-
-{
-
-statement;
-
+```cpp
+for (inisialisasi; kondisi; increment) {
+    statement;
 }
 ```
 
-Start adalah kondisi pada saat awal perulangan.
+- **Inisialisasi** dijalankan sekali di awal, biasanya untuk membuat dan memberi nilai awal variabel pengontrol perulangan. Contoh: `int i = 1`.
+- **Kondisi** diperiksa sebelum setiap putaran. Selama bernilai benar, perulangan terus berjalan. Contoh: `i <= 10` berarti perulangan berjalan selama `i` kurang dari atau sama dengan 10.
+- **Increment** dijalankan setelah setiap putaran untuk mengubah variabel pengontrol, umumnya bertambah satu (`i++`) atau berkurang satu (`i--`).
+- **Statement** adalah kode yang diulang. Kurung kurawal `{ }` menandai blok yang diulang.
 
-Biasanya kondisi awal ini digunakan untuk membuat dan memberikan nilai kepada variabel yang digunakan untuk mengontrol perulangan.
+Contoh menampilkan angka 1 sampai 10:
 
-Misalkan, kita akan membuat variabel i, maka untuk kondisi start ini, kita juga harus memberikan nilai awal untuk variabel i, misalnya dengan 1, maka i=1.
-
-Misalkan kita ingin menghentikan perulangan jika variabel i telah mencapai nilai 10, maka pada bagian condition ini kita membuat perintah i&lt;=10.
-
-Yang berarti selama nilai i kurang atau sama dengan 10, terus lakukan perulangan.
-
-- Increment adalah bagian yang digunakan untuk memproses variabel agar bisa memenuhi kondisi akhir perulangan.
-
-- Umumnya nilai variable tersebut bertambah (i++) / berkurang (i–) 1 (satu).
-
-- Condition adalah kondisi yang harus dipenuhi agar perulangan dijalankan. Selama kondisi ini terpenuhi, maka C++ akan terus melakukan perulangan.
-
-- Statement adalah bagian kode program yang akan diproses secara terus-menerus selama proses perulangan berlangsung.
-
-Kita membuat blok program di antara tanda kurung kurawal ({ dan }) sebagai penanda bahwa bagian di dalam kurung kurawal inilah yang akan dikenai proses perulangan.
-
-**2. Perulangan dengan fungsi while**
-
-Dalam perulangan while, program akan terus melakukan perulangan dengan mengeksekusi pernyataan target selama kondisi tertentu bernilai benar.
-
-Penulisan dasar format perulangan while dalam C++ adalah sebagai berikut:
-
-```
-while(condition){
-
-statement;
-
+```cpp
+for (int i = 1; i <= 10; i++) {
+    cout << i << " ";
 }
 ```
 
-Condition adalah kondisi yang harus dipenuhi agar perulangan berlangsung.
+## 2. Perulangan while
 
-Kondisi ini mirip seperti dalam perulangan for.
+Pada `while`, program terus mengulang statement selama kondisinya bernilai benar.
 
-Condition ini akan diperiksa pada tiap perulangan, dan hanya jika hasilnya FALSE, maka proses perulangan berhenti. Artinya kita tidak tahu berapa banyaknya perulangan.
-
-Karena, selama condition bernilai TRUE, maka perulangan akan terus dilakukan.
-
-Statement adalah kode program yang akan diulang.
-
-Tanda kurung kurawal diperlukan untuk membatasi blok program yang akan diulang. Jika statement hanya terdiri dari 1 baris, maka tidak diperlukan.  
-**3. Perulangan dengan fungsi do-while**
-
-Perulangan while dan do-while pada dasarnya hampir sama.
-
+```cpp
+while (kondisi) {
+    statement;
+}
 ```
+
+Kondisi diperiksa **di awal** setiap putaran. Perulangan berhenti ketika kondisi bernilai salah. `while` cocok dipakai ketika jumlah perulangan tidak diketahui sebelumnya. Pastikan ada statement di dalam perulangan yang pada akhirnya membuat kondisi bernilai salah, supaya tidak terjadi perulangan tanpa akhir (*infinite loop*).
+
+Kurung kurawal wajib jika statement lebih dari satu baris. Jika hanya satu statement, kurung kurawal boleh dihilangkan, meski tetap dianjurkan untuk dipakai.
+
+## 3. Perulangan do-while
+
+`do-while` hampir sama dengan `while`:
+
+```cpp
 do {
-
-statement;
-
-} while (condition);
+    statement;
+} while (kondisi);
 ```
 
-Perbedaan terletak pada ’lokasi’ pengecekan kondisi perulangan.
+Perbedaannya terletak pada **letak pengecekan kondisi**:
 
-Dalam struktur while, pengecekan untuk kondisi perulangan di lakukan di awal, sehingga jika kondisi tidak terpenuhi, maka perulangan tidak akan pernah dijalankan.
+- Pada `while`, kondisi dicek **di awal**. Jika sejak awal kondisinya salah, statement tidak pernah dijalankan.
+- Pada `do-while`, kondisi dicek **di akhir**. Jadi meskipun kondisinya salah, statement tetap dijalankan **minimal satu kali**.
 
-Namun pada perulangan do-while:
+## Contoh program
 
-Pengecekan kondisi akan dilakukan di akhir perulangan, sehingga walaupun kondisi adalah FALSE, perulangan akan tetap berjalan minimal 1 kali.
+**Perulangan dengan while:**
 
-Statement adalah kode program yang akan diulang & condition adalah kondisi yang harus dipenuhi agar perulangan berlangsung.  
-**Contoh kasus :**
+1. Tampilkan teks judul dengan `cout`.
+2. Deklarasikan variabel `a` bertipe `int` dengan nilai awal 125.
+3. Gunakan `while` dengan kondisi `a <= 200`. Di dalamnya, tampilkan isi `a` diikuti `", "`, lalu tambahkan `a` dengan 5 (`a += 5`).
 
-Perulangan dengan while
+Perulangan berjalan selama `a <= 200` bernilai benar, dan berhenti ketika kondisi itu salah.
 
-    1. Tampilkan teks dengan cout  
-    2. Deklarasi dan inisialisasi variable a=125 dengan tipe data Integer  
-    3. Gunakan perulangan while dengan kondisi a lebih kecil sama dengan 200 (a&lt;=200), dan kode yang dieksekusi adalah :
+**Perulangan dengan do-while:**
 
-- Menampilkan isi variable a dan tanda ‘, ’
+1. Tampilkan teks judul dengan `cout`.
+2. Deklarasikan variabel `b` bertipe `int` dengan nilai awal 125.
+3. Gunakan `do-while`. Statement di dalam `do { }` dijalankan dulu minimal sekali, yaitu menampilkan isi `b` lalu menambahkannya dengan 5 (`b += 5`). Setelah itu kondisi `b <= 200` diperiksa. Selama kondisinya benar, statement diulang.
 
-- increment a dengan penambahan 5 (a+=5)
+Source code:
 
-Perulangan while akan melakukan pengulangan selama kondisi bernilai TRUE, yang artinya kode akan dieksekusi selama a &lt;= 200, dan akan melanjutkan ekseusi perintah bila kondisi FALSE.
+```cpp
+#include <iostream>
+using namespace std;
 
-Perulangan dengan do..while
+int main() {
+    cout << "Perulangan dengan while\n";
+    int a = 125;
+    while (a <= 200) {
+        cout << a << ", ";
+        a += 5;
+    }
+    cout << endl << endl;
 
-    1. Tampilkan teks dengan cout  
-    2. Deklarasi dan inisialisasi variable b=125 bertipe data Integer  
-    3. Gunakan perulangan do..while, dimana statement  dalam do{} akan dieksekusi terlebih dahulu, minimal satu kali, selanjutnya adalah mengecek kondisi dalam while(kondisi), apabila kondisi belum terpenuhi, maka statement akan diulang sampai kondisi terpenuhi. Perintah yang diulang adalah menampilkan isi dari variable b dan increment b penambahan 5 (b+=5) dan kondisi b lebih kecil sama dengan 200 (b&lt;=200)
+    cout << "Perulangan dengan do-while\n";
+    int b = 125;
+    do {
+        cout << b << ", ";
+        b += 5;
+    } while (b <= 200);
+    cout << endl;
 
-Source code :
-
+    return 0;
+}
 ```
-int main(){
-    cout<<"Perulangan dengan while n";
-    int a=125;
-    while(a<=200){
-        cout<<a<<", ";
-        a+=5;
-    }
-    cout<<endl<<endl;
-    cout<<"Perulangan dengan do.while n";
-    int b=125;
-    do{
-        cout<<b<<", ";
-        b+=5;
-    }while(b<=200);
-```
 
-Hasil :
+Hasil:
 
 [![](perulangan-0b774a.png)](perulangan-0b774a.png)
+
+Kedua perulangan menghasilkan output yang sama, karena kondisi awalnya (`125 <= 200`) sudah benar. Coba ganti nilai awal menjadi 300: perulangan `while` tidak menampilkan apa pun, sedangkan `do-while` tetap menampilkan `300,` satu kali.

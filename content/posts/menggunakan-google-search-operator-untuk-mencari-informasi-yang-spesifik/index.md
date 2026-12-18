@@ -1,88 +1,88 @@
 ---
 title: Menggunakan Google Search Operator untuk Mencari Informasi yang Spesifik
 date: '2019-11-08T14:33:00+07:00'
-lastmod: '2019-11-08T14:33:00+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /menggunakan-google-search-operator-untuk-mencari-informasi-yang-spesifik/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Tutorial
 - Tutorials
 tags: []
-description: Google adalah database yang sangat besar dari situs web yang diindeks didalamnya, Maka dari itu dalam hal pencarian…
+description: Cara memakai operator pencarian Google seperti before, after, site, OR, tanda minus, dan filetype untuk mendapatkan hasil yang lebih relevan dan spesifik.
 wp_id: 2674
 authors:
 - dalpan
 ---
 
-Google adalah database yang sangat besar dari situs web yang diindeks didalamnya, Maka dari itu dalam hal pencarian biasanya Google tidak menampilkan hasil pencarian yang kita cari. Algoritma di balik pencarian Google dapat menyebabkan banyak hasil yang tidak relevan. Namun, dengan bantuan Operator ini, kita dapat lebih mudah saat mencari informasi yang sensitif terhadap waktu atau yang sulit ditemukan.
+Google mengindeks situs web dalam jumlah yang sangat besar, sehingga hasil pencarian sering tidak sesuai dengan yang kita cari. Algoritma pencarian Google bisa saja menampilkan banyak hasil yang tidak relevan. Dengan bantuan **operator pencarian**, kita bisa lebih mudah menemukan informasi yang spesifik, terkait waktu tertentu, atau yang sulit ditemukan.
 
 [![](Google-Operator-Tegal1337-4247c7.png)](Google-Operator-Tegal1337-4247c7.png)
 
-Contoh kasus seperti ini, saya ingin mencari sebuah artikel tentang permasalahan pada python.
+Contoh kasusnya begini: saya ingin mencari artikel tentang masalah pada sebuah library Python.
 
 [![](Screenshot_2019-11-08-ImportError-no-module-named-scappy-all---Penelusuran-Googl-85e569.png)](Screenshot_2019-11-08-ImportError-no-module-named-scappy-all---Penelusuran-Googl-85e569.png)
 
-Bisa dilihat hasilnya ? Untuk pencarian tentang library yang selalu update secara aktif, sebuah artikel dari 2014 masih menjadi prioritas untuk hasil yang disajikan pada 2019.  
-Satu contoh kasus lagi, disini saya ingin mencari [Standar](/category/cpp/) [list feature C++](https://www.blogger.com/u/1/null), dengan query “std :: list”. But.. tapi apa yang saya dapat ? Kebanyakan tidak relevan bahkan ada artikel tentang Penyakit sexual menular apaan dahh -_
+Lihat hasilnya? Untuk library yang aktif diperbarui, artikel dari tahun 2014 masih menjadi hasil teratas di pencarian tahun 2019.
+
+Contoh lain, saya ingin mencari fitur `std::list` di [C++](/category/cpp/) dengan kata kunci `std :: list`. Ternyata hasilnya banyak yang tidak relevan, bahkan ada artikel kesehatan yang muncul karena kata "std" juga singkatan istilah medis.
 
 [![](Screenshot_2019-11-08-std-list---Penelusuran-Google-d2cc9d.png)](Screenshot_2019-11-08-std-list---Penelusuran-Google-d2cc9d.png)
 
-Maka dari itu saya ingin menuliskan cara memahami Google menemukan informasi dan menggunakan operator untuk mencari apa yang kita inginkan.
+Karena itu, saya ingin berbagi cara memakai operator untuk menemukan apa yang benar-benar kita cari.
 
-Pertama apa yang kita butuhkan ?
+Yang dibutuhkan cukup browser dan akses internet. Kalau perlu, segelas kopi.
 
-Yang terpeting adalah browser dan akses internet udah itu aja, satu lagi segelas kopi biar gak sepaneng. Dari tadi kek serius amat wkwk.
-
-Coba liat beberapa operator di bawah ini :
+Berikut beberapa operator yang sering dipakai:
 
 [![](Screenshot_2019-11-08-Untitled-spreadsheet-8ae495.png)](Screenshot_2019-11-08-Untitled-spreadsheet-8ae495.png)
 
-Untuk melihat daftar operator Google yang terdokumentasi bisa klik [disini](https://support.google.com/websearch/answer/2466433)   
-**Finding Software Related Result**
+Daftar operator yang didokumentasikan resmi oleh Google bisa dilihat di [halaman bantuan Google Penelusuran](https://support.google.com/websearch/answer/2466433).
 
-Nah disini saat kita mencari pertanyaan yang berkisar seputar software, salah satu hal paling penting untuk dipertimbangkan adalah waktu. Ketika sesuatu dirilis pastinya akan selalu update nantinya, jangan sampai sesuatu hasil yang gak berguna yang kita dapat.
+## Mencari hasil terkait software
 
-Ada dua cara untuk mengatasi ini. Yang pertama adalah mengklik opsi “Alat” dan kemudian “kapan saja”, dan pilih “tahun lalu.” Yang kedua adalah menentukan tanggal untuk menemukan hasil sebelum atau sesudah. Format untuk ini adalah before:tanggal dan after:tanggal.
+Saat mencari jawaban seputar software, hal terpenting yang perlu dipertimbangkan adalah **waktu**. Software terus diperbarui, jadi jawaban lama bisa sudah tidak berlaku.
+
+Ada dua cara untuk mengatasinya:
+
+1. Klik **Alat** (*Tools*), lalu ubah **Kapan saja** (*Any time*) menjadi rentang waktu tertentu, misalnya **Tahun lalu**.
+2. Pakai operator **`before:`** dan **`after:`** untuk membatasi hasil sebelum atau sesudah tanggal tertentu, misalnya `after:2019-01-01`.
 
 [![](Screenshot_2019-11-08-wisata-tegal-before-2017---Penelusuran-Google-445891.png)](Screenshot_2019-11-08-wisata-tegal-before-2017---Penelusuran-Google-445891.png)
 
-Tanggal rilis dari suatu artikel juga bukan jaminan, karena saya juga mempunyai web dimana web tersebut bisa diatur untuk mempublikasikan artikel. So sebagai contoh saya ingin membandingkan suatu hasil pencarian antara web metrojateng.com dengan radartegal.com dengan query “Beasiswa”
+Tanggal terbit artikel juga bukan jaminan, karena tanggal di banyak situs bisa diatur sendiri oleh pengelolanya. Sebagai contoh, saya membandingkan hasil pencarian kata "Beasiswa" di dua situs berita dengan operator `site:`, `OR`, dan `before:`:
 
-```
+```text
 site:metrojateng.com OR site:radartegal.com before:2017 "Beasiswa"
 ```
 
 [![](Screenshot_2019-11-08-site-metrojateng-com-OR-site-radartegal-com-before-2017-Be-a43a77.png)](Screenshot_2019-11-08-site-metrojateng-com-OR-site-radartegal-com-before-2017-Be-a43a77.png)
 
-Dengan menambahkan before:2017 ke string, kita hanya akan menemukan hasil setelah 2017 diterbitkan di situs web ini.  
-**Removing Unwanted Results**
+Dengan menambahkan `before:2017`, hasil yang tampil hanya halaman yang diterbitkan **sebelum** 2017 di kedua situs tersebut.
 
-Katakanlah kita perlu menghapus hasil pencarian yang tidak diinginkan, contoh  “Beasiswa Tegal”. Cara paling sederhana untuk melakukan ini adalah dengan operator (-), yang dapat kita gunakan untuk menghilangkan hasil yang mengandung frase kunci yang tidak ada dalam hasil yang kita inginkan.
+## Menghapus hasil yang tidak diinginkan
 
-Misal kita tidak ingin menampilkan hasil yang mengandung kata “kuliah”. kita bisa tambahkan query seperti ini “Beasiswa Tegal” -kuliah
+Misalnya kita mencari "Beasiswa Tegal" tapi tidak ingin hasil yang membahas kuliah. Gunakan operator **minus (`-`)** untuk mengecualikan kata tertentu:
 
-**[![](Screenshot_2019-11-08--Beasiswa-Tegal--kuliah---Penelusuran-Google-221985.png)](Screenshot_2019-11-08--Beasiswa-Tegal--kuliah---Penelusuran-Google-221985.png)**
+```text
+"Beasiswa Tegal" -kuliah
+```
 
-Nah disini kita juga bisa memfilter web tertentu yang tidak kita inginkan muncul di hasil pencarian, Misal web tribunnews.com ingin kita hilangkan saat mencari berita. kenapa tribunnews min ? yamaap kalo makin diliat isinya cuman penjilat seo bukan berita lagi upsss 😡
+[![](Screenshot_2019-11-08--Beasiswa-Tegal--kuliah---Penelusuran-Google-221985.png)](Screenshot_2019-11-08--Beasiswa-Tegal--kuliah---Penelusuran-Google-221985.png)
 
-|  |
-| --- |
-|  |
-| Sebelum menggunakan operator filter (-) |
+Operator minus juga bisa digabung dengan `site:` untuk menyembunyikan situs tertentu dari hasil pencarian, misalnya:
 
-|  |
-| --- |
-|  |
-| Sesudah menggunakan operator filter (-) |
+```text
+"Beasiswa Tegal" -site:contoh.com
+```
 
-**Identifying Files on Specific Domains**
+## Mencari file di domain tertentu
 
-Kita juga dapat mencari file tertentu dengan menggabungkan situs dan operator file type, memungkin menemukan file yang seharusnya tidak dibuat untuk publik. Bisa juga menemukan dokumen resmi dari suatu web. Salah satu contoh type file yang sangat relevan adalah PDF
+Operator `site:` bisa digabung dengan **`filetype:`** untuk mencari jenis file tertentu di sebuah domain, misalnya dokumen PDF resmi:
 
-[![](Screenshot_2019-11-08-site-tegalkab-go-id-filetype-pdf-nik-kk-alamat---Penelusur-a27717.png)](Screenshot_2019-11-08-site-tegalkab-go-id-filetype-pdf-nik-kk-alamat---Penelusur-a27717.png)
+```text
+site:contoh.ac.id filetype:pdf "pedoman akademik"
+```
 
-Bisa dilihat file sensitif yang berisi nik kk dari website tegalkab.go.id bisa kita peroleh secara mudah, bayangkan betapa mirisnya privacy seseorang -_
+Teknik yang sama sering memperlihatkan file yang seharusnya tidak dipublikasikan, misalnya dokumen berisi data pribadi warga atau pelanggan. Kalau kalian menemukan dokumen seperti itu, jangan diunduh atau disebarkan. Laporkan ke pengelola situsnya agar segera ditarik.
 
-Pengetahuan ini berguna tidak hanya untuk hacker tetapi bagi siapa pun yang perlu mencari pertanyaan tentang teknologi atau software dan sebagainya. Adapaun versi yang lebih canggih (ngeri) dari ini, yaitu Google Dorking, yang memungkinkan kita untuk mencari sistem yang memiliki kerentanan dengan menggunakan operator untuk menemukan string teks pada halaman yang terpublik.
-
-Sekian terima kasih.
+Pengetahuan ini berguna bukan hanya untuk orang keamanan, tapi bagi siapa pun yang sering mencari informasi teknis. Versi lanjutan dari teknik ini dikenal sebagai **Google dorking**, yaitu memakai kombinasi operator untuk menemukan halaman atau sistem yang terekspos. Bagi pemilik situs, teknik yang sama bisa dipakai untuk mengecek apakah ada file sensitif milik sendiri yang terindeks.
