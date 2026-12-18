@@ -1,31 +1,34 @@
 ---
-title: '[UPDATE] Bukan 15 Juta, Kini 91 Juta Akun Tokopedia Yang Bocor Dijual di DarkNet'
+title: '[UPDATE] Bukan 15 Juta, Kini 91 Juta Akun Tokopedia yang Bocor Dijual di Darknet'
 date: '2020-05-02T22:07:00+07:00'
-lastmod: '2020-05-02T22:07:00+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /update-bukan-15-juta-kini-91-juta-akun-tokopedia-yang-bocor-dijual-di-darknet/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - News
 tags: []
-description: Masih dikutip dari cuitan akun twitter yang sama yakni @underthebreach yang mengaku sebagai layanan pengawasan dan pencegahan kebocoran…
+description: Perkembangan kasus kebocoran data Tokopedia pada Mei 2020, ketika pelaku mengklaim memiliki 91 juta data akun dan menjualnya di pasar gelap, serta langkah yang perlu dilakukan pengguna.
 wp_id: 2656
 authors:
 - dalpan
 ---
 
-Masih dikutip dari cuitan akun twitter yang sama yakni @underthebreach yang mengaku sebagai layanan pengawasan dan pencegahan kebocoran data asal Israel.
+Masih dari cuitan akun Twitter yang sama, @underthebreach, yang memperkenalkan diri sebagai layanan pemantauan dan pencegahan kebocoran data asal Israel.
 
-Kembali merilis sebuah informasi dimana hacker yang sama telah mengclaim sebuah data yang dicuri sebanyak 91 Juta akun yang dijual disebuah marketplace di darknet dengan harga $5000 atau setara 73 Juta rupiah.
+Akun tersebut kembali merilis informasi bahwa peretas yang sama mengklaim memiliki data **91 juta akun** Tokopedia, dan menjualnya di sebuah *marketplace* di darknet seharga $5.000 (sekitar Rp73 juta dengan kurs saat itu).
 
-|  |
-| --- |
-|  |
-| <https://twitter.com/underthebreach/status/1256686160304357382> |
+Sumber: <https://twitter.com/underthebreach/status/1256686160304357382>
 
-Data yang bocor jauh dari isu pertama sekitar 15 Juta akun, untuk data tersebut masih sama berupa email, username, nama, password, tanggal lahir, dan sebagainya.
+Jumlah ini jauh lebih besar dari isu pertama yang menyebut 15 juta akun. Jenis datanya masih sama: email, username, nama, *hash* password, tanggal lahir, dan sebagainya.
 
 [![](EXClJgZWkAo8fpi-83e4d3.jpeg)](EXClJgZWkAo8fpi-83e4d3.jpeg)
 
-Buntut dari kasus ini akan berlangsung lama terutama pada user dan seller yang sekarang yang bisa saja menerima serangkaian penipuan email seperti yang terlihat sebelumnya di mana penjahat cyber menggunakan kata sandi nyata korban dari pencurian data untuk melakukan pemerasan dan penipuan terkait pencurian identitas.
+Dampak kasus seperti ini bisa berlangsung lama, terutama bagi pembeli dan penjual di Tokopedia. Mereka bisa menjadi sasaran email penipuan, misalnya pemerasan yang mencantumkan password asli korban hasil kebocoran data untuk menakut-nakuti, atau penipuan yang memanfaatkan data pribadi untuk pencurian identitas.
 
-Dilansir darin cnnindonesia.com pihak Tokopedia juga sudah mengkonfirmasi adanya upaya pencurian data tersebut. Dan meskipun pihak Tokopedia mengclaim bahwa password hash tetap bisa terlindungi, namun disarankan untuk tetap mengganti password akun Tokopedia kalian maupun akun-akun yang lain yang serupa bila mana tidak ingin terjadi sesuatu hal yang tidak diinginkan.
+Dilansir dari CNN Indonesia, Tokopedia sudah mengonfirmasi adanya upaya pencurian data tersebut. Meskipun Tokopedia menyatakan password tetap terlindungi karena tersimpan dalam bentuk *hash*, kami tetap menyarankan untuk:
+
+- mengganti password akun Tokopedia, dan juga akun lain yang memakai password yang sama;
+- mengaktifkan verifikasi dua langkah;
+- mewaspadai email, SMS, atau telepon yang mengatasnamakan Tokopedia dan meminta kode OTP atau data pribadi.
+
+Artikel sebelumnya: [Diisukan Bocor, 15 Juta Akun Tokopedia Dicuri oleh Hacker](/diisukan-bocor-15-juta-akun-tokopedia-dicuri-oleh-hacker/).

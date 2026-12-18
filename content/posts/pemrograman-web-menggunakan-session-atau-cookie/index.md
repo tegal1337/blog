@@ -1,114 +1,152 @@
 ---
-title: 'Pemrograman Web : Menggunakan Session atau Cookie ?'
+title: 'Pemrograman Web: Menggunakan Session atau Cookie?'
 date: '2020-05-03T13:34:00+07:00'
-lastmod: '2020-05-03T13:34:00+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /pemrograman-web-menggunakan-session-atau-cookie/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - PHP
 - Security Tips
 tags: []
-description: Session dan Cookie diartikan sebagai sebuah metode menyimpan suatu data, sehingga dapat digunakan kembali oleh halaman – halaman…
+description: Perbedaan session dan cookie di pemrograman web, mulai dari tempat penyimpanan, kapasitas, keamanan, sampai contoh sistem login dan daftar dengan session di PHP yang aman.
 wp_id: 2652
 authors:
 - dalpan
 ---
 
-Session dan Cookie diartikan sebagai sebuah metode menyimpan suatu data, sehingga dapat digunakan kembali oleh halaman – halaman web lain.
+**Session** dan **cookie** sama-sama dipakai untuk menyimpan data agar bisa dipakai kembali di halaman-halaman web lain. Keduanya juga saling terkait: session di PHP biasanya bekerja dengan menyimpan **ID session** di sebuah cookie, sedangkan datanya disimpan di server.
 
-Adapun perbedaan yang sangat mencolok, Session sebenarnya lebih untuk membatasi hak akses untuk sebuah halaman tertentu dalam website. Sedangkan cookie lebih banyak digunakan untuk memberi batas waktu kepada pengunjung untuk mengakses halaman web.
+Dalam praktik, session biasa dipakai untuk menyimpan status login dan membatasi akses ke halaman tertentu. Cookie biasa dipakai untuk menyimpan data kecil di browser, misalnya preferensi tampilan atau fitur "ingat saya", dengan masa berlaku tertentu.
 
-Adapun perbedaan yang lain mengenai :
+Perbedaan lainnya:
 
 **Definisi**
 
-- Session: Session adalah pertukaran informasi sementara dan interaktif antara dua atau lebih perangkat komunikasi atau antara komputer dan pengguna.
-- Cookies: Cookies adalah bagian kecil data yang dikirim dari situs web dan disimpan di komputer pengguna oleh browser web pengguna saat pengguna sedang menjelajah.
+- **Session:** penyimpanan data sementara di sisi server yang terhubung dengan satu pengguna selama ia berinteraksi dengan website.
+- **Cookie:** potongan kecil data yang dikirim website dan disimpan oleh browser pengguna, lalu dikirim kembali ke server pada setiap request ke website tersebut.
 
-**Metode Penyimpanan**
+**Tempat penyimpanan**
 
-- Session: Session disimpan di sisi server.
-- Cookies: Cookies disimpan di browser klien sebagai file teks.
+- **Session:** disimpan di server. Browser hanya menyimpan ID session-nya.
+- **Cookie:** disimpan di browser pengguna.
 
-**Jumlah Data**
+**Kapasitas data**
 
-- Session: Session dapat menyimpan sejumlah besar data.
-- Cookies: cookies dapat menyimpan sejumlah data minimum.
+- **Session:** bisa menyimpan data dalam jumlah relatif besar, tergantung kapasitas server.
+- **Cookie:** kecil, sekitar 4 KB per cookie.
 
 **Keamanan**
 
-- Session: Session memberikan keamanan lebih karena sulit untuk mengakses nilai session.
-- Cookies: Cookies memberikan keamanan minimum karena lebih mudah untuk mengakses nilai-nilai cookies.
+- **Session:** isi data tidak bisa dibaca atau diubah langsung oleh pengguna. Namun ID session tetap harus dijaga, karena siapa pun yang memegangnya bisa mengambil alih sesi (*session hijacking*).
+- **Cookie:** isinya bisa dilihat dan diubah oleh pengguna, jadi jangan menyimpan data sensitif atau data yang dipercaya mentah-mentah (misalnya `role=admin`) di cookie.
 
-**Menghapus**
+**Masa berlaku**
 
-- Session: Pengguna harus menutup browser untuk menutup session karena session ini tersedia sampai browser dibuka.
-- Cookies: Cookies menyimpan informasi sampai dihapus oleh pengguna atau diatur sesuai pengatur waktu.
+- **Session:** umumnya berakhir ketika browser ditutup atau setelah tidak aktif dalam waktu tertentu, atau ketika dihapus oleh server (misalnya saat logout).
+- **Cookie:** bertahan sampai waktu kedaluwarsanya habis atau dihapus pengguna. Cookie tanpa waktu kedaluwarsa hilang saat browser ditutup.
 
-**Memegang Berbagai Variabel**
+## Contoh: login dan daftar memakai session
 
-- Session: Session memegang beberapa variabel.
-- Cookies: Cookies tidak.
-
-**Keandalan**
-
-- Session: Session lebih dapat diandalkan, karena data session disimpan di server.
-- Cookies: Cookies tidak dapat diandalkan, karena data cookies tidak tersimpan di server.
-
-Contoh kasus penggunaan session dan cookie pada form login dan pendaftaran member, yang pertama dilakukan adalah membuat sebuah database. Saya beri nama database tersebut sagiri_db.  
-Buat tabel dengan nama user dan isikan 3 untuk jumlah kolom yang akan dibuat. Kemudian isikan ke 3 kolom yang telah dibuat tadi seperti dibawah ini:
+Pertama, buat database (misalnya `latihan`) dengan tabel `user` berisi tiga kolom: `id`, `username`, dan `password`.
 
 [![](session-dan-cookie-40fa0e.png)](session-dan-cookie-40fa0e.png)
 
-Sebelum ke pembuatan form daftar dan login buat terkebih dahulu file koneksi.php untuk menghubungkan ke database
+Kolom `password` sebaiknya bertipe `VARCHAR(255)`, karena kita akan menyimpan *hash* password, bukan password asli.
 
-Isi file koneksi.php
+Buat file `koneksi.php` untuk menghubungkan ke database:
 
-```
+```php
 <?php
-   $hostname  = "localhost";
-   $username  = "root";
-   $password  = "";
-   $dbname  = "latihan";
-   $db = new mysqli($hostname, $username, $password, $dbname);
-?>
+$hostname = "localhost";
+$username = "root";
+$password = "";
+$dbname   = "latihan";
+$db = new mysqli($hostname, $username, $password, $dbname);
 ```
 
-Karena disini saya menginginkan jika file index.php di akses, user harus login lebih dahulu. Maka kita buat fungsi session nya seperti :
+Halaman `index.php` hanya boleh diakses setelah login. Cek session-nya di bagian atas file:
 
-```
+```php
 <?php
 session_start();
-if(!isset($_SESSION['username'])) {
-   header('location:login.php'); 
-} else { 
-   $username = $_SESSION['username']; 
+if (!isset($_SESSION['username'])) {
+    header('Location: login.php');
+    exit;
 }
-?>
+$username = $_SESSION['username'];
 ```
 
-Maksud dari script diatas ialah apabila session username tidak ditemukan, maka fungsi header() akan mengirimkan kita ke halaman login.php atau bisa disebut redirect (pengalihan) dan jika session username ditemukan maka halaman index.php bisa di akses.
+Jika session `username` tidak ada, fungsi `header()` mengalihkan pengguna ke `login.php`, dan `exit` memastikan sisa halaman tidak ikut dikirim. Jika ada, halaman `index.php` boleh diakses.
 
-Membuat file daftar.php, untuk script sederhana nya seperti berikut :  
-[![](save-e419e8.png)](save-e419e8.png)Buat file proses-daftar.php yang berisikan query mysqli untuk melakukan proses memasukan data pendaftaran pada database.
+Buat form pendaftaran `daftar.php` (form HTML biasa dengan input `username` dan `password`, method POST ke `proses-daftar.php`), lalu buat `proses-daftar.php`:
 
-[![](login-74ae3b.png)](login-74ae3b.png)
-
-Membuat file login.php
-
-[![](mmasas-2f7154.png)](mmasas-2f7154.png)
-
-Membuat file proses-login.php sama seperti proses-daftar.php namun query ini untuk memanggil apakah username password ada pada database, jika iya maka berhasil login jika tidak maka gagal.
-
-[![](testasas-ad01ba.png)](testasas-ad01ba.png)
-
-Yang terakhir membuat file logout.php, yang berisi fungsi session_destroy() untuk mengakhiri sebuah fungsi session (menghapus)
-
-```
+```php
 <?php
-   session_start();
-   session_destroy();
-?>
+require_once "koneksi.php";
+$username = trim($_POST['username'] ?? '');
+$pass     = $_POST['password'] ?? '';
+
+if ($username === '' || $pass === '') {
+    exit("Masih ada data yang kosong! <a href='daftar.php'>Kembali</a>");
+}
+
+$cek = $db->prepare("SELECT id FROM user WHERE username = ?");
+$cek->bind_param("s", $username);
+$cek->execute();
+if ($cek->get_result()->num_rows > 0) {
+    exit("Username sudah terdaftar! <a href='daftar.php'>Kembali</a>");
+}
+
+$hash = password_hash($pass, PASSWORD_DEFAULT);
+$simpan = $db->prepare("INSERT INTO user (username, password) VALUES (?, ?)");
+$simpan->bind_param("ss", $username, $hash);
+
+if ($simpan->execute()) {
+    echo "Pendaftaran sukses, silakan <a href='login.php'>login</a>";
+} else {
+    echo "Proses gagal!";
+}
 ```
 
-Sampai disini kalian seharusnya sudah memahami fungsi session pada sebuat website, dibandingkan dengan cookie saya sendiri lebih memilih session karena fungsi session ini memiliki keamanan lebih dibandingkan dengan cookie.
+Selanjutnya buat form `login.php` (input `username` dan `password`, method POST ke `proses-login.php`), lalu `proses-login.php`:
+
+```php
+<?php
+session_start();
+require_once "koneksi.php";
+$username = $_POST['username'] ?? '';
+$pass     = $_POST['password'] ?? '';
+
+$stmt = $db->prepare("SELECT username, password FROM user WHERE username = ?");
+$stmt->bind_param("s", $username);
+$stmt->execute();
+$hasil = $stmt->get_result()->fetch_assoc();
+
+if ($hasil && password_verify($pass, $hasil['password'])) {
+    session_regenerate_id(true);  // cegah session fixation
+    $_SESSION['username'] = $hasil['username'];
+    header('Location: index.php');
+    exit;
+}
+echo "Username atau password salah! <a href='login.php'>Kembali</a>";
+```
+
+Beberapa hal penting di kode di atas:
+
+- **Prepared statement** (`prepare` dan `bind_param`) mencegah SQL injection. Versi lama tutorial ini menyisipkan input langsung ke query, sehingga rentan.
+- **`password_hash()` dan `password_verify()`** menyimpan password dalam bentuk hash, bukan teks asli.
+- **Pesan error yang sama** untuk username tidak ditemukan dan password salah, supaya penyerang tidak bisa menebak username mana yang terdaftar.
+- **`session_regenerate_id(true)`** membuat ID session baru setelah login berhasil.
+
+Terakhir, buat `logout.php` untuk mengakhiri session:
+
+```php
+<?php
+session_start();
+$_SESSION = [];
+session_destroy();
+header('Location: login.php');
+exit;
+```
+
+Untuk menyimpan status login, saya sendiri lebih memilih session, karena datanya disimpan di server dan tidak bisa diubah pengguna. Cookie tetap berguna untuk data kecil yang tidak sensitif, dan cookie ID session sebaiknya diberi atribut `HttpOnly`, `Secure`, dan `SameSite`.

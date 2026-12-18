@@ -1,29 +1,30 @@
 ---
-title: 'Belajar MySQL : Mengenal SQL Multitable dan Subquery'
+title: 'Belajar MySQL: Mengenal SQL Multitable dan Subquery'
 date: '2020-05-03T12:56:00+07:00'
-lastmod: '2020-05-03T12:56:00+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /belajar-mysql-mengenal-sql-multitable-dan-subquery/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Basis Data
 - MYSQL
 tags: []
-description: Di dalam suatu DBMS termasuk MySQL, tentunya sudah menjadi suatu kewajaran jika dalam satu database dapat terdiri dari…
+description: Belajar menggabungkan beberapa tabel di MySQL dengan INNER JOIN, LEFT JOIN, RIGHT JOIN, dan implicit join, lalu memakai subquery dengan IN, EXISTS, ANY, dan ALL.
 wp_id: 2653
 authors:
 - dalpan
 ---
 
-Di dalam suatu DBMS termasuk MySQL, tentunya sudah menjadi suatu kewajaran jika dalam satu database dapat terdiri dari beberapa tabel. Masing-masing tabel tersebut dapat berhubungan (berelasi) satu sama lain. Relasi antar-tabel dapat berupa relasi 1-1 (one-to-one), 1-M (one-to-many), atau M-N (many-to-many). Untuk menggabungkan 2 (dua) atau lebih tabel, dapat menggunakan bentuk perintah JOIN
+Dalam sebuah DBMS seperti MySQL, satu database biasanya terdiri dari beberapa tabel yang saling berhubungan (berelasi). Relasi antartabel bisa berupa *one-to-one* (1-1), *one-to-many* (1-M), atau *many-to-many* (M-N). Untuk menggabungkan dua tabel atau lebih dalam satu query, kita memakai **JOIN**.
 
-Pada contoh kali ini, saya menggunakan empat tabel, yaitu: tabel pelanggan, produk, transaksi, dan transaksi_detail. struktur dan hubungan keempat tabel tersebut tampak seperti pada gambar berikut:
+Contoh di artikel ini memakai skema toko sederhana seperti pada gambar berikut:
 
-[![](sql1-f6618d.png)](sql1-f6618d.png)  
-Dari keempat tabel tersebut, saya hanya menggunakan beberapa diantaranya. Adapun contoh datanya adalah sebagai berikut:
+[![](sql1-f6618d.png)](sql1-f6618d.png)
 
-Tabel barang:
+Dari skema tersebut, saya hanya memakai beberapa tabel. Contoh datanya:
 
-```
+Tabel `barang`:
+
+```text
 +-----------+-------------+-------------+---------+------+
 | id_barang | id_kategori | nama_barang | harga   | stok |
 +-----------+-------------+-------------+---------+------+
@@ -35,9 +36,9 @@ Tabel barang:
 +-----------+-------------+-------------+---------+------+
 ```
 
-Tabel pelanggan:
+Tabel `pelanggan`:
 
-```
+```text
 +--------------+---------+-------------------+
 | id_pelanggan | nama    | email             |
 +--------------+---------+-------------------+
@@ -48,9 +49,9 @@ Tabel pelanggan:
 +--------------+---------+-------------------+
 ```
 
-Tabel penjualan:
+Tabel `penjualan`:
 
-```
+```text
 +--------------+--------------+---------------+-----------------+
 | id_transaksi | id_pelanggan | tgl_transaksi | total_transaksi |
 +--------------+--------------+---------------+-----------------+
@@ -62,45 +63,47 @@ Tabel penjualan:
 +--------------+--------------+---------------+-----------------+
 ```
 
-**I. JOIN Pada MySQL**
+Perhatikan bahwa pelanggan Delta belum pernah bertransaksi, dan transaksi nomor 5 tidak punya data pelanggan.
 
-Untuk menggabungkan tabel pada MySQL, gunakan klausa JOIN. Pada MySQL terdapat dua macam bentuk join, yaitu INNER JOIN, LEFT OUTER JOIN, dan RIGHT OUTER JOIN. Format penulisannya adalah sebagai berikut:
+## I. JOIN di MySQL
 
-```
+Ada tiga bentuk JOIN yang umum dipakai di MySQL: **INNER JOIN**, **LEFT (OUTER) JOIN**, dan **RIGHT (OUTER) JOIN**. Format penulisannya:
+
+```sql
 SELECT nama_kolom
-FROM tabel
-INNER JOIN | LEFT OUTER JOIN | RIGHT OUTER JOIN tabel ON kondisi
+FROM tabel1
+[INNER | LEFT | RIGHT] JOIN tabel2 ON kondisi;
 ```
 
-Selain menggunakan klausa ON untuk mendefinisikan kondisi, dapat menggunakan klausa USING, format penulisannya adalah:
+Jika nama kolom penghubungnya sama di kedua tabel, kondisi bisa ditulis dengan `USING`:
 
-```
+```sql
 SELECT nama_kolom
-FROM tabel
-INNER JOIN | LEFT OUTER JOIN | RIGHT OUTER JOIN tabel USING(nama_kolom)
+FROM tabel1
+[INNER | LEFT | RIGHT] JOIN tabel2 USING (nama_kolom);
 ```
 
-**INNER atau CROSS JOIN**
+### INNER JOIN
 
-Cara pertama untuk menggabungkan tabel adalah menggunakan inner join. Dengan inner join, tabel akan digabungkan berdasarkan data yang sama, yang ada pada kedua tabel. Sebagai contoh saya akan menampilkan data pelanggan yang melakukan pesanan, query yang saya jalankan:
+INNER JOIN hanya menampilkan baris yang punya pasangan di **kedua** tabel. Contoh: menampilkan pelanggan yang pernah bertransaksi.
 
-```
+```sql
 SELECT pl.id_pelanggan, nama, tgl_transaksi, total_transaksi
 FROM pelanggan pl
-JOIN penjualan pn ON pl.id_pelanggan = pn.id_pelanggan
+JOIN penjualan pn ON pl.id_pelanggan = pn.id_pelanggan;
 ```
 
-Jika menggunakan klausa USING, maka query akan berbentuk seperti berikut:
+Dengan `USING`:
 
-```
-SELECT pl.id_pelanggan, nama, tgl_transaksi, total_transaksi
-FROM pelanggan pl
-JOIN penjualan pn USING(id_pelanggan)
+```sql
+SELECT id_pelanggan, nama, tgl_transaksi, total_transaksi
+FROM pelanggan
+JOIN penjualan USING (id_pelanggan);
 ```
 
 Hasil:
 
-```
+```text
 +--------------+---------+---------------+-----------------+
 | id_pelanggan | nama    | tgl_transaksi | total_transaksi |
 +--------------+---------+---------------+-----------------+
@@ -111,25 +114,25 @@ Hasil:
 +--------------+---------+---------------+-----------------+
 ```
 
-**OUTER JOIN**
+Delta tidak muncul karena tidak punya transaksi, dan transaksi nomor 5 tidak muncul karena tidak punya pelanggan.
 
-Cara kedua untuk menggabungkan tabel pada MySQL adalah menggunakan outer join. Pada outer join, data pada salah satu tabel akan ditampilkan semua, sedangkan data pada tabel yang lain hanya akan ditampilkan jika data tersebut ada pada tabel pertama.
+Catatan: `JOIN` tanpa keterangan sama dengan `INNER JOIN`. Ini berbeda dengan `CROSS JOIN`, yang menggabungkan **setiap** baris tabel pertama dengan **setiap** baris tabel kedua tanpa kondisi.
 
-    • LEFT OUTER JOIN
+### LEFT JOIN
 
-    Pada LEFT OUTER JOIN, semua data pada tabel sebelah kiri akan ditampilkan, sedangkan data pada tabel disebelah kanan hanya akan ditampilkan jika data terkait pada tabel tersebut muncul di tabel sebelah kiri.
+Pada LEFT JOIN, **semua** baris tabel sebelah kiri ditampilkan. Data dari tabel kanan ikut ditampilkan jika ada pasangannya; jika tidak, kolomnya bernilai `NULL`.
 
-Contoh tampilkan semua data pelanggan beserta data transaksinya, jalankan query berikut:
+Contoh: tampilkan semua pelanggan beserta transaksinya, termasuk yang belum pernah bertransaksi.
 
-```
-SELECT pl.id_pelanggan, nama, tgl_transaksi, total_transaksi
-FROM pelanggan pl
-LEFT JOIN penjualan USING(id_pelanggan)
+```sql
+SELECT id_pelanggan, nama, tgl_transaksi, total_transaksi
+FROM pelanggan
+LEFT JOIN penjualan USING (id_pelanggan);
 ```
 
 Hasil:
 
-```
+```text
 +--------------+---------+---------------+-----------------+
 | id_pelanggan | nama    | tgl_transaksi | total_transaksi |
 +--------------+---------+---------------+-----------------+
@@ -141,173 +144,146 @@ Hasil:
 +--------------+---------+---------------+-----------------+
 ```
 
-    • RIGHT OUTER JOIN
+### RIGHT JOIN
 
-Kebalikan dari LEFT OUTER JOIN, pada RIGHT OUTER JOIN, data pada tabel sebelah kanan akan ditampilkan semua, sedangkan data pada sebelah kiri hanya ditampilkan jika data terkait pada tabel tersebut muncul pada tabel sebelah kanan.
+Kebalikan dari LEFT JOIN: **semua** baris tabel sebelah kanan ditampilkan, sedangkan data tabel kiri hanya muncul jika ada pasangannya.
 
-Contoh tampilkan semua data transaksi beserta data pelanggannya, jalankan query berikut:
+Contoh: tampilkan semua transaksi beserta data pelanggannya.
 
-```
-SELECT pl.id_pelanggan, nama, tgl_transaksi, total_transaksi
+```sql
+SELECT pl.id_pelanggan, nama, id_transaksi, tgl_transaksi, total_transaksi
 FROM pelanggan pl
-RIGHT JOIN penjualan USING(id_pelanggan)
+RIGHT JOIN penjualan pn ON pl.id_pelanggan = pn.id_pelanggan
+ORDER BY id_transaksi;
 ```
 
 Hasil:
 
-```
+```text
 +--------------+---------+--------------+---------------+-----------------+
 | id_pelanggan | nama    | id_transaksi | tgl_transaksi | total_transaksi |
 +--------------+---------+--------------+---------------+-----------------+
 |            1 | Alfa    |            1 | 2017-02-22    |          230000 |
-|            1 | Alfa    |            4 | 2017-02-04    |          310000 |
-|            2 | Beta    |            3 | 2017-01-01    |         1710000 |
 |            3 | Charlie |            2 | 2017-02-22    |          195000 |
+|            2 | Beta    |            3 | 2017-01-01    |         1710000 |
+|            1 | Alfa    |            4 | 2017-02-04    |          310000 |
 |         NULL | NULL    |            5 | 2017-02-10    |           80000 |
 +--------------+---------+--------------+---------------+-----------------+
 ```
 
-**IMPLISIT JOIN**
+### Implicit join
 
-Selain menggunakan klausa JOIN, terdapat satu cara lagi untuk menggabungkan tabel MySQL, yaitu menggunakan implisit join, disebut implisit join karena saya tidak menggunakan klausa JOIN, pada implisit join, kriteria hubungan antar tabel di definisikan pada klausa WHERE.
+Selain dengan klausa JOIN, tabel juga bisa digabungkan dengan menuliskan beberapa tabel di `FROM` dan mendefinisikan relasinya di `WHERE`. Cara ini disebut *implicit join*, dan hasilnya sama dengan INNER JOIN.
 
-Sebagai contoh, saya gabungkan tabel pelanggan dan penjualan, jalankan query berikut:
-
+```sql
+SELECT pl.id_pelanggan, nama, id_transaksi, tgl_transaksi, total_transaksi
+FROM pelanggan pl, penjualan pn
+WHERE pl.id_pelanggan = pn.id_pelanggan;
 ```
+
+Pada klausa JOIN, relasi antartabel ditulis di `ON` atau `USING`, sedangkan filter data ditulis di `WHERE`:
+
+```sql
+SELECT id_pelanggan, nama, id_transaksi, tgl_transaksi, total_transaksi
+FROM pelanggan
+LEFT JOIN penjualan USING (id_pelanggan)
+WHERE id_pelanggan IN (1, 2);
+```
+
+Pada implicit join, relasi dan filter sama-sama ditulis di `WHERE`:
+
+```sql
 SELECT pl.id_pelanggan, nama, id_transaksi, tgl_transaksi, total_transaksi
 FROM pelanggan pl, penjualan pn
 WHERE pl.id_pelanggan = pn.id_pelanggan
+  AND pl.id_pelanggan IN (1, 2);
 ```
 
-Hasil yang saya peroleh:
+Penulisan dengan klausa JOIN lebih dianjurkan karena lebih jelas memisahkan relasi dan filter, dan mengurangi risiko lupa menulis kondisi relasi (yang akan menghasilkan CROSS JOIN tanpa sengaja).
 
-```
-+--------------+---------+--------------+---------------+-----------------+
-| id_pelanggan | nama    | id_transaksi | tgl_transaksi | total_transaksi |
-+--------------+---------+--------------+---------------+-----------------+
-|            1 | Alfa    |            1 | 2017-02-22    |          230000 |
-|            3 | Charlie |            2 | 2017-02-22    |          195000 |
-|            2 | Beta    |            3 | 2017-01-01    |         1710000 |
-|            1 | Alfa    |            4 | 2017-02-04    |          310000 |
-+--------------+---------+--------------+---------------+-----------------+
-```
+## II. Subquery
 
-Pada bentuk klausa JOIN, hubungan antar tabel dinyatakan pada klausa ON atau USING, sedangkan filter datanya dilakukan pada klausa WHERE, misal:
+**Subquery** adalah perintah `SELECT` yang berada di dalam perintah SQL lain. Subquery berguna ketika kondisi yang kita butuhkan bergantung pada data lain di database.
 
-```
-SELECT pl.id_pelanggan, nama, id_transaksi, tgl_transaksi, total_transaksi
-FROM pelanggan pl
-LEFT JOIN penjualan pn USING (id_pelanggan)
-WHERE pl.id_pelanggan = 2 OR pl.id_pelanggan = 1
-```
+Kegunaan subquery dalam memanipulasi data:
 
-sedangkan pada implisit JOIN, hubungan antar tabel dan filter datanya, semua didefinisikan pada klausa WHERE, misal:
+- menyalin data dari satu tabel ke tabel lain;
+- mengambil data dari tabel lain untuk dipakai sebagai kondisi;
+- memperbarui (*update*) tabel berdasarkan data dari tabel lain;
+- menghapus baris dari satu tabel berdasarkan data di tabel lain.
 
-```
-SELECT pl.id_pelanggan, nama, id_transaksi, tgl_transaksi, total_transaksi
-FROM pelanggan pl, penjualan pn
-WHERE pl.id_pelanggan = pn.id_pelanggan
-AND (pl.id_pelanggan = 2 OR pl.id_pelanggan = 1)
+Sintaks umum:
+
+```sql
+SELECT daftar_kolom
+FROM tabel
+WHERE ekspresi operator (SELECT daftar_kolom FROM tabel);
 ```
 
-**Sub Query Basis Data**
+### Single-row subquery
 
-Subquery adalah perintah SELECT yang berada di dalam perintah SQL lain. Subquery sangat berguna ketika ingin menampilkan data dengan kondisi yang bergantung  
-pada data di dalam table itu sendiri.
+Subquery yang hanya menghasilkan satu baris. Operator pembanding yang dipakai: `=`, `>`, `>=`, `<`, `<=`, atau `<>`.
 
-Kegunaan-kegunaan  Subquery dalam memanipulasi data:
+Contoh: tampilkan barang yang harganya di atas rata-rata.
 
-    • Meng-copy data dari satu tabel ke tabel lain  
-    • Menerima data dari inline view  
-    • Mengambil data dari tabel lain untuk kemudian di update ke tabel yang dituju  
-    • Menghapus baris dari satu tabel berdasarkan baris dari tabel lain.
-
-Sintaks:
-
-```
-SELECT select_list
-FROM table
-WHERE expr operator
-( SELECT select_list FROM table );
+```sql
+SELECT nama_barang, harga
+FROM barang
+WHERE harga > (SELECT AVG(harga) FROM barang);
 ```
 
-Contoh: Menampilkan data karyawan yang bekerja satu departemen dengan Biri.
+### Multiple-row subquery
 
-```
-SELECT last_name, title
-FROM employee
-WHERE dept_id =
-( SELECT dept_id
-FROM employee
-WHERE UPPER(last_name) = ‘BIRI’ );
-```
+Subquery yang menghasilkan lebih dari satu baris. Operator yang dipakai adalah `IN`, `ANY`, atau `ALL`.
 
-**Operator EXIST dan NOT EXIST**
+Contoh dengan `IN`: tampilkan pelanggan yang pernah bertransaksi di atas 200.000.
 
-Kata kunci EXIST dan NOT EXIST dirancang hanya untuk digunakan di subquery. Kata kunci-kata kunci ini menghasilkan nilai TRUE atau FALSE EXIST akan mengirim nilai TRUE jika dan hanya jika terdapat sedikitnya satu baris di table hasil yang dikirim oleh subquery. EXIST mengirim nilai FALSE jika subquery mengirm table kosong NOT EXIST kebalian dan EXIST. Karena EXIST dan NOT EXIST hanya memeriksa keberadaan baris-baris di table hasil subquery.
-
-Contoh : Penggunaan EXIST
-
-Daftarkan semua staf yang bekerja dikantor cabang beralamat di jalan “Tamansari 81”
-
-```
-SELECT IDStaf , namaDepan, namaBelakang, pangkat, gPokok
-FROM Staf s
-WHERE EXIST
-(SELECT *
-FROM KantorCabang k, StafKCabang sk
-WHERE s.IDStaf=sk.IDStafAND
-sk.IDKCabang =k.IDKCabang AND
-k.jalan=’tamansari 81’
+```sql
+SELECT nama, email
+FROM pelanggan
+WHERE id_pelanggan IN (
+    SELECT id_pelanggan FROM penjualan WHERE total_transaksi > 200000
 );
 ```
 
-**Operator Any(Some)**
+### Operator EXISTS dan NOT EXISTS
 
-Operator Any (some) hampir sama penggunaannya seperti Exists. Tetapi operator relasi yang digunakan biasanya selain = (sama dengan). hal tersebut disebabkan apabila operator relasi = yang digunakan, maka sebetulnya fungsi operator Any (some) sama seperti operator IN, sehingga kondisi seperti itu tidak dianjurkan karena lebih mudah pemahamannya apabila menggunakan operator IN.
+`EXISTS` bernilai TRUE jika subquery menghasilkan minimal satu baris, dan FALSE jika hasilnya kosong. `NOT EXISTS` adalah kebalikannya. Karena hanya memeriksa ada atau tidaknya baris, isi kolom yang di-SELECT di subquery tidak berpengaruh.
 
-Contoh :  
-Akan menampilkan daftar nama pegawai dan gaji yang gajinya tidak paling sedikit :
+Contoh: tampilkan pelanggan yang belum pernah bertransaksi.
 
-```
-select nama, gaji from pegawai where gaji > any (select gaji from pegawai); 
-```
-
-**Operator All**
-
-Operator all digunakan untuk melakukan pembandingan dengan sub query. Kondisi dengan all menghasilkan nilai benar jika pembandingan menghasilkan benar untuk setiap nilai dalam sub query.
-
-Contoh :  
-Akan menampilkan nama dan gaji pegawai yang gajinya lebih rendah daripada semua pegawai yang pekerjaannya ‘SALESMAN’ :
-
-```
-select nama where gaji < all (select gaji from pegawai where pekerjaan = 'SALESMAN'); 
+```sql
+SELECT nama
+FROM pelanggan p
+WHERE NOT EXISTS (
+    SELECT 1 FROM penjualan pn WHERE pn.id_pelanggan = p.id_pelanggan
+);
 ```
 
-**Multiple Rows Subquery**
+Hasilnya: Delta.
 
-Multiple Row Subquery adalah subquery yang menghasilkan lebih dari satu baris data. Untuk multiple row subquery ini yang digunakan adalah operator pembanding IN, ANY atau ALL
+### Operator ANY (SOME)
 
-Contoh:  
-Menampilkan data karyawan yang bekerja pada departemen Finance atau pada region 2.
+`ANY` (atau `SOME`) bernilai benar jika perbandingan benar untuk **salah satu** nilai hasil subquery. Biasanya dipakai dengan operator selain `=`, karena `= ANY` sama saja dengan `IN`, dan `IN` lebih mudah dipahami.
 
+Contoh: tampilkan barang yang harganya bukan yang paling murah.
+
+```sql
+SELECT nama_barang, harga
+FROM barang
+WHERE harga > ANY (SELECT harga FROM barang);
 ```
-SELECT last_name, first_name, title FROM employee WHERE dept_id IN ( SELECT id FROM department
-WHERE name = ‘Finance’ OR region_id = 2 );
+
+### Operator ALL
+
+`ALL` bernilai benar jika perbandingan benar untuk **semua** nilai hasil subquery.
+
+Contoh: tampilkan barang yang lebih murah dari semua barang di kategori 1.
+
+```sql
+SELECT nama_barang, harga
+FROM barang
+WHERE harga < ALL (SELECT harga FROM barang WHERE id_kategori = 1);
 ```
 
-**Single Row Subquery**
-
-Single row subquery memberikan hasil hanya satu baris pada bagian subquery. Untuk single row subquery ini yang digunakan adalah operator pembanding: , &gt;, &gt;=, &lt;, &lt;= atau &lt;&gt;
-
-Contoh:  
-Menampilkan data karyawan yang memiliki jabatan sama dengan Smith.
-
-```
-SELECT last_name, title
-FROM employee
-WHERE title =
-( SELECT title
-FROM employee
-WHERE last_name = ‘Smith’ );
-```
+Hasilnya: Mousepad, karena harganya lebih rendah dari RAM, Mainboard, dan Mouse.
