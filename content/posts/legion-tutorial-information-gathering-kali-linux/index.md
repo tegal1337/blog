@@ -3,7 +3,7 @@ title: Legion Tutorial – Information Gathering (Kali Linux)
 date: '2020-11-26T13:51:00+07:00'
 lastmod: '2021-02-03T19:27:09+07:00'
 url: /legion-tutorial-information-gathering-kali-linux/
-author: LoliC0d3
+author: "Ali Akbar"
 categories:
 - Hacking
 - Information Gathering
@@ -16,7 +16,7 @@ cover:
   alt: Legion Tutorial – Information Gathering (Kali Linux)
   relative: true
 authors:
-- lolic0d3
+- aliakbar1337
 ---
 
 [![](legion-2Btegal1337.png)](legion-2Btegal1337.png)

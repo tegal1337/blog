@@ -3,7 +3,7 @@ title: Cara Mengatasi Login Loop Pada Kali Linux
 date: '2020-11-21T04:09:00+07:00'
 lastmod: '2021-02-03T19:27:29+07:00'
 url: /cara-mengatasi-login-loop-pada-kali-linux/
-author: LoliC0d3
+author: "Ali Akbar"
 categories:
 - Linux
 - Tutorial
@@ -16,7 +16,7 @@ cover:
   alt: Cara Mengatasi Login Loop Pada Kali Linux
   relative: true
 authors:
-- lolic0d3
+- aliakbar1337
 ---
 
 [![](image-3.png)](image-3.png)

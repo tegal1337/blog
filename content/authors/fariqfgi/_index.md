@@ -1,4 +1,4 @@
 ---
 slug: fariqfgi
-title: Fariq
+title: "Fariq Fadillah"
 ---

@@ -3,7 +3,7 @@ title: Apa itu phishing? Bagaimana cara menghindarinya?
 date: '2021-10-04T19:19:49+07:00'
 lastmod: '2021-10-05T07:10:59+07:00'
 url: /apa-itu-phishing-bagaimana-cara-menghindarinya/
-author: Jieyab
+author: "Bayu Aji"
 categories:
 - Hacking
 - phishing

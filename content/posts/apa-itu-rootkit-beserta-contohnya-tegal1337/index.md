@@ -3,14 +3,14 @@ title: Apa Itu RootKit? Beserta Contohnya | Tegal1337
 date: '2019-12-10T15:13:00+07:00'
 lastmod: '2019-12-10T15:13:00+07:00'
 url: /apa-itu-rootkit-beserta-contohnya-tegal1337/
-author: LoliC0d3
+author: "Ali Akbar"
 categories:
 - Uncategorized
 tags: []
 description: Apa Itu RootKit? Beserta Contohnya | Tegal1337 Oke guys gua ini penulis yang baru diblog ini,hehehehehperkenalkan nama gua…
 wp_id: 2665
 authors:
-- lolic0d3
+- aliakbar1337
 ---
 
 **Apa Itu RootKit? Beserta Contohnya | Tegal1337**   

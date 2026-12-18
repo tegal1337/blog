@@ -3,7 +3,7 @@ title: Perintah Dasar Pada Terminal Linux
 date: '2019-12-14T14:44:00+07:00'
 lastmod: '2019-12-14T14:44:00+07:00'
 url: /perintah-dasar-pada-terminal-linux/
-author: LoliC0d3
+author: "Ali Akbar"
 categories:
 - Linux
 - Tutorial
@@ -12,7 +12,7 @@ tags: []
 description: Perintah Dasar Pada Terminal Linux kali ini gua bakalan share apa aja sh perintah pada terminal linux,ini cuma…
 wp_id: 2662
 authors:
-- lolic0d3
+- aliakbar1337
 ---
 
 **Perintah Dasar Pada Terminal Linux**

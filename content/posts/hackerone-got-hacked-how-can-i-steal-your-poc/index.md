@@ -3,7 +3,7 @@ title: Hackerone got hacked! How can I steal your POC? 🥷🏻
 date: '2024-04-28T22:23:55+07:00'
 lastmod: '2024-04-28T22:23:55+07:00'
 url: /hackerone-got-hacked-how-can-i-steal-your-poc-🥷🏻/
-author: rootp0n
+author: "Hasyim Asy'ari"
 categories:
 - Bug Bounty
 - Infosec

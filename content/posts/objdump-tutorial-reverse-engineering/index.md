@@ -3,7 +3,7 @@ title: Objdump Tutorial – Reverse Engineering
 date: '2020-11-20T15:19:00+07:00'
 lastmod: '2021-02-03T19:27:30+07:00'
 url: /objdump-tutorial-reverse-engineering/
-author: LoliC0d3
+author: "Ali Akbar"
 categories:
 - Linux
 - Reverse Engineering
@@ -16,7 +16,7 @@ cover:
   alt: Objdump Tutorial – Reverse Engineering
   relative: true
 authors:
-- lolic0d3
+- aliakbar1337
 ---
 
 [![](obj.png)](obj.png)

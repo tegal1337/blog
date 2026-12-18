@@ -3,7 +3,7 @@ title: Cara menghindari serangan social engineering
 date: '2021-10-11T23:40:17+07:00'
 lastmod: '2021-10-11T23:40:17+07:00'
 url: /cara-menghindari-serangan-social-engineering/
-author: Jieyab
+author: "Bayu Aji"
 categories:
 - Hacking
 - social engineering

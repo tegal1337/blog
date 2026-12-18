@@ -3,7 +3,7 @@ title: '[Writeup CTF] Multiple, Terlalu Multiple masalah membuat admin menjadi p
 date: '2024-08-14T15:00:05+07:00'
 lastmod: '2025-09-29T00:08:14+07:00'
 url: /writeup-ctf-multiple-terlalu-multiple-masalah-membuat-admin-menjadi-pikun-gatau-jalan-pulang-ke-home/
-author: rootp0n
+author: "Hasyim Asy'ari"
 categories:
 - CTF
 tags: []

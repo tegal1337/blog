@@ -3,7 +3,7 @@ title: 'The Other Side: Cerita dari Balik Dashboard'
 date: '2026-05-05T21:14:39+07:00'
 lastmod: '2026-05-05T21:18:41+07:00'
 url: /the-other-side-cerita-dari-balik-dashboard/
-author: kuray
+author: "Maskuri"
 categories:
 - Info IT
 - Infosec

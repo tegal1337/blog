@@ -3,7 +3,7 @@ title: 'Thirty Labs, One Bug-Hunter Rule: Follow the Capability'
 date: '2026-09-09T19:02:34+07:00'
 lastmod: '2026-12-08T02:55:58+07:00'
 url: /thirty-labs-one-bug-hunter-rule-follow-the-capability/
-author: rootp0n
+author: "Hasyim Asy'ari"
 categories:
 - Uncategorized
 tags: []

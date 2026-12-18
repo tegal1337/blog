@@ -3,7 +3,7 @@ title: Reflected XSS bypass WAF & Page notfound
 date: '2024-12-21T18:29:48+07:00'
 lastmod: '2024-12-21T18:29:48+07:00'
 url: /reflected-xss-bypass-waf-page-notfound/
-author: rootp0n
+author: "Hasyim Asy'ari"
 categories:
 - Bug Bounty
 - Javascript

@@ -3,7 +3,7 @@ title: Cara Membuat Hosting Dan Domain Gratis
 date: '2020-10-12T07:08:00+07:00'
 lastmod: '2021-02-03T19:27:58+07:00'
 url: /cara-membuat-hosting-dan-domain-gratis/
-author: LoliC0d3
+author: "Ali Akbar"
 categories:
 - Tutorial
 - Tutorials
@@ -15,7 +15,7 @@ cover:
   alt: Cara Membuat Hosting Dan Domain Gratis
   relative: true
 authors:
-- lolic0d3
+- aliakbar1337
 ---
 
 [![](stephen-phillips-hostreviews-co-uk-2kH-6T6x_0I-unsplash.jpg)](stephen-phillips-hostreviews-co-uk-2kH-6T6x_0I-unsplash.jpg)

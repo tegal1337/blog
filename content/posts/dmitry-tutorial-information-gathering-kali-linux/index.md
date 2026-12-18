@@ -3,7 +3,7 @@ title: Dmitry Tutorial – Information Gathering (Kali Linux)
 date: '2020-11-26T06:42:00+07:00'
 lastmod: '2021-02-03T19:27:20+07:00'
 url: /dmitry-tutorial-information-gathering-kali-linux/
-author: LoliC0d3
+author: "Ali Akbar"
 categories:
 - Hacking
 - Information Gathering
@@ -16,7 +16,7 @@ cover:
   alt: Dmitry Tutorial – Information Gathering (Kali Linux)
   relative: true
 authors:
-- lolic0d3
+- aliakbar1337
 ---
 
 [![](dmutry.png)](dmutry.png)

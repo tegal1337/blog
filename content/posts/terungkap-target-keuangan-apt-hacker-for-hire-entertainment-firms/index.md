@@ -3,7 +3,7 @@ title: 'Terungkap: Target Keuangan APT ‘Hacker For Hire’, Entertainment Firm
 date: '2021-02-04T12:52:46+07:00'
 lastmod: '2021-02-04T12:52:46+07:00'
 url: /terungkap-target-keuangan-apt-hacker-for-hire-entertainment-firms/
-author: LoliC0d3
+author: "Ali Akbar"
 categories:
 - News
 tags: []
@@ -14,7 +14,7 @@ cover:
   alt: 'Terungkap: Target Keuangan APT ‘Hacker For Hire’, Entertainment Firms'
   relative: true
 authors:
-- lolic0d3
+- aliakbar1337
 ---
 
 [![](image-5.png)](image-5.png)

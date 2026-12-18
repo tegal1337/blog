@@ -3,7 +3,7 @@ title: '[WEB] Cyber Santa is Coming to Town – HackTheBox CTF'
 date: '2021-12-05T15:58:12+07:00'
 lastmod: '2021-12-05T15:58:12+07:00'
 url: /cyber-santa-is-coming-to-town/
-author: Fariq
+author: "Fariq Fadillah"
 categories:
 - CTF
 - Exploit

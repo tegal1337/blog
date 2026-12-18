@@ -3,7 +3,7 @@ title: '[BUG BOUNTY] get max impact, IDOR Leads to Account Takeover'
 date: '2022-09-30T21:02:45+07:00'
 lastmod: '2022-10-13T04:53:33+07:00'
 url: /bug-bounty-get-max-impact-idor-leads-to-account-takeover/
-author: rootp0n
+author: "Hasyim Asy'ari"
 categories:
 - Bug Bounty
 tags:

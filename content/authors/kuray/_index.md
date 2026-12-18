@@ -1,4 +1,4 @@
 ---
 slug: kuray
-title: kuray
+title: "Maskuri"
 ---

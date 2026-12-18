@@ -3,7 +3,7 @@ title: 'Run with Caution: Ancaman Siber di Balik Euforia Event Lari'
 date: '2025-09-02T05:54:02+07:00'
 lastmod: '2025-09-04T02:00:57+07:00'
 url: /run-with-caution-ancaman-siber-di-balik-euforia-event-lari/
-author: rootp0n
+author: "Hasyim Asy'ari"
 categories:
 - Bug Bounty
 - Security Awareness

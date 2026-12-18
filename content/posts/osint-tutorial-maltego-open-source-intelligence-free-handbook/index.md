@@ -3,7 +3,7 @@ title: OSINT Tutorial Maltego -Open Source Intelligence Free Handbook
 date: '2022-09-14T09:04:02+07:00'
 lastmod: '2022-09-14T09:04:02+07:00'
 url: /osint-tutorial-maltego-open-source-intelligence-free-handbook/
-author: Jieyab
+author: "Bayu Aji"
 categories:
 - Forensic
 - Hacking

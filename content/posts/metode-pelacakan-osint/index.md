@@ -3,7 +3,7 @@ title: Metode pelacakan OSINT
 date: '2021-10-04T20:05:08+07:00'
 lastmod: '2021-10-05T07:04:42+07:00'
 url: /metode-pelacakan-osint/
-author: Jieyab
+author: "Bayu Aji"
 categories:
 - OSINT
 tags:

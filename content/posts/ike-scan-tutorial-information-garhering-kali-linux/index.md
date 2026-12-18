@@ -3,7 +3,7 @@ title: Ike-Scan Tutorial – Information garhering (Kali Linux)
 date: '2020-11-26T08:52:00+07:00'
 lastmod: '2021-02-03T19:27:12+07:00'
 url: /ike-scan-tutorial-information-garhering-kali-linux/
-author: LoliC0d3
+author: "Ali Akbar"
 categories:
 - Hacking
 - Information Gathering
@@ -16,7 +16,7 @@ cover:
   alt: Ike-Scan Tutorial – Information garhering (Kali Linux)
   relative: true
 authors:
-- lolic0d3
+- aliakbar1337
 ---
 
 [![](itscane-2Btegal1337.png)](itscane-2Btegal1337.png)

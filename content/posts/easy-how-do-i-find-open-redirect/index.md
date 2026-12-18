@@ -3,7 +3,7 @@ title: Easy! how do i find open redirect
 date: '2021-11-21T02:00:10+07:00'
 lastmod: '2021-11-21T05:25:01+07:00'
 url: /easy-how-do-i-find-open-redirect/
-author: rootp0n
+author: "Hasyim Asy'ari"
 categories:
 - Bug Bounty
 tags:

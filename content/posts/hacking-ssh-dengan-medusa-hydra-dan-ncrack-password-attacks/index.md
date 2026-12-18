@@ -3,7 +3,7 @@ title: Hacking SSH Dengan Medusa Hydra Dan Ncrack  – Password Attacks
 date: '2020-11-28T16:53:00+07:00'
 lastmod: '2021-02-03T19:27:04+07:00'
 url: /hacking-ssh-dengan-medusa-hydra-dan-ncrack-password-attacks/
-author: LoliC0d3
+author: "Ali Akbar"
 categories:
 - Hacking
 - Kali Linux
@@ -17,7 +17,7 @@ cover:
   alt: Hacking SSH Dengan Medusa Hydra Dan Ncrack  – Password Attacks
   relative: true
 authors:
-- lolic0d3
+- aliakbar1337
 ---
 
 [![](ssh.png)](ssh.png)

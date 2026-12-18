@@ -3,7 +3,7 @@ title: Introduction & Basic Concepts of Linux
 date: '2019-12-11T04:48:00+07:00'
 lastmod: '2019-12-11T04:48:00+07:00'
 url: /introduction-basic-concepts-of-linux/
-author: LoliC0d3
+author: "Ali Akbar"
 categories:
 - Linux
 - Tutorial
@@ -11,7 +11,7 @@ tags: []
 description: Introduction & Basic Concepts of Linux Apa itu Linux? Sistem operasi open source Linux, atau Linux OS, yang…
 wp_id: 2663
 authors:
-- lolic0d3
+- aliakbar1337
 ---
 
 **Introduction & Basic Concepts of Linux**

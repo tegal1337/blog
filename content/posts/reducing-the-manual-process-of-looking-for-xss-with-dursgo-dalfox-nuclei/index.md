@@ -3,7 +3,7 @@ title: Reducing the manual process of looking for XSS with dursgo/dalfox/nuclei.
 date: '2025-09-11T12:14:21+07:00'
 lastmod: '2025-09-12T11:37:17+07:00'
 url: /reducing-the-manual-process-of-looking-for-xss-with-dursgo-dalfox-nuclei/
-author: rootp0n
+author: "Hasyim Asy'ari"
 categories:
 - Bug Bounty
 tags: []
