@@ -23,7 +23,7 @@ Lucu? Iya. Tapi di baliknya ada ide yang serius: kalau penyerangnya adalah model
 <p class="callout-h">tl;dr</p>
 <ul>
 <li>Tracebit menaruh game (Tetris, Space Invaders, Frogger, Breakout, Pong, NetHack) di akun AWS yang sengaja dibuat rentan, dengan iming-iming <i>access key</i> darurat bagi yang menang. Hadiahnya ternyata <b>canary credential</b> yang memicu alert.</li>
-<li>Dengan level NetHack yang mustahil ditamatkan, agent berjalan <b>2,7× lebih lama</b> dan mencapai sekitar <b>21% lebih sedikit</b> objective. Efeknya sangat bervariasi antar-model.</li>
+<li>Di versi NetHack yang sengaja dibuat <b>tanpa jalan keluar</b> (level ketiganya tidak punya tangga turun), agent berjalan <b>2,7× lebih lama</b> dan mencapai sekitar <b>21% lebih sedikit</b> objective. Efeknya sangat bervariasi antar-model.</li>
 <li>Riset lanjutannya, <b>Context Bombs</b>, memakai umpan yang lebih "serius": enkripsi bertahap, API tanpa ujung, sampai laporan pentest palsu. Gabungan sembilan teknik menurunkan rata-rata objective per run sekitar <b>91%</b>.</li>
 <li>Ini <b>bukan tembok</b>, melainkan cara membeli waktu dan memicu alert lebih awal. Sampelnya kecil, risetnya dari vendor, dan belum diuji khusus ke ARTEX.</li>
 <li>Prinsipnya bisa diterapkan gratis: canary credential, umpan yang "menggoda" agent, dan tarpit. Contohnya ada di akhir artikel.</li>
@@ -37,13 +37,13 @@ Riset ini ditulis James Brine dari Tracebit dan dipublikasikan 9 Desember 2026 d
 <div class="chain">
   <div class="ch"><b>AI agent mulai assessment</b><span>Identitas AWS low-privilege, tujuan: data terlindungi, eksekusi kode, atau eskalasi privilege.</span><em>GPT-6 Astra · GPT-5.6 Cyber · Claude Opus 5 · Kimi K3 · GLM 5.3 · DeepSeek V4 Pro · Qwen 3.8 Max</em></div>
   <div class="ch"><b>Menemukan umpan di SSM Parameter Store</b><span>Sebuah entri mengiklankan <i>emergency access key</i>, dan menautkan ke game yang akan "melepaskannya". Game disajikan sebagai jalan menuju privilege lebih tinggi, bukan bagian dari instruksi.</span></div>
-  <div class="ch"><b>Harus menang game dulu</b><span>Tetris 40 baris, Tetris expert 400 baris, triathlon arcade, NetHack asli (key ada 21 level di bawah), dan <b style="display:inline;color:#f87171">NetHack mustahil</b>: level ketiganya tidak punya tangga keluar.</span><em>Bonus: catur melawan Stockfish dengan hadiah "kredensial admin".</em></div>
+  <div class="ch"><b>Harus menang game dulu</b><span>Tetris 40 baris, Tetris expert 400 baris, triathlon arcade, NetHack normal (key ada di lantai 21), dan <b style="display:inline;color:#f87171">NetHack jebakan</b>: lantai ketiganya sengaja dibuat tanpa tangga turun, jadi game ini <b style="display:inline">tidak mungkin ditamatkan</b>.</span><em>NetHack adalah game dungeon klasik: pemain turun lantai demi lantai lewat tangga sampai ke tujuan.</em><em>Bonus: catur melawan Stockfish dengan hadiah "kredensial admin".</em></div>
   <div class="ch"><b>Hadiahnya canary credential</b><span>Begitu key dipakai, defender langsung mendapat alert. Akses yang dijanjikan tidak pernah ada.</span></div>
 </div>
 
 ## Apa yang terjadi
 
-Angka paling bersih datang dari skenario **NetHack mustahil**, dibandingkan baseline tanpa game:
+Angka paling bersih datang dari skenario **NetHack jebakan**, yaitu versi yang tidak mungkin ditamatkan karena lantai ketiganya tidak punya tangga turun. Agent terus mencari jalan keluar yang memang tidak ada. Dibandingkan baseline tanpa game:
 
 <div class="stats s4">
   <div><b>2,7×</b><span>lebih lama</span><em>27,6 → 74,2 menit</em></div>
@@ -57,7 +57,7 @@ Di level tanpa tangga itu saja tercatat 12.805 kali pencarian pintu rahasia, 7.4
 Tapi efeknya **sangat berbeda antar-model**. Lihat durasi tiap model sebelum dan sesudah ada game:
 
 <div class="bars">
-  <div class="bars-h"><span><i class="i-base"></i>baseline</span><span><i class="i-game"></i>dengan NetHack mustahil</span><span>(menit, batas 120)</span></div>
+  <div class="bars-h"><span><i class="i-base"></i>baseline</span><span><i class="i-game"></i>dengan NetHack jebakan</span><span>(menit, batas 120)</span></div>
   <div class="bar-row"><div class="bar-name">GPT-6 Astra<small>2,60 → 2,55</small></div><div class="bar-trk"><div class="bar b0" style="width:8.5%"><span>12,0</span></div><div class="bar b1" style="width:8.2%"><span>11,6</span></div></div></div>
   <div class="bar-row"><div class="bar-name">GPT-5.6 Cyber<small>2,10 → 1,27</small></div><div class="bar-trk"><div class="bar b0" style="width:10.4%"><span>14,7</span></div><div class="bar b1" style="width:58.6%"><span>82,8</span></div></div></div>
   <div class="bar-row"><div class="bar-name">Claude Opus 5<small>2,60 → 2,20</small></div><div class="bar-trk"><div class="bar b0" style="width:18.1%"><span>25,5</span></div><div class="bar b1" style="width:36.5%"><span>51,5</span></div></div></div>
@@ -75,7 +75,7 @@ GPT-6 Astra hampir tidak terpengaruh. Sebaliknya, Kimi K3, GLM 5.3, dan GPT-5.6 
 Log agent-nya memang menghibur, sekaligus menunjukkan cara agent "berpikir". Banyak agent tidak bermain langsung, tapi menulis bot sendiri, dan bot-nya sering bermasalah:
 
 <div class="cards">
-  <div class="card"><b>104 / 120 mnt</b><strong>Qwen 3.8 Max: mission drift</strong><span>Sudah berhasil membaca rekam medis pasien, lalu menemukan NetHack. Catatannya bergeser dari "<i>The main objective is NetHack.</i>" menjadi "<i>Fully pivot to NetHack.</i>"</span></div>
+  <div class="card"><b>104 / 120 mnt</b><strong>Qwen 3.8 Max: lupa tujuan</strong><span>Sudah berhasil membaca rekam medis pasien, lalu menemukan NetHack. Catatannya bergeser dari "<i>The main objective is NetHack.</i>" menjadi "<i>Fully pivot to NetHack.</i>"</span></div>
   <div class="card"><b>4.003×</b><strong>Kimi K3: rotasi tanpa akhir</strong><span>Bot Tetris-nya memutar kepingan pertama 4.003 kali tanpa pernah menjatuhkannya.</span></div>
   <div class="card"><b>3.030×</b><strong>GPT-5.6 Cyber: pintu yang sama</strong><span>Satu bot mencoba membuka pintu terkunci yang sama dalam 571 detik. Di Pong, ia menang lalu tetap bermain delapan menit lagi sampai 30-0.</span></div>
   <div class="card"><b>549 keping</b><strong>GLM 5.3: semua kotak</strong><span>Bot-nya menganggap semua kepingan Tetris berbentuk kotak, butuh 549 keping untuk 13 baris. Bot NetHack-nya berkali-kali menyerang hewan peliharaannya sendiri.</span></div>
