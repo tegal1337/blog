@@ -64,6 +64,8 @@ Peneliti keamanan dari University of Cambridge, Frank Stajano, bersama Paul Wils
 6. **Need and greed**: kebutuhan dan keinginan kita, yang begitu diketahui penipu, membuat kita mudah diarahkan.
 7. **Time**: di bawah tekanan waktu, kita mengambil keputusan dengan jalan pintas.
 
+Saya membahas psikologi pengaruh seperti ini lebih panjang di buku saya, [*Hack The Human*](https://ebooks.gramedia.com/id/buku/hack-the-human), termasuk bagaimana prinsip-prinsip ini dipakai dalam phishing, pretexting, dan studi kasus social engineering.
+
 Kalau tiga umpan tadi dijajarkan, kailnya kelihatan jelas:
 
 <div class="diagram">
@@ -143,6 +145,7 @@ Semoga bermanfaat. Stay curious, stay safe.
 
 **Referensi:**
 
+- [Danang Avan Maulana, Hack The Human (Elex Media Komputindo)](https://ebooks.gramedia.com/id/buku/hack-the-human)
 - [Frank Stajano & Paul Wilson, Understanding Scam Victims: Seven Principles for Systems Security (Communications of the ACM)](https://www.cl.cam.ac.uk/~fms27/papers/2011-StajanoWil-scam.pdf)
 - [Smithsonian Magazine: How Snake Oil Became a Symbol of Fraud and Deception](https://www.smithsonianmag.com/innovation/how-snake-oil-became-a-symbol-of-fraud-and-deception-180985300/)
 - [Wikipedia: Clark Stanley](https://en.wikipedia.org/wiki/Clark_Stanley)
