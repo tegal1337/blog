@@ -1,14 +1,14 @@
 ---
-title: Tutorial Sniffing Telnet Dengan WireShark (Kali Linux)
+title: Tutorial Sniffing Telnet dengan Wireshark (Kali Linux)
 date: '2020-11-27T17:44:00+07:00'
-lastmod: '2021-02-03T19:27:06+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /tutorial-sniffing-telnet-dengan-wireshark-kali-linux/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Information Gathering
 - Kali Linux
 tags: []
-description: Okay teman teman kali ini saya akan memberikan tutorial bagaimana cara sniff telnet menggunakan WireShark sebelum itu apa…
+description: Praktik menangkap lalu lintas Telnet dengan Wireshark untuk membuktikan bahwa username dan password Telnet dikirim tanpa enkripsi, dan kenapa SSH harus dipakai sebagai gantinya.
 wp_id: 2636
 cover:
   image: telnet.jpg
@@ -20,31 +20,46 @@ authors:
 
 [![](telnet.jpg)](telnet.jpg)
 
-Okay teman teman kali ini saya akan memberikan tutorial bagaimana cara sniff telnet menggunakan WireShark
+Kali ini saya memberikan tutorial cara melakukan *sniffing* (penyadapan) lalu lintas Telnet menggunakan Wireshark. Tujuannya untuk membuktikan secara langsung kenapa Telnet tidak aman.
 
-sebelum itu apa sih telnet dan WireShark itu?
+Sebelumnya, apa itu Telnet dan Wireshark?
 
-Telnet adalah protokol aplikasi yang digunakan di Internet atau jaringan area lokal untuk menyediakan fasilitas komunikasi berorientasi teks interaktif dua arah menggunakan koneksi terminal virtual.
+**Telnet** adalah protokol untuk mengakses perangkat lain dari jarak jauh lewat terminal berbasis teks, misalnya untuk mengonfigurasi server atau router. Masalahnya, Telnet mengirim semua data, **termasuk username dan password, dalam bentuk teks biasa** tanpa enkripsi.
 
-Wireshark adalah program Network Protocol Analyzer alias penganalisa protokol jaringan yang lengkap. Program ini dapat merakam semua paket yang lewat serta menyeleksi dan menampilkan data tersebut sedetail mungkin
+**Wireshark** adalah *network protocol analyzer*, yaitu program untuk menangkap paket yang lewat di jaringan, lalu menyaring dan menampilkan isinya sedetail mungkin.
 
-okay dan bagi temen temen  yang belum punya toolsnya bisa didownload diweb resminya yah  
-tools ini gratis WireShark  
-sekarang jika teman teman sudah menginstallnya langsung saja kita mulai tutorialnya  
-langsung buka aja WireShark nya seperti gambar ini :
+Wireshark gratis dan bisa diunduh dari situs resminya, [wireshark.org](https://www.wireshark.org/). Di Kali Linux, Wireshark biasanya sudah terpasang.
+
+> **Penting:** praktikkan di lab sendiri, misalnya antara dua VM atau dari komputer kalian ke perangkat milik sendiri. Menyadap lalu lintas jaringan orang lain tanpa izin adalah tindak pidana.
+
+## Langkah-langkah
+
+**1. Buka Wireshark.**
 
 [![](WhatsApp-2BImage-2B2020-11-27-2Bat-2B10.19.40.jpeg)](WhatsApp-2BImage-2B2020-11-27-2Bat-2B10.19.40.jpeg)
 
-lalu setelah terbuka kalian pilih interface yang akan kalian gunakan, disini saya menggunakan wifi,jadi saya memakai interface wlan0 dan setelah terbuka otomatis WireShark akan melakukan scanning pada jaringan lalu kita langsung buka saja terminal dan kita asumsikan bahwa saya akan melakukan telnet keserver lain
+**2. Pilih interface** yang akan dipantau. Saya memakai Wi-Fi, jadi interface-nya `wlan0`. Wireshark langsung mulai menangkap paket.
+
+Agar tampilan lebih rapi, isi kolom filter dengan `telnet` atau `tcp.port == 23`.
+
+**3. Buat koneksi Telnet** dari terminal ke perangkat lab, lalu login dengan username dan password:
+
+```bash
+telnet 192.168.1.10
+```
 
 [![](WhatsApp-2BImage-2B2020-11-27-2Bat-2B10.19.52.jpeg)](WhatsApp-2BImage-2B2020-11-27-2Bat-2B10.19.52.jpeg)
 
-nah setelah itu (korban) memasukan sandi dan kita buka WireShark dan lihat pada bagian traffic packet   
-kita cari telnet dan klik kanan toucpad atau mouse kita lalu klik follow dan pilih bagian TPC Stream  
-dan akan muncul seperti ini
+**4. Lihat hasilnya di Wireshark.** Cari paket Telnet, klik kanan, pilih **Follow → TCP Stream**. Akan muncul tampilan seperti ini:
 
 [![](WhatsApp-2BImage-2B2020-11-27-2Bat-2B10.20.01.jpeg)](WhatsApp-2BImage-2B2020-11-27-2Bat-2B10.20.01.jpeg)
 
-nah untuk sandi telnet nya kelihatan kan dan kita telah berhasil melakukan sniffing pada telnet
+Username dan password Telnet terlihat jelas. Huruf username kadang tampil dobel, karena server mengirim balik (*echo*) setiap karakter yang diketik.
 
-sekian dulu untuk tutorial kali ini,jika kurang jelas bisa tanya dikolom kometar yah 😀
+## Kenapa ini penting?
+
+Di jaringan kabel yang memakai switch, komputer biasa hanya bisa melihat lalu lintasnya sendiri. Tapi penyerang yang berada di posisi tengah, misalnya lewat ARP spoofing, Wi-Fi publik, atau perangkat jaringan yang sudah dibobol, bisa melihat lalu lintas orang lain. Dengan Telnet, password langsung terbaca.
+
+Karena itu, **jangan gunakan Telnet** untuk mengelola perangkat. Gunakan **SSH**, yang mengenkripsi seluruh sesi, dan matikan layanan Telnet di router atau server jika tidak dipakai.
+
+Kalau ada yang kurang jelas, silakan tanya di kolom komentar.

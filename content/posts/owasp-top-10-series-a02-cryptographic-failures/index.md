@@ -1,9 +1,9 @@
 ---
 title: OWASP Top 10 Series – A02 (Cryptographic Failures)
 date: '2022-01-30T02:30:06+07:00'
-lastmod: '2022-01-30T04:44:29+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /owasp-top-10-series-a02-cryptographic-failures/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Cryptography
 - OWASP
@@ -11,7 +11,7 @@ tags:
 - Cryptographic Failures
 - Infosec
 - OWASP Top 10
-description: Pada pembahasan kali ini saya tidak akan membahas dulu mengenai bug bounty writeup seperti artikel-artikel saya yang sebelumnya,…
+description: Penjelasan kategori A02:2021 Cryptographic Failures di OWASP Top 10, contoh skenario serangan seperti data tanpa enkripsi dan situs tanpa TLS, serta cara mitigasinya.
 wp_id: 4084
 cover:
   image: when-you-encrypt-the-meme-in-the-picture-file-normies-45916008.png
@@ -21,58 +21,72 @@ authors:
 - dalpan
 ---
 
-Pada pembahasan kali ini saya tidak akan membahas dulu mengenai bug bounty writeup seperti artikel-artikel saya yang sebelumnya, namun mengenai salah satu kategori vulnerability yang termasuk dalam OWASP Top 10 yaitu A02 : 2021 Cryptographic Failures.
+Kali ini saya tidak menulis write-up bug bounty seperti artikel-artikel sebelumnya, tetapi membahas salah satu kategori kerentanan di **OWASP Top 10**, yaitu **A02:2021 Cryptographic Failures**.
 
-Bagi yang belum mengetahui apa itu OWASP (Open Web Application Security Project) adalah sebuah organisasi yang fokus pada keamanan web aplikasi. OWASP banyak menyediakan sumber daya agar kita bisa mempelajari lebih lanjut tentang keamanan web aplikasi.
+**OWASP** (*Open Web Application Security Project*, sekarang bernama *Open Worldwide Application Security Project*) adalah organisasi nirlaba yang fokus pada keamanan aplikasi. OWASP menyediakan banyak sumber belajar tentang keamanan aplikasi web.
 
-Sebagai salah satu prinsipnya, OWASP memastikan bahwa semua informasi dan materi pembelajarannya bisa diakses dengan mudah dan gratis sehingga semua orang bisa meningkatkan keamanan website mereka. Materi yang mereka sediakan berupa dokumentasi, tools, video, dan forum.
+Salah satu prinsip OWASP adalah semua informasi dan materinya bisa diakses dengan mudah dan gratis, supaya siapa pun bisa meningkatkan keamanan aplikasinya. Materinya berupa dokumentasi, tools, video, dan forum.
 
-Sebagai bukti dari itu semua, OWASP menyediakan beberapa dokumen untuk membantu para developer membuat website dan aplikasi yang aman. Diantaraya :
+Beberapa dokumen OWASP untuk membantu developer membangun aplikasi yang aman:
 
 1. OWASP Developer Guide
 2. OWASP Application Security Verification Standard (ASVS)
 3. Security Knowledge Framework
-4. Developer Cheat Sheet Series
+4. OWASP Cheat Sheet Series
 5. OWASP Top 10
 
-Nah pada point ke-5 ini adalah salah satu resource OWASP yang paling terkenal yaitu OWASP Top 10 yang merupakan sebuah pengkategorian resiko kerentanan yang sering terjadi pada web aplikasi. Hal ini berguna untuk menjadi panduan bagi para developers dan security team mengenai kelemahan-kelemahan pada web applikasi yang rentan diserang dan harus segera disiasati.  Kategori yang akan saya bahas ini adalah A02 : 2021 “Cryptographic Failures.”
+Yang paling terkenal adalah **OWASP Top 10**, yaitu daftar kategori risiko keamanan yang paling kritis dan sering ditemukan di aplikasi web. Daftar ini menjadi panduan bagi developer dan tim keamanan tentang kelemahan apa saja yang perlu diprioritaskan.
 
 ![](mapping.png)
 
-Cryptographic Failures diurutkan pada posisi kedua menggantikan Sensitive Data Exposure (2017), yang kalau saya amati ini pihak OWASP sendiri memilih sebuah akar masalah sebelum adanya kebocoran data, logikanya
+## A02:2021 Cryptographic Failures
 
-> “Jika ada data sensitive yang ter-expose itu bisa jadi karena kegagalan kriptografi yang tidak diimplementasikan dengan benar”
+Di OWASP Top 10 versi 2021, **Cryptographic Failures** berada di posisi kedua. Kategori ini sebelumnya bernama **Sensitive Data Exposure** (A3:2017). Namanya diganti karena OWASP ingin fokus pada **akar masalahnya**, bukan gejalanya. Logikanya:
 
-Hal ini sering terjadi negri 62 ini apalagi disektor pemerintahanya, saya kerap kali menjumpai berbagai web aplikasi yang pada service data nya tidak ada implementasi kriptografi yang baik seperti tidak adanya salt (unsalt)/kunci pada databasenya, menggunakan enkripsi database otomatis, tidak menggunakan SSL/TLS pada websitenya dan yang lainya.
+> Jika data sensitif sampai terekspos, sering kali penyebabnya adalah kriptografi yang tidak diterapkan, atau diterapkan dengan salah.
 
-**Contoh Skenario Serangan :**
+Contoh kegagalan kriptografi yang masih sering ditemui:
 
-- [Skenario # 1](#tab-6b1a1ca01302e)
-- [Skenario # 2](#tab-6b1a1ca0130d3)
+- data dikirim tanpa TLS (HTTP biasa), atau memakai konfigurasi TLS yang lemah;
+- password disimpan sebagai teks biasa, atau di-*hash* dengan algoritma cepat seperti MD5 atau SHA-1 tanpa *salt*;
+- memakai algoritma enkripsi atau mode yang sudah usang (misalnya DES atau AES-ECB);
+- kunci enkripsi ditulis langsung di kode sumber atau tidak pernah diganti;
+- memakai pembangkit angka acak yang tidak aman untuk token atau kunci.
 
-Aplikasi mengenkripsi credential seperti username dan password dalam database menggunakan enkripsi database otomatis tanpa adanya sebuah key/salt ataupun menggunakan algoritma hash yang lemah. Namun, data ini secara otomatis didekripsi ketika diambil, jika terjadi serangan SQL Injection otomatis nomor kartu kredit dapat terlihat di dalam teks yang jelas.
+## Contoh skenario serangan
+
+**Skenario 1: enkripsi database otomatis.** Sebuah aplikasi menyimpan nomor kartu kredit di database dengan fitur enkripsi otomatis milik database. Masalahnya, data itu juga otomatis didekripsi setiap kali diambil. Jika ada celah SQL injection, penyerang bisa mengambil nomor kartu kredit dalam bentuk teks yang terbaca.
 
 ![](Dumped-table.png)
 
-Situs tidak menggunakan TLS untuk semua halaman atau mengunakan enkripsi yang lemah. Penyerang bisa memonitoring lalu lintas jaringan (misalnya, di jaringan nirkabel yang tidak aman), menurunkan koneksi dari HTTPS ke HTTP, mengintercept request, dan mencuri cookie sesi user. Penyerang kemudian memutar ulang cookie ini dan membajak sesi pengguna (authenticated), mengakses atau memodifikasi data pribadi pengguna. Alih-alih di atas mereka dapat mengubah semua data yang diangkut, misalnya, penerima transfer uang.
+**Skenario 2: situs tanpa TLS yang konsisten.** Sebuah situs tidak memakai TLS di semua halaman, atau memakai enkripsi yang lemah. Penyerang yang memantau lalu lintas jaringan (misalnya di Wi-Fi publik) bisa menurunkan koneksi dari HTTPS ke HTTP, mencegat request, dan mencuri cookie sesi pengguna. Cookie itu lalu dipakai untuk membajak sesi pengguna yang sedang login, sehingga penyerang bisa mengakses atau mengubah data pribadinya. Penyerang juga bisa mengubah data yang dikirim, misalnya rekening tujuan transfer.
 
 ![](password-sent-in-plain-text.jpg)
 
-**Mitigasi :**
+**Skenario 3: hash password yang lemah.** Database password menyimpan hash tanpa *salt* atau dengan algoritma cepat. Jika database bocor, penyerang bisa memecahkan banyak password dengan *rainbow table* atau GPU dalam waktu singkat.
 
-Gunakan algoritma, protokol, dan kunci standar yang up-to-date, Manfaatkan skema enkripsi yang kuat dan  jika ada cacat dalam skema yang digunakan dalam aplikasi yang ada, pastikan untuk memperbaruinya. Nonaktifkan “caching” untuk respons yang berisi data sensitif. dan masih banyak cara yang lain, kalian bisa baca [disini .](https://owasp.org/Top10/A02_2021-Cryptographic_Failures/#how-to-prevent)
+## Mitigasi
 
-References :
+- **Klasifikasikan data** yang diproses, disimpan, atau dikirim aplikasi, lalu tentukan mana yang sensitif.
+- **Jangan simpan data sensitif jika tidak perlu.** Data yang tidak disimpan tidak bisa dicuri.
+- **Enkripsi semua data sensitif** saat disimpan (*at rest*).
+- **Gunakan TLS untuk semua halaman**, aktifkan HSTS, dan matikan protokol serta *cipher* yang usang.
+- **Simpan password dengan fungsi hash khusus password** yang lambat dan memakai salt, seperti Argon2, bcrypt, atau scrypt.
+- **Gunakan algoritma, protokol, dan kunci standar yang mutakhir**, serta kelola kunci dengan benar (tidak ditulis di kode, dirotasi secara berkala).
+- **Matikan *caching*** untuk respons yang berisi data sensitif.
+
+Daftar lengkapnya bisa dibaca di [halaman resmi OWASP](https://owasp.org/Top10/A02_2021-Cryptographic_Failures/#how-to-prevent).
+
+## Referensi
 
 - <https://owasp.org/Top10/A02_2021-Cryptographic_Failures/>
-- <https://muh-hidayat7799.medium.com/owasp-top-10-series-a6-vulnerable-and-outdated-components-indonesia-db40946d79ee>
 - <https://medium.com/@shivam_bathla/a02-2021-cryptographic-failures-d3bee4fd1494>
 - [OWASP: Standar Keamanan Web App Dunia (dewaweb.com)](https://www.dewaweb.com/blog/owasp-standar-keamanan-web-app-dunia/)
 
-List of Mapped CWEs :
+Beberapa CWE yang termasuk kategori ini:
 
 - CWE-261 Weak Encoding for Password
-- CWE-296 Improper Following of a Certificate’s Chain of Trust
+- CWE-296 Improper Following of a Certificate's Chain of Trust
 - CWE-310 Cryptographic Issues
 - CWE-319 Cleartext Transmission of Sensitive Information
-- [More](https://owasp.org/Top10/A02_2021-Cryptographic_Failures/#list-of-mapped-cwes)
+- [Daftar lengkap](https://owasp.org/Top10/A02_2021-Cryptographic_Failures/#list-of-mapped-cwes)

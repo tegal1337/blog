@@ -1,9 +1,9 @@
 ---
 title: '[BUG BOUNTY] Security Misconfiguration to Sensitive Data Exposure'
 date: '2021-10-17T02:27:50+07:00'
-lastmod: '2021-10-17T02:43:41+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /bug-bounty-miss-configuration-to-sensitive-data-exposure/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Bug Bounty
 tags:
@@ -11,7 +11,7 @@ tags:
 - Infosec
 - Security Misconfiguration
 - Sensitive Data Exposure
-description: Hallo lurr… lama ngga nulis sekalinya nulis ngga lama keknya ini, kali ini saya ingin menuliskan tentang bug…
+description: Write-up bug bounty tentang mode debug Laravel yang aktif di sebuah subdomain, sehingga membocorkan kredensial, termasuk AWS key yang memberi akses tulis ke S3 bucket.
 wp_id: 3695
 cover:
   image: sesitive-data-exposure-tegalsec.png
@@ -21,78 +21,86 @@ authors:
 - dalpan
 ---
 
-Hallo lurr… lama ngga nulis sekalinya nulis ngga lama keknya ini, kali ini saya ingin menuliskan tentang bug bounty hunting yang saya lakukan dikala senggang (sok sibuk) padahal pengangguran. Celah yang saya temukan ini berjudul “*Security Misconfiguration to Sensitive Data Exposur*e” pada  sebuah website **redacted.com** (maaf ngga mau nyebut merek, katanya melanggar etika nanti). Intinya pada web perusahaan pemesanan tiket dan penginapan secara daring melalui situs web serta ponsel pintar menahan uang konsumen (refund) selama berbulan-bulan.(kutipan wikipedia)
+Halo semua. Sudah lama tidak menulis. Kali ini saya ingin berbagi hasil bug bounty hunting yang saya lakukan di waktu senggang. Celah yang saya temukan berjudul **Security Misconfiguration to Sensitive Data Exposure** pada sebuah website yang saya samarkan menjadi `redacted.com`, yaitu sebuah layanan pemesanan tiket dan penginapan online.
 
-### ******Summary******
+### Ringkasan
 
-*Security Misconfiguration* biasanya terjadi karena adanya kesalahan konfigurasi, biasanya kesalahan itu terjadi karena kelalaian (human error) si programmer itu sendiri karena kurangnya atau memahami dokumentasi pada suatu sistem yang digunakan.
+*Security misconfiguration* terjadi karena kesalahan konfigurasi. Biasanya akibat kelalaian (*human error*) pengembang atau admin, misalnya karena kurang memahami dokumentasi sistem yang dipakai.
 
-**Sedangkan Sensitive data** merupakan informasi yang harus dilindungi dari penyerang, seperti **password**, alamat, **social security**, **credit card**, informasi bank, rekam kesehatan, dan lain sebagainya. Sedangkan pengertian **data exposure** adalah keadaan dimana data atau informasi tidak dilindungi dengan baik atau terekspose sehingga penyerang berkesempatan untuk mengekploitasi dan mencuri data.
+**Data sensitif** adalah informasi yang harus dilindungi, seperti password, alamat, nomor identitas, nomor kartu kredit, informasi bank, rekam medis, kunci API, dan kredensial server. **Data exposure** adalah kondisi ketika data tersebut tidak dilindungi dengan baik sehingga bisa dilihat atau dicuri penyerang.
 
-### **PoC (Piye o Carane)**
+### Proof of concept
 
-Seperti bug hunter umumnya, tahap pertama kalo ngga *footprinting* yaa langsung *reconnaisance* (tahap pengumpulan informasi / data). ditahap ini saya melakukan subdomain scanning
+Seperti bug hunter pada umumnya, tahap pertama adalah *reconnaissance* (pengumpulan informasi). Di tahap ini saya mencari subdomain milik target.
 
-Oneliner Subdomain Scanning :
+Contoh *one-liner* pencarian subdomain dengan layanan pihak ketiga:
 
-```
-van@tegalsec:~$ curl https://subbuster.cyberxplore.com/api/find?domain=redacted.com -s | grep -Po "(([\w.-]*)\.([\w]*)\.([A-z]))\w+"
+```bash
+curl -s "https://subbuster.cyberxplore.com/api/find?domain=redacted.com" | grep -Po "(([\w.-]*)\.([\w]*)\.([A-z]))\w+"
 ```
 
 ![](carbon-e1634459431542.png)
 
-Ada banyak sekali subdomain yang ditampilkan, setelah mencoba melihat-lihat ada salah satu subdomain yang begitu menarik yaitu ketika saya akses ia menampilkan pesan mengenai kesalahan error, dimana yang saya tahu pesan error ini adalah akibat *debugging true* pada framework “*Laravel*”
+Saat ini, tool seperti `subfinder` atau `amass` lebih umum dipakai untuk keperluan yang sama.
 
-![](laravel-debug-true-bug-bounty.png)  
-Terdapat banyak sekali credentials yang digunakan website dengan framework Laravel ini dan saya mencoba salah satu credentials yang ada,
+Ada banyak subdomain yang ditemukan. Setelah dicek satu per satu, ada satu subdomain yang menarik: saat diakses, ia menampilkan halaman error lengkap. Dari tampilannya, saya tahu halaman ini muncul karena aplikasi Laravel berjalan dengan mode debug aktif (`APP_DEBUG=true`).
 
-### Testing AWS S3 Bucket
+![](laravel-debug-true-bug-bounty.png)
 
-Web ini sendiri jika saya perhatikan memang masih terkesan masih ngga terlalu apalah gitu, masih banyak konten yang menggunakan subdomain dari AWS untuk S3 Bucket. Yang kemudian menarik perhatian saya adalah untuk memeriksa apakah *Credential AWS Key* yang saya dapatkan valid ataupun tidak.
+Halaman debug Laravel menampilkan banyak variabel lingkungan (*environment variables*), termasuk kredensial yang dipakai aplikasi. Salah satunya adalah kredensial AWS.
 
-Untuk melakukan percobaan ini, sebelumnya kita harus sudah meng-install AWS CLI. Untuk install AWS CLI cukup jalankan command berikut :
+### Menguji kredensial AWS S3
 
-```
+Website ini memakai Amazon S3 untuk menyimpan banyak kontennya. Saya ingin memastikan apakah *AWS access key* yang bocor masih valid.
+
+Untuk itu, pasang AWS CLI terlebih dahulu:
+
+```bash
 pip install awscli
 ```
 
-Setelah itu langsung bisa dicoba ke S3 menggunakan credentials yang sudah didapat :
+Lalu konfigurasikan dengan kredensial yang ditemukan, dan coba lihat daftar bucket:
 
 ![](aws-s3-bucket-tegalsec.png)
 
-Untuk memastikannya saya mencoba melihat daftar bucket yang tersedia. Banyak sekali bucket dari web ini, lalu saya mencoba upload file txt pada bucket *payment.redacted.com* dan hasilnya berhasil.
+Kredensial tersebut valid, dan ada banyak bucket yang bisa diakses. Untuk membuktikan dampaknya, saya mengunggah satu file teks berisi tulisan uji ke salah satu bucket:
 
-```
-aws s3 mv test.txt s3://payment.com.redacted.com
-move: ./text.txt to s3://payment.com.redacted.com/test.txt
+```bash
+aws s3 cp test.txt s3://payment.redacted.com/test.txt
+upload: ./test.txt to s3://payment.redacted.com/test.txt
 ```
 
 ![](pwnd.png)
 
-Url :
+File tersebut bisa diakses publik lewat:
 
+```text
 http://payment.redacted.com/test.txt
-
 http://payment.redacted.com.s3.amazonaws.com/test.txt
+```
 
-Tampaknya memang ada *misconfiguration* pada bucket redacted.redacted.com.s3.amazonaws.com
+Artinya, kredensial yang bocor memberi akses **tulis** ke bucket yang menyajikan konten website.
 
-### Impact
+Saya sengaja hanya mengunggah satu file teks yang tidak berbahaya, tidak mengubah atau menghapus file lain, dan tidak mengunduh data pengguna. Dalam bug bounty, gunakan kredensial yang bocor seminimal mungkin, cukup untuk membuktikan validitas dan dampaknya. Banyak program bahkan melarang penggunaan kredensial yang ditemukan, jadi selalu baca aturan programnya.
 
-Penyerang bisa saja memanfaatkan data sensitif berupa *credential login* untuk keuntunganya pribadi, pencurian data, perusakan, mengunggah sebuah backdoor bahkan bisa merusak reputasi dari perusahaan itu sendiri.
+### Dampak
 
-### ****Proposed Remediation****
+Penyerang bisa memanfaatkan kredensial ini untuk mencuri data, mengubah atau menghapus file, menyisipkan file berbahaya (misalnya script yang dimuat oleh website), hingga merusak reputasi perusahaan.
 
-Set APP_DEBUG menjadi FALSE, simpel cuman kadang ngga terlalu diperhatikan oleh sebagian developer padahal impact-nya bisa sangat fatal, lebih prever ke security testing dan juga tentang kesadaran keamanan (security awareness)
+### Rekomendasi perbaikan
 
-### Bounty ?
+1. **Matikan mode debug** di production dengan `APP_DEBUG=false`. Ini sederhana, tapi sering terlewat dan dampaknya bisa fatal.
+2. **Segera ganti (*rotate*) semua kredensial** yang pernah tampil di halaman debug, termasuk AWS key, password database, dan `APP_KEY`. Mematikan debug saja tidak cukup, karena kredensial yang sudah bocor tetap bisa dipakai.
+3. **Terapkan prinsip *least privilege*** pada IAM: akun yang dipakai aplikasi hanya diberi akses ke bucket dan aksi yang benar-benar dibutuhkan.
+4. Pantau aktivitas akun AWS (misalnya dengan CloudTrail) untuk mendeteksi penggunaan kredensial yang mencurigakan.
+5. Biasakan pengujian keamanan dan *security awareness* bagi tim pengembang.
 
-Dikarenakan kegiatan bug bounty hunting itu tidak ada ikatan terhadap pihak terkait (pekerja lepas) pada suatu aplikasi yang tidak menyelenggarakan program tersebut kita tidak bisa menutut apapun akan hal respon / hadiah atau hal lain, terkecuali memang pihak yang bersangkutan menyelenggarakan program sayembara “Bug Bounty”. Beruntung untuk laporan ini saya diberikan Sertifikat Apresiasi, yaaa walau kadang mikir perusahaan segede ini kok medit amat wkwk
+### Bounty?
 
-### ****References****
+Bug bounty hunting adalah kegiatan sukarela. Pada perusahaan yang tidak menyelenggarakan program bug bounty resmi, kita tidak bisa menuntut apa pun, baik respons maupun hadiah. Untuk laporan ini, saya mendapat sertifikat apresiasi.
 
-<https://owasp.org/www-project-top-ten/2017/A3_2017-Sensitive_Data_Exposure>
+### Referensi
 
-<https://medium.com/shallvhack/owasp-sensitive-data-exposure-attacks-7ef41e6b4a59>
-
-<https://teguh.co/ssrf-vulnerability-dan-aws-s3-bucket-misconfiguration-di-placeit-envato/>
+- <https://owasp.org/www-project-top-ten/2017/A3_2017-Sensitive_Data_Exposure>
+- <https://medium.com/shallvhack/owasp-sensitive-data-exposure-attacks-7ef41e6b4a59>
+- <https://teguh.co/ssrf-vulnerability-dan-aws-s3-bucket-misconfiguration-di-placeit-envato/>
