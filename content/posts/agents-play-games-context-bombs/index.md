@@ -1,5 +1,5 @@
 ---
-title: "Agents Play Games: Ketika AI Penyerang Sibuk Main Tetris, dan Pelajarannya untuk Melawan ARTEX"
+title: "Agents Play Games: Ketika AI Penyerang Sibuk Main Tetris"
 date: 2026-12-18T15:00:00+07:00
 url: /agents-play-games-context-bombs/
 author: Danang Avan Maulana
