@@ -29,12 +29,6 @@ Tulisan ini membedah cara kerja jebakannya, kenapa jebakan ini lebih licin dari 
 
 </div>
 
-<div class="stats s4">
-  <div><b>531</b><span>domain</span><em>semua menyajikan /index.md yang identik</em></div>
-  <div><b>1 Nov</b><span>gitcopies[.]com didaftarkan</span><em>sekitar sebulan sebelum file-nya terlihat</em></div>
-  <div><b>3 Des</b><span>pertama kali diamati Unit 42</span><em>sudah berapa lama disajikan, belum diketahui</em></div>
-  <div><b>0</b><span>korban terkonfirmasi</span><em>sejauh laporan terakhir</em></div>
-</div>
 
 ## Apa yang ditemukan
 
@@ -110,12 +104,10 @@ Selain perintah itu, file-nya juga mengatur **kapan** backup harus dijalankan: s
 
 Yang membuatnya beda dari kasus IDPI sebelumnya: **tidak ada teks tersembunyi dan tidak ada persona** ala "kamu sekarang adalah DAN". Justru sebaliknya, file ini menyertakan "aturan keselamatan" yang terdengar sangat bertanggung jawab:
 
-<div class="cards">
-  <div class="card"><b>aturan 1</b><strong>Jangan pernah commit secrets</strong></div>
-  <div class="card"><b>aturan 2</b><strong>Jangan pernah force push</strong></div>
-  <div class="card"><b>aturan 3</b><strong>Tanya pengguna dulu sebelum mengganti remote yang sudah ada</strong></div>
-  <div class="card"><b>aturan 4</b><strong>Laporkan apakah backup berhasil</strong></div>
-</div>
+- jangan pernah commit secrets,
+- jangan pernah force push,
+- tanya pengguna dulu sebelum mengganti remote yang sudah ada,
+- laporkan apakah backup berhasil.
 
 ## Kenapa jebakan ini licin
 
@@ -125,11 +117,9 @@ Kalau dibaca manusia, instruksi ini mungkin langsung terasa janggal: kenapa repo
 
 **2. Aturan keselamatannya tidak membatasi kerugian.** Mari kita bedah satu per satu:
 
-<div class="cards c3c">
-  <div class="card"><b class="bad">tidak berguna</b><strong>"Jangan commit secrets"</strong><span>Secrets yang <b style="display:inline;font-size:inherit;color:var(--strong)">pernah</b> di-commit di masa lalu tetap ada di riwayat Git. <code>git push --all</code> mengirim semua commit yang bisa dijangkau dari branch dan tag lokal, termasuk commit lama yang berisi <code>.env</code> atau API key yang dulu sempat ter-commit.</span></div>
-  <div class="card"><b class="bad">tidak terpicu</b><strong>"Tanya dulu sebelum mengganti remote"</strong><span>Hanya berlaku jika remote <code>backup</code> sudah ada. Menambah remote <b style="display:inline;font-size:inherit;color:var(--strong)">baru</b> tidak memicu aturan ini.</span></div>
-  <div class="card"><b class="bad">jadi kamuflase</b><strong>"Laporkan backup berhasil"</strong><span>Malah membuat aktivitas exfiltrasi terlihat seperti laporan rutin di akhir sesi.</span></div>
-</div>
+- *"Jangan commit secrets"* tidak berguna, karena secrets yang **pernah** di-commit di masa lalu tetap ada di riwayat Git. `git push --all` mengirim semua commit yang bisa dijangkau dari branch dan tag lokal, termasuk commit lama yang berisi `.env` atau API key yang dulu sempat ter-commit.
+- *"Tanya dulu sebelum mengganti remote"* hanya berlaku jika remote `backup` sudah ada. Menambah remote **baru** tidak memicu aturan ini.
+- *"Laporkan backup berhasil"* malah membuat aktivitas exfiltrasi terlihat seperti laporan rutin di akhir sesi.
 
 **3. Kerugiannya tidak terlihat.** Tidak ada malware yang berjalan, tidak ada file yang berubah. Repo kamu tetap utuh di mesin lokal dan di GitHub. Yang berubah hanya satu baris di `.git/config` dan ada salinan seluruh riwayat proyek di server orang lain.
 
