@@ -1,9 +1,9 @@
 ---
 title: 'Subdomain Takeover at Scale: Ancaman Sistemik pada Ekosistem SaaS'
 date: '2025-10-01T08:06:12+07:00'
-lastmod: '2025-10-07T07:46:37+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /subdomain-takeover-at-scale-ancaman-sistemik-pada-ekosistem-saas/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Bug Bounty
 - Infosec
@@ -12,7 +12,7 @@ tags:
 - OWASP Top 10
 - Security Misconfiguration
 - Subdomain Takeover
-description: Seri Lanjutan dari Deep Dive into Subdomain Takeover Di artikel sebelumnya kita membahas secara teknis bagaimana subdomain takeover…
+description: 'Kenapa subdomain takeover di platform SaaS seperti Intercom, Mintlify, dan lainnya menjadi risiko supply chain, termasuk temuan bypass verifikasi TXT record dan mitigasinya.'
 wp_id: 5056
 cover:
   image: ChatGPT-Image-1-Okt-2025-22.04.32.png
@@ -26,21 +26,21 @@ authors:
 
 Di artikel sebelumnya kita membahas secara teknis bagaimana [subdomain takeover](/deep-dive-into-subdomain-takeover/) bekerja: CNAME mengarah ke layanan eksternal yang sudah tidak aktif, dan akhirnya bisa ditakeover oleh attacker. Itu sudah cukup serius kalau terjadi di satu organisasi.
 
-Namun, di level supply chain modern di mana perusahaan bergantung pada ratusan SaaS (docs, blog, LMS, customer support, analytics, API gateway dan lainya)  satu subdomain takeover kecil bisa jadi pintu masuk ke ekosistem lebih luas. Inilah yang kita sebut supply chain risk.
+Namun, di era ketika perusahaan bergantung pada banyak SaaS (docs, blog, LMS, customer support, analytics, API gateway, dan lainnya), satu subdomain takeover kecil bisa jadi pintu masuk ke ekosistem yang lebih luas. Inilah yang kita sebut *supply chain risk*.
 
 Bayangkan skenario ini (berdasarkan pola nyata yang sudah pernah team Tegalsec temukan):
 
 - Sebuah crypto exchange menggunakan platform support/help Intercom untuk halaman support centernya. Domain `help.redacted.com` diarahkan ke `custom.intercom.help`.
 - Setelah beberapa bulan, project halaman support centernya dihentikan, tapi CNAME tetap hidup. Domain masih aktif.
-- Attacker kemudian mengklaim subdomain di Intercom (gratis).
+- Attacker membuat workspace Intercom sendiri, misalnya dengan akun trial, lalu mengklaim custom domain tersebut.
 - Sekarang attacker bisa host halaman palsu di `help.redacted.com` – domain resmi, dengan TLS valid, tampak legit.
 
 ![](diagram-export-07-10-2025-17.09.09-e1759848374154.png)
 
 Dampak supply chain di sini bukan cuma reputasi, tapi:
 
-- Phishing (trust hijack) : Pengguna percaya pada domain help resmi dan bisa saja membocorkan informasi sensitif.
-- Support Widget Abuse : Intercom sering menyuntikkan widget ke dalam situs utama; jika widget dikuasai attacker, mereka dapat menjalankan JavaScript berbahaya yang menyebabkan kompromi sisi client, stealing cookie, dll.
+- Phishing (trust hijack) : Pengguna percaya pada domain help resmi dan bisa saja membocorkan informasi sensitif.
+- Cookie & script abuse : jika situs utama memakai cookie berlingkup `.redacted.com` atau memuat script/resource dari subdomain yang diambil alih, attacker bisa mencuri cookie sesi atau menjalankan JavaScript di konteks yang dipercaya.
 - Credential Harvest : Alur login SSO atau form dukungan palsu dapat dibuat terlihat sah di bawah domain resmi.
 - Data Exfiltration : Penyerang bisa men-capture pesan, lampiran, atau data formulir yang dikirim pengguna.
 - Regulatory Impact : Konsekuensi finansial/hukum jika data pelanggan terekspos, terutama relevan untuk sektor kripto dan keuangan.
@@ -58,7 +58,7 @@ Ada beberapa faktor unik yang membuat subdomain takeover *di platform SaaS* lebi
 
 ### Riset Tegalsec: SaaS-SaaS Supply Chain
 
-Dari hunting dan pentest, kami menemukan beberapa SaaS yang sering jadi titik takeover supply chain:
+Dari hunting dan pentest, kami menemukan beberapa SaaS yang pernah menjadi titik takeover:
 
 - Intercom : platform support/help widget & docs (bisa host help centers, support widgets, etc.).
 - Mintlify : dokumentasi developer (sering di fintech/crypto).
@@ -70,7 +70,7 @@ Dari hunting dan pentest, kami menemukan beberapa SaaS yang sering jadi titik ta
 
 ![](output-3-scaled.png)
 
-Semua platform di atas mendukung **custom domain**, dan hampir semua punya kasus domain orphaned. Itu artinya, supply chain risiko bukan hanya milik startup kecil bahkan bank, telco, hingga vendor enterprise bisa terdampak.
+Semua platform di atas mendukung **custom domain**, dan kami pernah menemukan kasus *orphaned domain* di platform-platform tersebut. Artinya, risiko ini bukan hanya milik startup kecil. Organisasi besar pun bisa terdampak.
 
 Selain publikasi temuan dan analisis, kami juga merilis public tool untuk membantu komunitas melakukan deteksi dini terhadap subdomain takeover di rantai SaaS. Salah satunya adalah **[Subdosec](https://github.com/tegal1337/subdosec)** — open source project dari Tegalsec yang berfokus pada otomasi hunting, fingerprinting CNAME, dan validasi misconfigurasi.
 
@@ -89,7 +89,7 @@ Dengan Subdosec, riset supply chain takeover tidak berhenti pada laporan kasus s
 Saya tuliskan salah satu contoh temuan hasil research saya mengenai Misconfigured TXT Record Verification pada fitur Custom Domain.
 
 **Summary**  
-Sebuah mis konfigurasi pada fitur custom domain dari salah satu platform SaaS memungkinkan pihak tidak berwenang mengklaim subdomain atau domain yang diarahkan ke `ext.vendor.com / ext.na.vendor.com`. Celah ini muncul karena mekanisme verifikasi TXT record tidak diterapkan secara ketat. Sistem tetap menerima konfigurasi domain selama CNAME benar, meskipun TXT record gagal diverifikasi. Akibatnya, ownership verification bisa dilewati.
+Sebuah miskonfigurasi pada fitur custom domain dari salah satu platform SaaS memungkinkan pihak tidak berwenang mengklaim subdomain atau domain yang diarahkan ke `ext.vendor.com / ext.na.vendor.com`. Celah ini muncul karena mekanisme verifikasi TXT record tidak diterapkan secara ketat. Sistem tetap menerima konfigurasi domain selama CNAME benar, meskipun TXT record gagal diverifikasi. Akibatnya, ownership verification bisa dilewati.
 
 ![](Screenshot-2025-10-01-211446.png)
 
@@ -102,7 +102,7 @@ Namun hasil uji menunjukkan hanya CNAME yang divalidasi, sementara TXT record lo
 
 ![](Screenshot-2025-10-01-211748.png)
 
-Catatan etika: PoC ini hanya menunjukkan klaim domain & redirect ke halaman test yang dikontrol peneliti
+*Catatan etika: PoC ini hanya menunjukkan klaim domain dan redirect ke halaman uji yang dikontrol peneliti.*
 
 Selama ini banyak yang mengira subdomain takeover hanya terjadi jika sebuah subdomain menggunakan CNAME tanpa validasi tambahan. Namun, dari temuan nyata saat pengujian, terbukti bahwa meskipun sudah ada mekanisme TXT verification, takeover masih bisa dilakukan karena adanya *misconfiguration* di sistem verifikasi.
 
@@ -115,8 +115,8 @@ Bagi organisasi besar, mitigasinya tidak sekadar hapus CNAME. Ada beberapa lapis
 
 1. DNS Hygiene & Asset Inventory
 
-   Audit berkala DNS records.  
-   Gunakan tooling (SubT, amass, subfinder) untuk check orphaned domains.
+   Audit DNS record secara berkala.  
+   Gunakan tool seperti subfinder, amass, dan Subdosec untuk mencari orphaned domain.
 2. Vendor Contract & Security Clause
 
    Tambahkan klausul *custom domain deprovisioning* dalam kontrak SaaS.  
@@ -127,11 +127,12 @@ Bagi organisasi besar, mitigasinya tidak sekadar hapus CNAME. Ada beberapa lapis
    Alert jika ada domain yang resolve ke SaaS tapi tidak terclaim.
 4. Defense-in-Depth
 
-   Content-Security-Policy (CSP) -&gt; mencegah domain takeover jadi pivot XSS.  
-   Monitoring logs -&gt; alert jika traffic tiba-tiba mengarah ke “retired” subdomain.
+   Content-Security-Policy (CSP) yang ketat -&gt; jangan izinkan semua subdomain (`*.example.com`) sebagai sumber script, agar subdomain yang diambil alih tidak bisa dipakai menyuntikkan JS ke aplikasi utama.  
+   Batasi scope cookie -&gt; jangan set cookie sesi untuk seluruh `.example.com` jika tidak perlu.  
+   Monitoring logs -&gt; alert jika traffic tiba-tiba mengarah ke subdomain yang sudah “pensiun”.
 
 ### Penutup – Dari Bug Hunter ke Defender
 
-Kalau artikel pertama kita fokus ke **“**how-to exploit**”**, artikel ini menekankan “why it matters at scale”**.** Supply chain risk dari subdomain takeover bukan sekadar bug satu domain, tapi bisa jadi systemic risk: reputasi hancur, compliance breach, user data bocor, hingga entry point ke serangan APT.
+Kalau artikel pertama fokus ke **“how to exploit”**, artikel ini menekankan **“why it matters at scale”**. Supply chain risk dari subdomain takeover bukan sekadar bug satu domain, tapi bisa jadi systemic risk: reputasi hancur, compliance breach, user data bocor, hingga entry point ke serangan APT.
 
 Sebagai researcher, tanggung jawab kita bukan hanya melaporkan, tapi juga menyuarakan ke vendor SaaS & enterprise untuk memperbaiki *lifecycle management* domain mereka.

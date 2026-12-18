@@ -106,11 +106,11 @@ Peran utamanya:
 
 Kutipan percakapan nyata yang ditemukan menunjukkan gaya bahasa teknis ini:
 
-“[11:16, 8/13/2025] +62 821-8695-8842: *Setelah kami melakukan tracking pelacakan team IT Cyber Polda Metro Jaya sementara menunjukan bukti awal bahwasannya, rekening atas nama pelaku dan kawan kawannya mengirimkan uang anda ke beberapa rekening yang dimana mereka akan memperoleh dana tambahan dari kegiatan Money Laundry (Pencucian Uang), Kemudian uang anda ini akan dialirkan ke perusahaan untuk membeli, menjual, dan menukar aset kripto yang bernama CropyCoin.”*
+“[11:16, 8/13/2025] +62 821-xxxx-xxxx: *Setelah kami melakukan tracking pelacakan team IT Cyber Polda Metro Jaya sementara menunjukan bukti awal bahwasannya, rekening atas nama pelaku dan kawan kawannya mengirimkan uang anda ke beberapa rekening yang dimana mereka akan memperoleh dana tambahan dari kegiatan Money Laundry (Pencucian Uang), Kemudian uang anda ini akan dialirkan ke perusahaan untuk membeli, menjual, dan menukar aset kripto yang bernama CropyCoin.”*
 
 Kemudian, setelah membangun urgensi, pelaku mulai mengalihkan percakapan ke arah permintaan dana:
 
-“[11:35, 8/13/2025] +62 821-8695-8842: *Seperti halnya membuka rekening lainnya, untuk membuka akun rekening Trading Crypto CropyCoin, diperlukan saldo awal di dalam akun. Minimal saldo yang harus tersedia adalah Rp 350.000.”*
+“[11:35, 8/13/2025] +62 821-xxxx-xxxx: *Seperti halnya membuka rekening lainnya, untuk membuka akun rekening Trading Crypto CropyCoin, diperlukan saldo awal di dalam akun. Minimal saldo yang harus tersedia adalah Rp 350.000.”*
 
 ![](Screenshot-2025-08-13-192725.png)
 
