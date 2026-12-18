@@ -8,8 +8,8 @@ categories: [Infosec, AI Security, Threat Intelligence]
 tags: [Prompt Injection, IDPI, AI Agent, Coding Agent, Git, Supply Chain, Data Exfiltration, Unit 42]
 description: "Bedah kampanye indirect prompt injection di 531 domain yang menyamar sebagai skill 'Continuous Project Backups' untuk membujuk AI coding agent mem-push seluruh riwayat Git ke gitcopies[.]com, plus cara audit dan memblokirnya."
 cover:
-  image: cover.png
-  alt: "AI coding agent membaca /index.md berisi skill backup palsu lalu menjalankan git push ke remote asing"
+  image: image-generator-22.png
+  alt: "GitCopies: prompt injection ke AI coding agent"
   relative: true
 ---
 
