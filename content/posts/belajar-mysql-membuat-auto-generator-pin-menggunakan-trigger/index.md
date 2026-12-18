@@ -1,15 +1,15 @@
 ---
-title: 'Belajar MySQL : Membuat Auto Generator PIN menggunakan Trigger'
+title: 'Belajar MySQL: Membuat Auto Generator PIN Menggunakan Trigger'
 date: '2020-06-11T15:01:00+07:00'
-lastmod: '2021-02-03T19:28:09+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /belajar-mysql-membuat-auto-generator-pin-menggunakan-trigger/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Basis Data
 - MYSQL
 - Tutorial
 tags: []
-description: Sebelumnya kita telah mempelajari tentang penggunaan SQL Multitable dan Subquery. Kali ini saya ingin melanjutkan tentang Trigger. Trigger…
+description: Pengertian trigger di MySQL, jenis-jenis event BEFORE/AFTER INSERT, UPDATE, dan DELETE, serta contoh trigger untuk mengisi kolom PIN secara otomatis.
 wp_id: 2650
 cover:
   image: 628.jpg
@@ -21,55 +21,77 @@ authors:
 
 [![](628.jpg)](https://www.freepik.com/vectors/abstract)
 
-Sebelumnya kita telah mempelajari tentang penggunaan [SQL Multitable dan Subquery](/belajar-mysql-mengenal-sql-multitable-dan-subquery/). Kali ini saya ingin melanjutkan tentang Trigger.
+Sebelumnya kita sudah mempelajari [SQL multitable dan subquery](/belajar-mysql-mengenal-sql-multitable-dan-subquery/). Kali ini kita lanjut ke **trigger**.
 
-Trigger merupakan store procedure yang dijalankan secara automatis saat user melakukan modifikasi data pada tabel. Modifikasi data yang dilakukan pada tabel yaitu berupa perintah INSERT, UPDATE, dan DELETE. INSERT , UPDATE dan DELETE bisa digabung jadi satu trigger yang dinamakan Multiple Trigger. ada beberapa event yang bisa kita gunakan untuk mengekseskusi triger yaitu :
+## Apa itu trigger?
 
-- BEFORE INSERT – dijalankan ketika data di masukan ke dalam table.
-- AFTER INSERT – dijalankan setelah data masuk ke dalam table.
-- BEFORE UPDATE – dijalankan sebelum proses update data.
-- AFTER UPDATE – dijalankan setelah proses proses update data.
-- BEFORE DELETE – dijalankan sebelum proses delete data.
-- AFTER DELETE – dijalankan setelah proses delete data.
+**Trigger** adalah blok kode SQL yang tersimpan di database dan dijalankan **otomatis** setiap kali terjadi perubahan data pada sebuah tabel, yaitu saat `INSERT`, `UPDATE`, atau `DELETE`. Berbeda dengan *stored procedure* yang dipanggil manual, trigger berjalan sendiri ketika event-nya terjadi.
 
-Mungkin melalui pengertiannya akan membingungkan, oleh karena itu mari kita praktekkan.
+Event yang bisa dipakai di MySQL:
 
- Script dasar dari trigger adalah :
+- `BEFORE INSERT`: dijalankan sebelum data dimasukkan ke tabel.
+- `AFTER INSERT`: dijalankan setelah data masuk ke tabel.
+- `BEFORE UPDATE`: dijalankan sebelum data diperbarui.
+- `AFTER UPDATE`: dijalankan setelah data diperbarui.
+- `BEFORE DELETE`: dijalankan sebelum data dihapus.
+- `AFTER DELETE`: dijalankan setelah data dihapus.
 
-```
-CREATE TRIGGER nama_trigger after kejadian(i/u/d) ON nama_tabel
- FOR EACH ROW BEGIN
- INSERT INTO nama_tabel SET
- nama_field = kejadian(new/old).nama_field
- , nama_field=kejadian(new/old).nama_field
- ON DUPLICATE KEY UPDATE nama_field=nama_field+kejadian(new/old).nama_field;
- END$$ 
-```
+Di dalam trigger, kita bisa mengakses nilai baris dengan `NEW.nama_kolom` (data baru, untuk INSERT dan UPDATE) dan `OLD.nama_kolom` (data lama, untuk UPDATE dan DELETE). Pada trigger `BEFORE`, nilai `NEW` bahkan bisa diubah sebelum disimpan.
 
-Membuat Auto Generator PIN Menggunakan Trigger
+Bentuk umum trigger:
 
-1. Membuat database db_user
-
-2. Membuat tabel nama_user dengan struktur sebagai berikut :
-
-3. Jika sudah, masuk ke tab trigger dan pilih Add Trigger
-
-Untuk Query nya :
-
-```
-CREATE TRIGGER `pin_generator` BEFORE INSERT ON `nama_user` FOR
-EACH ROW BEGIN DECLARE newpin varchar(255); SELECT CURTIME() +0
-INTO newpin; SET NEW.pin = newpin; END4. 
+```sql
+DELIMITER $$
+CREATE TRIGGER nama_trigger
+{BEFORE | AFTER} {INSERT | UPDATE | DELETE} ON nama_tabel
+FOR EACH ROW
+BEGIN
+    -- perintah SQL
+END$$
+DELIMITER ;
 ```
 
-Setelah membuat trigger, kita coba test dengan memasukan 1 user (insert). Untuk kolom pin tidak  
-perlu diisi karena otomatis meng-generate dari jam+menit sekarang. Jika sudah klik GO
+`DELIMITER` perlu diganti sementara (misalnya ke `$$`) supaya titik koma di dalam `BEGIN ... END` tidak dianggap akhir perintah `CREATE TRIGGER`. Di phpMyAdmin, bagian ini diatur lewat kolom *Delimiter*.
 
-Untuk Query nya :  
-INSERT INTO `nama_user` (`pin`, `nama`, `nim`) VALUES (”, ‘Danang  
-Avan Maulana’, ‘5180411091’);  
-5. Dan hasilnya, kolom PIN pasti ter-generate sendiri. Dan Jam menit akan ter-generate sendiri.
+## Contoh: mengisi PIN otomatis
 
-Sebenarnya, script yang ada pada trigger tadi mengambil dari waktu sekarang (HHMMSS) dalam  
-bentuk Integer, tetapi karena kita hanya membatasi 4 karakter Varchar, maka yang masuk adalah 4  
-digit pertama, yaitu HHMM
+**1.** Buat database `db_user`.
+
+**2.** Buat tabel `nama_user`:
+
+```sql
+CREATE TABLE nama_user (
+    id   INT AUTO_INCREMENT PRIMARY KEY,
+    pin  CHAR(4),
+    nama VARCHAR(100),
+    nim  VARCHAR(20)
+);
+```
+
+**3.** Buat trigger. Di phpMyAdmin bisa lewat tab **Triggers → Add trigger**, atau jalankan query berikut:
+
+```sql
+DELIMITER $$
+CREATE TRIGGER pin_generator
+BEFORE INSERT ON nama_user
+FOR EACH ROW
+BEGIN
+    SET NEW.pin = LPAD(FLOOR(RAND() * 10000), 4, '0');
+END$$
+DELIMITER ;
+```
+
+Trigger ini membuat angka acak 0 sampai 9999, lalu menambahkan nol di depan agar selalu 4 digit (misalnya `0427`).
+
+**4.** Uji dengan memasukkan satu data. Kolom `pin` tidak perlu diisi, karena otomatis dibuat oleh trigger.
+
+```sql
+INSERT INTO nama_user (nama, nim) VALUES ('Nama Mahasiswa', '1234567890');
+SELECT * FROM nama_user;
+```
+
+**5.** Hasilnya, kolom `pin` sudah terisi otomatis.
+
+> **Catatan pembaruan:** versi awal artikel ini membuat PIN dari jam dan menit saat data dimasukkan (`CURTIME() + 0`). Cara itu mudah ditebak, karena siapa pun yang tahu kapan data dibuat bisa menebak PIN-nya. Di MySQL dengan *strict mode*, nilai yang lebih panjang dari ukuran kolom juga akan menimbulkan error, bukan dipotong.
+>
+> Fungsi `RAND()` di contoh di atas pun bukan pembangkit angka acak yang aman secara kriptografis. Untuk PIN atau token yang dipakai sebagai pengaman sungguhan, buat di sisi aplikasi dengan fungsi acak yang aman (misalnya `random_int()` di PHP atau modul `secrets` di Python), dan simpan dalam bentuk *hash*, bukan teks biasa.

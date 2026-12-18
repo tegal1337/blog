@@ -1,13 +1,13 @@
 ---
 title: 0l4bs | Cross-site scripting labs for web application security enthusiasts
 date: '2020-10-11T14:00:00+07:00'
-lastmod: '2021-10-12T05:33:24+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /0l4bs-cross-site-scripting-labs-for-web-application-security-enthusiasts/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - XSS
 tags: []
-description: XSS (Cross Site Scripting) adalah salah satu jenis serangan yang sangat umum terjadi di web-web manapun, bahkan sekelas…
+description: 0l4bs, lab latihan XSS buatan Tegal1337 berisi 20 tantangan dari level pemula sampai mahir, lengkap dengan cara instalasi lewat XAMPP atau Docker.
 wp_id: 2648
 cover:
   image: xl4bs-2B-25281-2529.png
@@ -17,15 +17,15 @@ authors:
 - dalpan
 ---
 
-XSS (Cross Site Scripting) adalah salah satu jenis serangan yang sangat umum terjadi di web-web manapun, bahkan sekelas Google, Yahoo, Facebook, Etc. jika kita lihat laporan bug didalamnya, kita akan menemukan banyak sekali laporan tentang XSS ini.
+XSS (Cross-Site Scripting) adalah salah satu kerentanan yang paling sering ditemukan di aplikasi web, bahkan di perusahaan besar seperti Google, Yahoo, dan Facebook. Coba lihat laporan bug bounty mereka, laporan XSS jumlahnya sangat banyak.
 
-Untuk kali ini saya ingin sharing kembali mengenai sebuah labs web security yang saya buat, labs ini saya beri nama “0l4bs | Cross-site scripting labs for web application security enthusiasts”
+Kali ini saya ingin berbagi lab keamanan web yang saya buat, bernama **0l4bs | Cross-site scripting labs for web application security enthusiasts**.
 
-Apa sih 0l4bs itu a?
+## Apa itu 0l4bs?
 
-0l4bs sendiri adalah source code yang sudah saya buat semedikian rupa dengan berbagai code yang vulnerable terhadap serangan XSS, dengan 0l4bs ini kalian diharapkan bisa lebih mudah belajar dan mempraktikan seolah-olah kalian sedang mencari celah XSS disuatu aplikasi.
+0l4bs adalah kumpulan kode yang sengaja dibuat rentan terhadap XSS. Dengan 0l4bs, kalian bisa belajar dan berlatih seolah-olah sedang mencari celah XSS di aplikasi sungguhan, tanpa melanggar hukum.
 
-Ada beberapa list challenge yang bisa kalian praktekan diantaranya :
+Daftar tantangannya:
 
 - Chall 1 | URL
 - Chall 2 | Form
@@ -48,33 +48,40 @@ Ada beberapa list challenge yang bisa kalian praktekan diantaranya :
 - Chall 19 | HTML Entities #3 (Input Value)
 - Chall 20 | HTML Entities #4 (Input Value + Capitalizes)
 
-Urutan chall tersebut saya buat sedemikian rupa dari mulai level begginer higga expert, berikut adalah gambaran dari chall tersebut :
+Urutan tantangan disusun dari level pemula hingga mahir. Berikut gambaran tampilannya:
 
 [![](screenshoot-xl4bs.png)](screenshoot-xl4bs.png)
 
 [![](screenshoot-xl4bs-2.png)](screenshoot-xl4bs-2.png)
 
-Untuk instalasinya pun cukup mudah, sama halnya kalian mengakses web lokal pada localhost menggunakan web server.
+## Instalasi
 
-- Jalankan web server kalian (XAMPP/LAMPP)
-- Download source codenya (https://github.com/tegal1337/0l4bs)
-- Pindahkan pada folder /htdocs
-- Untuk mengaksesnya cukup tuliskan localhost/xss-labs
+**Dengan XAMPP/LAMPP:**
 
-Atau alternative lain kalian juga bisa menjalankanya dengan Docker dengan perintah :
+1. Jalankan web server kalian (XAMPP/LAMPP).
+2. Unduh source code-nya dari <https://github.com/tegal1337/0l4bs>.
+3. Pindahkan ke folder `htdocs`.
+4. Buka `http://localhost/xss-labs` (sesuaikan dengan nama folder).
 
-```
+**Dengan Docker**, memakai image yang sudah jadi:
+
+```bash
 docker run --name web-ctf -d -it -p 80:80 hightechsec/xsslabs
 ```
 
-Atau untuk deploy manual nya sendiri bisa dengan melakukan beberapa perintah dibawah ini :
+Atau build sendiri dari source:
 
-```
+```bash
 git clone https://github.com/tegal1337/0l4bs
-docker build -t "xsslabs"
+cd 0l4bs
+docker build -t xsslabs .
 docker run --name web-ctf -d -it -p 80:80 xsslabs
 ```
 
-Demo site : [http://labs.tegalsec.org/xss-labs/](https://labs.tegalsec.org/xss-labs)
+Setelah container berjalan, buka `http://localhost/` di browser.
 
-Untuk kalian yang berhasil solved minimal 15chall bisa kirimkan ke email saya writeup atau proof of conceptnya ke van@tegalsec.org nanti akan ada sedikit gift untuk kalian 😀
+Karena lab ini memang sengaja rentan, jalankan hanya di komputer sendiri atau jaringan lokal, dan jangan membukanya ke internet.
+
+> **Catatan pembaruan:** demo online yang dulu tersedia di subdomain labs.tegalsec.org sudah tidak aktif. Gunakan instalasi lokal di atas.
+
+Kalau kalian berhasil menyelesaikan minimal 15 tantangan, silakan kirim write-up atau *proof of concept*-nya ke van@tegalsec.org.

@@ -1,14 +1,14 @@
 ---
 title: '[BUG BOUNTY] Email Spoofing | No Valid SPF Record'
 date: '2020-10-09T20:27:00+07:00'
-lastmod: '2021-02-03T19:28:08+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /bug-bounty-email-spoofing-no-valid-spf-record/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Bug Bounty
 - Tutorials
 tags: []
-description: Sekian lama tidak aktif ngeblog lagi, kali ini saya ingin sharing kembali mengenai salah satu celah yang saya…
+description: Write-up bug bounty email spoofing akibat domain tanpa SPF record yang valid, cara mengeceknya, dampaknya, dan cara memperbaikinya dengan SPF, DKIM, dan DMARC.
 wp_id: 2649
 cover:
   image: email-2Bspoofing-2Btegal1337.jpg
@@ -20,77 +20,85 @@ authors:
 
 [![](email-2Bspoofing-2Btegal1337.jpg)](email-2Bspoofing-2Btegal1337.jpg)
 
-Sekian lama tidak aktif ngeblog lagi, kali ini saya ingin sharing kembali mengenai salah satu celah yang saya temukan di salah satu website pembayaran elektronik lokal Indonesia.
+Setelah lama tidak menulis, kali ini saya ingin berbagi salah satu celah yang saya temukan di sebuah layanan pembayaran elektronik di Indonesia.
 
-**Vulnerability jenis apa yang saya temukan ?**
+## Celah apa yang saya temukan?
 
-Awal mulanya saya melakukan footprinting dan melakukan information gathering dengan keinginan mendapatkan sebuah keberentungan, alhasil saya hanya menemukan sebuah file i.php yang menampilkan konfigurasi PHP yang dipakai pada web tersebut. Jika dilaporkan pun hanya akan dianggap sebagai “Information Disclosure”. saya sempat berhenti sejenak sampai disini sampai ada teman saya yang memberikan sebuah link referensi mengenai email spoofing.
+Awalnya saya melakukan *footprinting* dan *information gathering*, berharap menemukan sesuatu yang menarik. Yang saya dapat hanyalah sebuah file `i.php` yang menampilkan konfigurasi PHP server tersebut (`phpinfo()`). Kalau dilaporkan, temuan seperti ini biasanya hanya dianggap *information disclosure* dengan dampak rendah. Saya sempat berhenti di situ, sampai seorang teman memberikan referensi tentang **email spoofing**.
 
-**Apa sih Email Spoofing itu ?**
+## Apa itu email spoofing?
 
-Email spoofing adalah pemalsuan pada bagian header email, sehingga email yang dikirim seolah-olah dikirimkan dari email yang valid. e-mail spoofing umumnya digunakan untuk aktivitas spamming, phishing atau fraud. Contoh email spoof biasanya dikirimkan dengan menyamarkan alamat email sebenarnya dengan alamat email instansi tertentu.
+**Email spoofing** adalah pemalsuan alamat pengirim pada header email, sehingga email terlihat seolah-olah dikirim dari alamat yang sah. Teknik ini umumnya dipakai untuk spam, phishing, atau penipuan, misalnya email yang seolah-olah dikirim oleh bank atau layanan pembayaran.
 
-**Kenapa Email Spoofing bisa terjadi ?**
+## Kenapa email spoofing bisa terjadi?
 
-Yang saya tau, email spoofing sendiri bisa terjadi karena adanya misconfiguration atau kesalahan saat mengatur sebuah SPF record.
+Protokol email (SMTP) pada dasarnya tidak memverifikasi siapa pengirimnya. Karena itu, domain perlu memasang mekanisme autentikasi email. Salah satunya **SPF (Sender Policy Framework)**.
 
-SPF atau Sender Policy Framework adalah sistem validasi email yg didisain untuk mencegah spam dengan cara mendeteksi spoofing, dengan mem-verifikasi alamat IP pengirim. Dengan SPF kita bisa tahu bahwa sebuah email terkirim dari sebuah alamat IP (email server) yang memang diijinkan untuk mengirim email tsb dari domain si sender.
+SPF adalah record DNS bertipe TXT yang berisi daftar server (alamat IP atau layanan) yang diizinkan mengirim email atas nama sebuah domain. Server penerima bisa mengecek apakah email yang diterima benar-benar dikirim dari server yang diizinkan.
 
-Dari sini saya tahu bagaimana saya harus melanjutkan, saya mencoba apakah disalah satu domain target saya ini memiliki missconfiguration SPF Record tadi.
+Dari sini saya tahu harus melanjutkan ke mana: mengecek apakah domain target punya SPF record yang valid.
 
-**Proof of Concept :**
+## Proof of concept
 
-1. Buka https://www.kitterman.com/spf/validate.html untuk mengecek SPF valid tidaknya. Ciri SPF yang memiliki kerentanan kurang lebih seperti ini :
+1. Cek SPF domain lewat <https://www.kitterman.com/spf/validate.html> atau dengan perintah `dig TXT redacted.com`. Domain yang rentan akan menunjukkan hasil seperti ini:
 
-> SPF record lookup and validation for: redacted.com
->
-> Permanent SPF error: Void lookup limit of 2 exceeded
->
-> SPF records are published in DNS as TXT records.
->
-> The TXT records found for your domain are:
->
-> No valid SPF record found.
+   ```text
+   SPF record lookup and validation for: redacted.com
 
-2. Lakukan uji coba spamming menggunakan fake mailer, https://emkei.cz/?reCAPTCHAv2
+   SPF records are published in DNS as TXT records.
 
-3. Gunakan domain yang rentan tadi sebagai pengirim, contoh : superadmin@redacted.com
+   The TXT records found for your domain are:
 
-4. Jika email tadi masuk pada inbox, berarti domain tadi memang benar-benar memiliki celah email spoofing.
+   No valid SPF record found.
+   ```
 
-**Apa impact dari celah ini ?**
+2. Kirim email uji dengan layanan *fake mailer* seperti [emkei.cz](https://emkei.cz/), memakai alamat di domain target sebagai pengirim, misalnya `superadmin@redacted.com`.
 
-Sederhananya kita bisa saja memanfaatkan celah ini untuk memanipulasi email pengirim sebagai admin domain tersebut untuk mengirimkan email ke korban.
+3. Kirim **hanya ke alamat email milik sendiri**.
 
-**Terus bagaimana cara memperbaikinya ?**
+4. Jika email tersebut masuk ke kotak masuk (bukan ditolak atau masuk spam), domain itu terbukti bisa dipalsukan.
 
-Menambahkan SPF record disetiap domain yang rentan, saran gunakan operator “-all” daripada menggunakan operator “~all”.
+## Apa dampaknya?
 
-Pengertian ringkasnya seperti ini :
+Penyerang bisa mengirim email yang tampak berasal dari domain resmi perusahaan, misalnya dari alamat admin atau layanan pelanggan, ke pengguna mereka. Untuk layanan pembayaran, ini bisa dimanfaatkan untuk phishing yang sangat meyakinkan, seperti meminta OTP atau mengarahkan korban ke halaman login palsu.
 
-- +all (Pass) – Semua email diperbolehkan.
-- -all (Fail) – Bahwa kiriman email yang tidak sesuai verifikasi (MX Record, Alamat IP, dan sebagainya) akan otomatis ditolak.
-- ~all (SoftFail) – Ijinkan email walaupun gagal saat dicocokkan dengan parameternya dan nanti akan ditandai oleh sistem.
-- ?all (Neutral) – Tidak ada kebijakan yang digunakan.
+## Bagaimana cara memperbaikinya?
 
-Mungkin itu saja sedikit penjelasan mengenai writeup bug bounty saya yang berantakan dengan banyaknya kekurangan.
+1. **Tambahkan SPF record** di setiap domain, termasuk domain yang tidak dipakai untuk mengirim email. Contoh:
 
-Timeline report :
+   ```text
+   v=spf1 include:_spf.google.com -all
+   ```
 
-– 13/06/2020 – Vulnerability reported.
+   Untuk domain yang sama sekali tidak mengirim email: `v=spf1 -all`.
 
-– 14/06/2020 – The REDACTED team asked for my ID
+2. **Pilih mekanisme `all` yang tepat:**
 
-– 14/06/2020 – Triaged.
+   - `+all` (Pass): semua server boleh mengirim. Jangan dipakai, karena sama saja dengan tidak memakai SPF.
+   - `-all` (Fail): email dari server yang tidak terdaftar harus ditolak.
+   - `~all` (SoftFail): email dari server yang tidak terdaftar tetap diterima tapi ditandai mencurigakan.
+   - `?all` (Neutral): tidak ada kebijakan.
 
-– 08/09/2020 – Ask for update reports
+3. **Pasang DKIM dan DMARC.** SPF saja tidak cukup, karena SPF hanya memeriksa alamat pengirim di *envelope*, bukan alamat "From" yang terlihat oleh pengguna. **DMARC** yang memastikan alamat "From" sejalan dengan hasil SPF atau DKIM, dan menentukan apa yang harus dilakukan server penerima jika gagal. Contoh kebijakan yang ketat:
 
-– 11-09-2020 – Resolved. Vulnerability has been patched.
+   ```text
+   _dmarc.redacted.com  TXT  "v=DMARC1; p=reject; adkim=s; aspf=s"
+   ```
 
-– 23/09/2020 – Bounty rewarded.
+4. Perhatikan batas **10 DNS lookup** pada SPF. Terlalu banyak `include:` bisa membuat SPF error (*PermError*) dan dianggap tidak valid.
 
-Referensi :
+Itulah sedikit penjelasan dari write-up bug bounty saya.
 
-[How To use an SPF Record to Prevent Spoofing & Improve E-mail Reliability](https://www.digitalocean.com/community/tutorials/how-to-use-an-spf-record-to-prevent-spoofing-improve-e-mail-reliability)
+## Timeline laporan
 
-[Hackerone Report : #629087 No Valid SPF Records.](https://hackerone.com/reports/629087)
+- 13/06/2020: kerentanan dilaporkan.
+- 14/06/2020: tim REDACTED meminta identitas saya.
+- 14/06/2020: laporan di-*triage*.
+- 08/09/2020: saya menanyakan perkembangan laporan.
+- 11/09/2020: diperbaiki (*resolved*).
+- 23/09/2020: bounty diberikan.
+
+Referensi:
+
+- [How To Use an SPF Record to Prevent Spoofing & Improve E-mail Reliability](https://www.digitalocean.com/community/tutorials/how-to-use-an-spf-record-to-prevent-spoofing-improve-e-mail-reliability)
+- [HackerOne Report #629087: No Valid SPF Records](https://hackerone.com/reports/629087)
