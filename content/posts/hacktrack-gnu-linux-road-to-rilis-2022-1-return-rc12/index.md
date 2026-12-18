@@ -1,9 +1,9 @@
 ---
 title: Hack|Track GNU/Linux [ROAD TO RILIS 2022.1 Return] RC12
 date: '2022-12-15T19:41:37+07:00'
-lastmod: '2022-12-15T19:57:54+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /hacktrack-gnu-linux-road-to-rilis-2022-1-return-rc12/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Infosec
 - Linux
@@ -11,7 +11,7 @@ tags:
 - Distro Pentest
 - HackTrack
 - Linux
-description: 'Catatan rilis Hack|Track GNU/Linux 2022.1 RC12: distro pentest berbasis Debian (MATE) yang bisa dijalankan live dari USB.'
+description: 'Catatan rilis Hack|Track GNU/Linux 2022.1 RC12, distro pentest berbasis Debian (MATE) yang bisa dijalankan live dari USB.'
 wp_id: 4394
 cover:
   image: Hacktrack-Linux-Desktop.jpg
@@ -22,7 +22,7 @@ authors:
 ---
 
 **&lt;&lt;Hack|Track GNU/Linux “return of dreams come true”**  
-**Distro Linux Penetrasing Live System Burn to USB Flash Disk & Run.**  
+**Distro Linux untuk penetration testing, live system: burn ke USB flash disk lalu jalankan.**  
 **[ROAD TO RILIS 2022.1 Return]**
 
 Name : &lt;&lt;Hack|Track GNU/Linux  
@@ -35,13 +35,13 @@ SIZE : 2.1 GB
 
 #### RC VERSION
 
-RC adalah cdimage yang berupa berkas .iso yang dibuat weekly di upload dengan pembaharuan baru setiap akhir pekan. Akan ada Rilis Final yang disebut RF (Release Fixed).
+RC (*Release Candidate*) adalah berkas `.iso` yang dibuat dan diunggah setiap pekan dengan pembaruan terbaru. Nantinya akan ada rilis final yang kami sebut RF (*Release Fixed*).
 
-Membangun distro itu memerlukan pengetesan dari berbagai perangkat keras. Dibutuhkan seorang tester dalam pembangunan distro ini agar lebih baik. jadi kami dari pihak TEAM HTGL merilis RC ini agar teman-teman yang lain bersama-sama dalam mengembangakan Distro ini.
+Membangun distro perlu pengujian di berbagai perangkat keras, jadi kami butuh banyak tester. Karena itu tim HTGL merilis RC ini agar teman-teman bisa ikut menguji dan mengembangkan distro ini bersama-sama.
 
 #### BUGS
 
-Jika ada bugs mohon dilaporkan ke [team@hacktracklinux.org](mailto:team@hacktracklinux.org)
+Jika menemukan bug, mohon laporkan ke [team@hacktracklinux.org](mailto:team@hacktracklinux.org)
 
 #### Latest Version of RC : RC12 Size 2.1 GB arch amd64
 
@@ -84,7 +84,7 @@ CATEGORY MENU FOR TEST :
 
 ##### \* Bugs
 
-Knowing Bugs CAJA Force Closed Unstable #BUG#CAJA#01 ‘It is known that this bug is disputed because the caja mode root sessions is limited by mate-sessions’
+*Known bug*: Caja kadang *force close* atau tidak stabil (#BUG#CAJA#01). Bug ini terjadi karena sesi root Caja dibatasi oleh mate-session.
 
 ##### Link Download
 
@@ -94,19 +94,12 @@ aHR0cHM6Ly9jZGltYWdlLmhhY2t0cmFja2xpbnV4Lm9yZy9SQy8=
 
 ##### Catatan
 
-Download yang versi terbaru yang ada di directory ‘RC’. Semakin tingi nilai number version artinya terbarukan versi RC, Semisal RC01 dan RC02 mana yang harus di download ? Pilih versi terbarunya RC02 karena RC02 perbaikan dari RC01. dan seterusnya …  
-RC01  
-RC02  
-….  
-….  
-RC.. —- 2 Digit paling tinggi  
-versi yang terbaru saat ini.
+Unduh versi terbaru di direktori `RC`. Semakin tinggi nomornya, semakin baru versinya. Misalnya ada RC01 dan RC02, pilih RC02 karena RC02 adalah perbaikan dari RC01, dan seterusnya.
 
-DISCLAIMER !  
-BUKAN RILIS YA INI RILIS CANDIDATE YANG BELUM SELESAI SAMPAI RILIS FIXED
+**Disclaimer:** ini belum rilis final, melainkan *release candidate* yang masih dikembangkan sampai rilis fixed.
 
 AYO ROAD TO RETURN ! Get Ready !  
 “return of dreams come true”
 
 Special TX Developer  
-– dindinG41TR3 – LoliC0d3 – Afrzlfa – gagaltotal –
+– dindinG41TR3 – LoliC0d3 – Afrzlfa – gagaltotal –

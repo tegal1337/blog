@@ -1,9 +1,9 @@
 ---
 title: '[BUG BOUNTY] Unrestricted File Upload Vulnerability'
 date: '2022-09-21T12:51:09+07:00'
-lastmod: '2022-09-21T13:02:55+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /bug-bounty-unrestricted-file-upload/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Bug Bounty
 - Infosec
@@ -14,7 +14,7 @@ tags:
 - Infosec
 - OWASP Top 10
 - Unrestricted File Upload
-description: Unrestricted File Upload – Karena pada zaman sekarang kerentanan bukan hanya sekedar SQL Injection, XSS, dan lain-lain apalagi…
+description: 'Berbagai serangan lewat fitur file upload yang saya temukan saat pentest dan bug hunting: RCE, XSS lewat SVG, nama file dan PDF, SSRF, hingga server-side injection.'
 wp_id: 4295
 cover:
   image: Unrestricted-File-Upload-Tegalsec.png
@@ -24,34 +24,34 @@ authors:
 - dalpan
 ---
 
-**Unrestricted File Upload** – Karena pada zaman sekarang kerentanan bukan hanya sekedar SQL Injection, XSS, dan lain-lain apalagi kebanyakan orang berfikir bahwa: dengan Firewall saja sudah aman, tentunya harus diperiksa sedetail mungkin salah satunya dengan cara memperhatikan pada fitur File Upload ini.
+Kerentanan web tidak hanya SQL injection atau XSS, dan memasang firewall saja tidak otomatis membuat aplikasi aman. Setiap fitur perlu diperiksa sedetail mungkin, salah satunya fitur **file upload**.
 
 #### Pengertian Unrestricted File Upload
 
-*Unrestricted File Upload* merupakan jenis vulnerability yang terjadi di aplikasi website disaat jenis file yang diunggah oleh user tidak *diperiksa**,* *difilter**,* *atau* *dibersihkan* dengan benar oleh sistem. Sebagai seorang penetration tester, saya pribadi termasuk yang paling suka akan menguji jenis kerentanan dari fitur File Upload. Walau hasil akhir untuk mengunggah sebuah backdoor tidak bisa diperoleh, namun dari berbagai case yang saya temui, hampir semua ekstensi file bisa dimanfaatkan untuk melakukan serangan pada fitur ini seperti .svg .gif .pdf dan berbagai macam ekstensi bypass yang lain yang memiliki tingkat resiko berbeda.
+*Unrestricted file upload* adalah kerentanan yang terjadi ketika file yang diunggah pengguna tidak diperiksa, difilter, atau dibersihkan dengan benar oleh sistem. Sebagai penetration tester, fitur upload termasuk yang paling saya sukai untuk diuji. Meskipun upload backdoor tidak selalu berhasil, dari berbagai kasus yang saya temui, banyak jenis file seperti `.svg`, `.gif`, dan `.pdf` tetap bisa dimanfaatkan untuk serangan lain dengan tingkat risiko yang berbeda-beda.
 
 ![](file-upload-mindmap.png-ce1291.webp)
 
-Source : File Upload Attacks [blog.yeswehack.com]
+*Sumber: File Upload Attacks, blog.yeswehack.com*
 
-Dari sekian banyak resiko yang dapat ditimbulkan karena jenis kerentanan ini, saya tidak akan menjelaskan semuanya secara detail. Saya hanya akan menuliskan berbagai jenis resiko dan eksploitasi yang saya temukan secara langsung dari kegiatan penetration testing dan bug hunting yang saya lakukan selama ini sebagai case nyata dan lebih realistis. Mindmap di bawah ini memberikan gambaran tentang berbagai serangan yang mungkin terjadi saat aplikasi mengimplementasikan fungsi fitur File Upload.
+Mindmap di atas menggambarkan berbagai serangan yang mungkin terjadi pada fitur file upload. Saya tidak akan membahas semuanya, hanya risiko dan eksploitasi yang pernah saya temukan langsung saat penetration testing dan bug hunting.
 
 #### Remote Code Execution
 
-Resiko yang paling sering menjadi target serangan ini yang pertama adalah Remote Code Execution, ada banyak sekali cara untuk mengeksplotasi jenis kerentanan ini, salah satu yang paling umum adalah mengunggah sebuah shell backdoor dengan berbagai ekstensi. Step pada umumnya seperti berikut :
+Risiko paling serius dari fitur upload adalah *remote code execution* (RCE). Cara yang paling umum adalah mengunggah web shell. Langkah umumnya:
 
-- Buat shell PHP (bisa menggunakan shell yang saya buat <https://github.com/tegal1337/Shelly>
-- Upload shell tersebut pada target
-- navigasikan ke jalur shell, misalnya, https://target.com/files/shell.php untuk melihat apakah itu dapat diakses.
-- Jika shell dapat diakses, coba eksekusi shell misalnya, https://target.com/files/shell.php?cmd=whoami
+- Siapkan file PHP sederhana untuk pembuktian, misalnya yang hanya menjalankan `whoami` atau mencetak `phpinfo()`.
+- Unggah file tersebut ke target.
+- Buka lokasi file yang terunggah, misalnya `https://target.com/files/shell.php`, untuk memastikan file bisa diakses.
+- Jika bisa diakses dan dieksekusi, misalnya `https://target.com/files/shell.php?cmd=whoami`, RCE terbukti. Untuk bug bounty, berhenti di sini dan segera hapus file uji Anda.
 
-Note : lakukan berbagai teknik bypass seperti mengubah ekstensi file, tampering, dan yang lainya ketika .php tidak berhasil diunggah. Untuk selengkapnya tentang teknik bypass bisa kalian baca disini [How to Bypass File Upload Restrictions on Web Apps to Get a Shell « Null Byte :: WonderHowTo](https://null-byte.wonderhowto.com/how-to/bypass-file-upload-restrictions-web-apps-get-shell-0323454/#:~:text=How%20To%20Bypass%20File%20Upload%20Restrictions%20on%20Web,...%204%20Method%204%3A%20Other%20Bypass%20Techniques%20)
+Jika `.php` ditolak, coba berbagai teknik bypass seperti ekstensi alternatif (`.phtml`, `.php5`), mengubah `Content-Type`, atau *magic bytes*. Selengkapnya bisa dibaca di [How to Bypass File Upload Restrictions on Web Apps to Get a Shell « Null Byte :: WonderHowTo](https://null-byte.wonderhowto.com/how-to/bypass-file-upload-restrictions-web-apps-get-shell-0323454/#:~:text=How%20To%20Bypass%20File%20Upload%20Restrictions%20on%20Web,...%204%20Method%204%3A%20Other%20Bypass%20Techniques%20)
 
 #### Cross Site Scripting (XSS)
 
-Saat melakukan pengujian pada fungsionalitas File Upload, ada beberapa cara untuk menjalankan skenario serangan XSS ini. XSS dapat dilakukan dengan mengunggah file berbahaya seperti file SVG, Gif, PDF, bahkan sekedar mengubah nama file menjadi Payload XSS. Untung contoh live nya kalian bisa kunjungi lab : <https://labs.tegalsec.org/xss-labs/chall/8.php>
+Ada beberapa cara memicu XSS lewat fitur upload: mengunggah file SVG, HTML, atau PDF berbahaya, atau sekadar menjadikan nama file sebagai payload XSS.
 
-**XSS via SVG File** : Jika aplikasi memungkinkan mengupload file yang berekstensi SVG (yang juga merupakan tipe gambar), file dengan konten berikut dapat digunakan untuk mentriger XSS :
+**XSS lewat file SVG.** SVG adalah format gambar berbasis XML yang bisa memuat JavaScript. Jika aplikasi menerima SVG dan menyajikannya dari domain yang sama, file berikut bisa memicu XSS saat dibuka:
 
 ```
 <?xml version="1.0" standalone="no"?>
@@ -60,16 +60,16 @@ Saat melakukan pengujian pada fungsionalitas File Upload, ada beberapa cara untu
 <svg version="1.1" baseProfile="full" xmlns="http://www.w3.org/2000/svg">
    <polygon id="triangle" points="0,0 0,50 50,0" fill="#009900" stroke="#004400"/>
    <script type="text/javascript">
-      alert('Stored XSS By TegalSec\n'+document.domain+'\n'+document.domain);
+      alert('Stored XSS by TegalSec\n' + document.domain);
    </script>
 </svg>
 ```
 
-**XSS via File Name** : Mirip seperi SSRF, serangan XSS dapat dilakukan dengan mengunggah file yang bernama “XSS Payload”. Ketika aplikasi akan merender nama file ini, jika ada kekurangan validasi/sanitasi input, payload akan diproses dan XSS akan terjadi.
+**XSS lewat nama file.** Payload XSS bisa disisipkan sebagai nama file. Ketika aplikasi menampilkan nama file itu tanpa *escaping* yang benar, payload ikut dieksekusi.
 
 ![](xssfile-4e7650.png)
 
-Ataupun ketika ingin mengunggah sebuah file, capture request tersebut sebelum file berhasil diunggah seperti ini :
+Bisa juga dengan meng-*intercept* request upload lalu mengubah nama filenya:
 
 ```
 Original Request
@@ -83,15 +83,15 @@ other headers
 
 **Baca Juga :**
 
-- [[BUG BOUNTY] Gitlab CE/EE Remote Code Excecution](/bug-bounty-gitlab-ce-ee-remote-code-excecution/)
+- [[BUG BOUNTY] GitLab CE/EE Remote Code Execution](/bug-bounty-gitlab-ce-ee-remote-code-excecution/)
 - [[BUG BOUNTY] Security Misconfiguration to Sensitive Data Exposure](/bug-bounty-miss-configuration-to-sensitive-data-exposure/)
 - [[BUG BOUNTY] XSS File Upload Vulnerability](/bug-bounty-xss-file-upload-vulnerability/)
 
-Jika aplikasi rentan dengan serangan ini, maka xss akan ter-eksekusi, sebagai contoh saya lampirkan sebuah video realcase yang saya buat mengenai XSS file upload via nama file ini
+Jika aplikasinya rentan, XSS akan tereksekusi. Berikut video kasus nyata XSS lewat nama file yang pernah saya temukan:
 
 <iframe allowfullscreen="allowfullscreen" frameborder="0" height="400" loading="lazy" src="https://www.youtube.com/embed/JrJBqcvdPig" title="Stored XSS at Web Converter [Bug Bounty]" width="711"></iframe>
 
-**XSS via PDF File** : Kadang ada beberapa aplikasi yang mengizinkan kita untuk mengunggah file dengan ekstensi PDF seperti fitur KYC, Lamaran Kerja, dan yang lainya. Banyak yang tidak tahu bahwa file PDF bisa kita manfaatkan untuk melakukan serangan XSS ini bahkan ada beberapa case bisa dilakukan SSRF.
+**XSS lewat file PDF.** Banyak aplikasi menerima PDF, misalnya untuk KYC atau lamaran kerja. File PDF bisa memuat JavaScript yang dijalankan oleh *PDF viewer* tertentu, misalnya PDF.js versi lama ([CVE-2024-4367](https://nvd.nist.gov/vuln/detail/CVE-2024-4367)). Jika PDF itu diproses di sisi server, misalnya dirender oleh *headless browser*, dalam beberapa kasus bisa berujung SSRF. Potongan struktur payload-nya kira-kira seperti ini:
 
 ```
 /%PDF-1.4
@@ -106,13 +106,13 @@ Jika aplikasi rentan dengan serangan ini, maka xss akan ter-eksekusi, sebagai co
 
 ![](export-3.png)
 
-Full payload kalian bisa download disini <https://drive.google.com/file/d/1hl-LBAIAZmKVV3YM60JWSEVCA47K3DEZ/view?usp=sharing>
+Contoh file payload lengkapnya bisa diunduh di <https://drive.google.com/file/d/1hl-LBAIAZmKVV3YM60JWSEVCA47K3DEZ/view?usp=sharing>
 
 #### **Server Side Request Forgery (SSRF)**
 
-Pada dasarnya *Server-Side Request Forgery (SSRF) adalah* sebuah celah dimana Server yang rentan terhadap SSRF dapat dimanfaatkan untuk melakukan Request. Fitur File Upload yang memungkinkan penggunaan file seperti file HTML atau SVG, atau memungkinkan mengunggah file melalui URL dapat menyebabkan serangan SSRF.
+*Server-side request forgery* (SSRF) adalah celah yang membuat server mengirim request ke alamat pilihan penyerang, termasuk alamat internal yang tidak bisa diakses dari luar. Fitur upload yang memproses file HTML atau SVG di sisi server (misalnya untuk membuat *thumbnail* atau PDF), atau yang menerima upload dari URL, bisa membuka celah SSRF.
 
-**AWS Metadata SSRF via HTML File Upload :**
+**SSRF ke metadata AWS lewat upload file HTML:**
 
 ```
 Malicious Code
@@ -122,15 +122,15 @@ Malicious Code
 </body>
 ```
 
-Simpan dan upload file.html yang berisi payload iframe seperti diatas, ketika aplikasi target itu rentan maka metadata AWS itu akan muncul pada iframe.
+Simpan payload di atas sebagai `file.html` lalu unggah. Jika server merender file itu (misalnya saat mengubahnya menjadi gambar atau PDF) dan servernya berjalan di AWS, isi endpoint metadata akan muncul di hasil render. Instance yang memakai IMDSv2 tidak rentan dengan cara ini karena endpoint-nya mewajibkan token.
 
-SSRF Payload : <https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Server%20Side%20Request%20Forgery>
+Kumpulan payload SSRF: <https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Server%20Side%20Request%20Forgery>
 
 #### Server Side Injection
 
-Dan yang terakhir adalah Server Side Injection. Ada beberapa aplikasi yang memungkinkan untuk menguji serangan Server-Side Injection seperti SQL Injection, Command Injection, atau lainnya menggunakan fitur File Upload.
+Terakhir, fitur upload juga bisa dipakai untuk menguji *server-side injection* seperti SQL injection dan command injection.
 
-Seperti XSS via File Name, Saat aplikasi menangani file yang diunggah secara tidak aman, menyimpan, atau memprosesnya di sisi server, nama file yang berisi beberapa muatan dapat dieksekusi dan mengakibatkan kerentanan injeksi sisi server. Untuk memeriksa masalah ini, kalian dapat melihat case berikut :
+Sama seperti XSS lewat nama file, jika server menyimpan atau memproses nama file tanpa sanitasi, misalnya memasukkannya ke query SQL atau perintah shell, payload di nama file bisa ikut dieksekusi. Contohnya:
 
 ```
 Original Request
@@ -142,7 +142,7 @@ other headers
 ....someparam=somecontent&filename=test.png&content={file_content}
 ```
 
-Memodifikasi request parameter filename pada $test.png$ menjadi kode SQL Injection dan Command Injection
+Ubah nilai parameter `filename` dari `test.png` menjadi payload SQL injection atau command injection:
 
 ```
 Modified Request - SQL Injection
@@ -170,9 +170,9 @@ other headers
 - File Upload Traverser: <https://github.com/portswigger/file-upload-traverser>
 - Upload Scanner: <https://github.com/portswigger/upload-scanner>
 - Fuxploider: <https://github.com/almandin/fuxploider>
-- PHP Backdoor : <https://github.com/tegal1337/Shelly>
+- PHP Backdoor : <https://github.com/tegal1337/Shelly>
 
-#### References :
+#### Referensi
 
 - [Unrestricted File Upload | OWASP Foundation](https://owasp.org/www-community/vulnerabilities/Unrestricted_File_Upload)
 - [File uploads | Web Security Academy (portswigger.net)](https://portswigger.net/web-security/file-upload)

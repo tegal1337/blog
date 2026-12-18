@@ -1,9 +1,9 @@
 ---
-title: Pentingnya Membangun Kesadaran Keamanan Nasabah Bank
+title: 'Pentingnya Membangun Kesadaran Keamanan Nasabah Bank'
 date: '2022-09-06T04:18:28+07:00'
-lastmod: '2022-12-16T04:31:52+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /pentingnya-membangun-kesadaran-keamanan-nasabah-bank/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Infosec
 - Security Awareness
@@ -12,7 +12,7 @@ tags:
 - Databreach
 - Infosec
 - Security Awareness
-description: Pentingnya Membangun Kesadaran Keamanan Nasabah Bank, Lindungi Diri Dari Serangan Siber – Beberapa waktu ini sering terjadi kejahatan…
+description: 'Kenali modus kejahatan siber yang menyasar nasabah bank, yaitu phishing, malware, email spoofing, dan akun media sosial palsu, serta cara menghindarinya.'
 wp_id: 4227
 cover:
   image: Security-Awareness.png
@@ -22,55 +22,55 @@ authors:
 - dalpan
 ---
 
-**Pentingnya Membangun Kesadaran Keamanan Nasabah Bank, Lindungi Diri Dari Serangan Siber** – Beberapa waktu ini sering terjadi kejahatan siber seperti penipuan online dan kebocoran data (databreach) yang sedang sangat mengkhawatirkan. Tidak sedikit juga korban dari kasus ini, baik di kalangan atas, menengah, dan kalangan bawah ikut menjadi korbanya. Lantas apa yang harus kita lakukan agar dapat menghindari **serangan Siber.**
+Belakangan ini kejahatan siber seperti penipuan online dan kebocoran data (*data breach*) makin sering terjadi. Korbannya datang dari semua kalangan. Lantas, apa yang bisa kita lakukan agar terhindar dari **serangan siber**?
 
-Banyak upaya yang ditelah dilakukan oleh para pelaku perusahaan guna menanggulangi dan menghindari berbagai ancaman serangan siber salah satunya adalah **Penyuluhan** **Digital**, dengan program tersebut nantinya akan lebih terbantu dan tidak memerlukan kontak langsung dengan nasabah sehubungan dengan situasi Pandemi yang belum selesai. Sebagai contohnya pelaku **Penyuluh Digital** Bank BRI sudah sangat bekerja keras dalam memproteksi system yang mereka punya guna melindungi data para nasabahnya. Namun dengan itu semua tidaklah cukup, sebagai orang awam kadang kita langsung menilai bahwa terdapat kecacatan atau celah pada sebuah aplikasi atau teknologi yang digunakan pada suatu platform yang menjadi sumber kebocoran data atau serangan siber.
+Perusahaan, termasuk bank, sudah melakukan banyak upaya untuk menangkal serangan siber. Salah satunya **penyuluhan digital**, yaitu edukasi keamanan yang disampaikan ke nasabah lewat kanal online tanpa perlu tatap muka. Tapi itu saja tidak cukup. Sebagai orang awam, kita sering langsung menyimpulkan bahwa setiap kebocoran data atau pembobolan rekening pasti berasal dari celah di aplikasi atau sistem bank.
 
-Untuk membuat sesuatu yang aman dibutuhkan orang yang mengerti aspek-aspek keamanan atau *Security Guide* pada saat proses development dan juga dibutuhan *Process* agar tercipta suatu best practices pada saat manajemen dan implementasi suatu teknologi. Maka dari itu tidak semua kejahatan siber atau kebocoran data itu terjadi karena lemahnya system keamanan milik bank tersebut, melainkan karena kita sebagai nasabah lalai atau belum teredukasi akan banyaknya kejahatan siber diluar sana.
+Sistem yang aman memang butuh orang yang paham keamanan sejak tahap pengembangan, serta proses yang baik saat teknologi itu dikelola. Namun tidak semua kejahatan siber terjadi karena sistem bank yang lemah. Banyak kasus justru terjadi karena nasabah lengah atau belum teredukasi tentang modus kejahatan siber.
 
-Sebelum membahas lebih lanuut,  saya akan memberikan pengertian sedikit tentang **kejahatan siber,** agar kamu lebih tahu apa itu  **kejahatan siber**
+Sebelum lanjut, kita pahami dulu apa itu **kejahatan siber**.
 
 ## Apa Itu Kejahatan Siber
 
-Sebagai **Nasabah Bijak** tentutnya kita harus terlebih dahulu memahami itu Kejahatan Siber. Kejahatan tak hanya terjadi di dunia nyata, namun juga di dunia maya. Kejahatan yang terjadi di dunia maya inilah yang disebut dengan kejahatan siber atau *cyber crime*. Sesuai dengan namanya, kejahatan yang terjadi di dunia maya ini menggunakan komputer dan akses internet sebagai sarana untuk merugikan pihak lain.
+Kejahatan tidak hanya terjadi di dunia nyata, tetapi juga di dunia maya. Kejahatan di dunia maya inilah yang disebut kejahatan siber atau *cybercrime*, yaitu kejahatan yang memakai komputer dan internet sebagai sarana untuk merugikan pihak lain.
 
-Seiring dengan meningkatnya kunjungan pengguna internet, jumlah kasus kejahatan di dunia maya ini pun semakin bertambah. Bentuk kejahatan pun beragam, misalnya seperti pencurian data pribadi, penipuan mengatasnamakan orang lain di media sosial, hingga pembobolan rekening. Sulitnya melacak kejahatan, salah satu upaya untuk menyelesaikan kejahatan ini.
+Seiring bertambahnya pengguna internet, kasus kejahatan siber pun ikut bertambah. Bentuknya beragam: pencurian data pribadi, penipuan yang mengatasnamakan orang lain di media sosial, hingga pembobolan rekening. Pelakunya juga sulit dilacak, sehingga pencegahan dari sisi pengguna menjadi sangat penting.
 
 ## Contoh Kejahatan Siber
 
-Beragamnya bentuk kejahatan yang berisiko terjadi dunia maya, diharapkan bisa membuat setiap pengguna internet selalu waspada. Selain bisa merugikan diri sendiri, penyalahgunaan data pribadi pengguna internet juga akan bisa merugikan orang lain. Untuk **peyuluhan digital** kita bisa mengambil pelajaran dari kasus yang sangat ramai diperbincangkan saat ini yaitu serentatan kasus databreach yang dilakukan oleh seorang hacker dengan kode nama “Bjorka” yang menurut saya pribadi sebagai penulis sosok Bjorka ini adalah hacker megalomaniak yang overclaim. Tapi dia berhasil manfaatin kondisi sosiologis sekarang, ketika masyarakat pesimis sama pemerintah (apalagi kominfo), kalang-kabut kenaikan BBM, ditambah tingkat literasi orang Indonesia yang gak bisa dikatakan baik.
+Beragamnya bentuk kejahatan siber seharusnya membuat setiap pengguna internet waspada. Penyalahgunaan data pribadi tidak hanya merugikan diri sendiri, tapi juga orang lain. Sebagai bahan pelajaran, kita bisa melihat rentetan kasus kebocoran data yang ramai dibicarakan saat tulisan ini dibuat, yang diklaim oleh hacker dengan nama samaran “Bjorka”. Menurut saya, banyak klaimnya berlebihan, tapi kasus ini berhasil menarik perhatian publik.
 
-Namun saya tidak akan membahas lebih lanjut tentang motif aksi dari Bjorka ini. Saya lebih tertarik bagaimana sih threat actor seperti Bjorka ini bisa melakukan pembobolan data sebesar ini diberbagai perusahaan dan instansi di indonesia, yang mana ini akan lebih relevan dengan judul dari tulisan ini ***“Pentingnya Membangun Kesadaran Keamanan Nasabah Bank”*** supaya kalian para pembaca lebih aware dan terhindar dari para pelaku threat actor seperti Bjorka.
+Saya tidak akan membahas motifnya. Yang lebih relevan dengan judul tulisan ini adalah teknik apa saja yang biasa dipakai *threat actor* untuk mencuri data dan uang nasabah, supaya kita lebih waspada.
 
-### 1. Phising dan Social Engineering
+### 1. Phishing dan social engineering
 
-Phising merupakan bentuk kejahatan di dunia maya yang bertujuan untuk mengelabui korbannya. Pengelabuan korban ini kemudian akan membuat pelaku kejahatan mencuri data penting korbannya, misalnya seperti nomor identitas diri, password akun atau rekening, PIN bank, serta informasi lain yang kemudian memunculkan kerugian bagi korbannya.
+Phishing adalah kejahatan siber yang menipu korban agar menyerahkan data penting, seperti nomor identitas, password akun, PIN, atau kode OTP. Data itu lalu dipakai pelaku untuk menguras rekening atau mengambil alih akun korban.
 
 ![](1.png)
 
-Skenario serangan phising dan social engineering oleh hacker untuk melakukan pencurian uang pada rekening nasabah Bank BRI
+*Skenario serangan phishing dan social engineering untuk mencuri uang dari rekening nasabah bank*
 
-Aksi phising ini biasa dilakukan oleh pelakunya melalui berbagai media, mulai dari email hingga media sosial. Sebagai contoh, pelaku mengirimkan email yang berisikan link palsu, yang mana pada saat korban masuk ke link tersebut dan menginputkan data mereka, data pribadi korban akan bisa dicuri dan disalahgunakan oleh pelaku kejahatan.
+Phishing bisa datang lewat email, SMS, WhatsApp, hingga media sosial. Misalnya, pelaku mengirim pesan berisi link ke website palsu yang mirip website bank. Begitu korban memasukkan data login atau OTP di sana, data itu langsung jatuh ke tangan pelaku.
 
 ### 2. Malware
 
-Definisi [malware](/apa-itu-malware-dan-bagaimana-sejarah-panjangnya/) berasal dari kombinasi dua kata: malicious (jahat) + software (perangkat lunak) = malware. Malware adalah perangkat lunak yang dirancang untuk merugikan kepentingan pemilik sistem atau perangkat. Beberapa jenis malware dapat mencari jalannya sendiri untuk menginfeksi perangkat, sementara yang lain harus dikirimkan ke perangkat. Serangan malware bervariasi dari segi keparahan, mulai melacak data yang relatif tidak berbahaya hingga menyandera perangkat Anda demi tebusan atau merusaknya tanpa alasan yang jelas.
+Istilah [malware](/apa-itu-malware-dan-bagaimana-sejarah-panjangnya/) berasal dari gabungan *malicious* (jahat) dan *software* (perangkat lunak). Malware adalah perangkat lunak yang dirancang untuk merugikan pemilik perangkat. Ada malware yang bisa menyebar sendiri, ada juga yang harus dipasang korban, misalnya lewat file APK palsu. Dampaknya beragam, dari sekadar memata-matai aktivitas, mencuri SMS dan OTP, sampai mengunci perangkat demi tebusan.
 
 ![](Malware.png)
 
-Skema serangan malware
+*Skema serangan malware*
 
-Akibat dari serangan ini nasabah bank bisa mengalami kerugian yang sangat siginifikan, seperti pada kasus [serangan malware](https://www.cnnindonesia.com/teknologi/20150414114713-185-46490/kerugian-akibat-malware-pencuri-uang-rp-130-miliar-sebulan) pernah terjadi pada tahun 2015 yang mengalami kerugian 130m hanya dalam kurun waktu satu bulan.
+Kerugian nasabah akibat malware bisa sangat besar. Contohnya bisa dibaca di [laporan CNN Indonesia tentang malware pencuri uang](https://www.cnnindonesia.com/teknologi/20150414114713-185-46490/kerugian-akibat-malware-pencuri-uang-rp-130-miliar-sebulan).
 
-### 3. Email Spoofing
+### 3. Email spoofing
 
-Email Spoofing adalah pemalsuan sebuah email, Email spoofing bisa dengan mudah dilakukan dengan server Simple Mail Transfer Protocol (SMTP) dan perangkat lunak pengiriman surat seperti Gmail, Outlook atau menggunakan website fake mailer sender. Setelah pesan dibuat, scammer dapat memalsukan informasi yang ditemukan di dalam header pesan seperti From, Reply-To, dan Return-Path. Setelah email dikirim, informasi yang sudah dipalsukan tersebut akan muncul di kotak surat penerima, dan akan terlihat seperti email asli yang dikirim oleh pengirim terpercaya
+*Email spoofing* adalah pemalsuan alamat pengirim email. Pelaku cukup memakai server SMTP sendiri atau layanan *fake mailer*, lalu mengisi header seperti `From`, `Reply-To`, dan `Return-Path` sesuka hati. Jika domain yang dipalsukan tidak dilindungi SPF, DKIM, dan DMARC dengan benar, email palsu itu bisa masuk ke kotak masuk korban dan terlihat seperti email resmi.
 
 ![](Tosca-Modern-Marketing-Steps-Mind-Map.png)
 
-Contoh serangan email spoofing pada sebuah bank
+*Contoh serangan email spoofing yang mengatasnamakan bank*
 
-Bug ini dapat dikatakan sebagai “Server Security Misconfiguration &gt; Mail Server Misconfiguration &gt; No Spoofing Protection on Email Domain” menurut Bugcrowd VRT yaitu terdapat pada SPF (Sender Policy Framework) records yang missing.
+Dalam Bugcrowd VRT, masalah ini masuk kategori “Server Security Misconfiguration > Mail Server Misconfiguration > No Spoofing Protection on Email Domain”, yaitu ketika record SPF atau DMARC domain tidak ada atau terlalu longgar.
 
 **Baca juga:**
 
@@ -78,20 +78,20 @@ Bug ini dapat dikatakan sebagai “Server Security Misconfiguration &gt; Mail Se
 - [Cara menghindari serangan social engineering](/cara-menghindari-serangan-social-engineering/)
 - [Cyber-Security-Awareness-by-Tegal1337.pptx (live.com)](https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2Fblog.tegalsec.org%2Fwp-content%2Fuploads%2F2021%2F10%2FCyber-Security-Awareness-by-Tegal1337.pptx&wdOrigin=BROWSELINK)
 
-Penyerang bisa memalsukan sebuah email untuk melakukan tindak kejahatan seperti phising, scamming dan yang lainya mengatas namakan sebuah bank yang berdampak pada reputasi perusahaan bahkan yang lebih serius seperi pembobolan rekening sehingga terjadi adanya pencurian uang para nasabah bank.
+Dengan email palsu atas nama bank, penyerang bisa melakukan phishing dan penipuan lain. Akibatnya bukan hanya reputasi bank yang rusak, tapi juga rekening nasabah yang terkuras.
 
-### 4.  Pemalsuan Akun Media Sosial
+### 4. Akun media sosial palsu
 
-Pemalsuan akun media sosial juga merupakan salah satu kejahatan dunia maya yang kerap kali terjadi. Akun media sosial yang seringkali dipalsukan tersebut adalah akun media para pesohor atau public figure, akun resmi milik perusahaan, bank dan yang lainya, karena golongan  tersebut akan mudah menarik banyak pengguna media sosial lainnya untuk menjadi pengikut dan nasabahnya.
+Pemalsuan akun media sosial juga sering terjadi. Yang biasa dipalsukan adalah akun public figure dan akun resmi perusahaan, termasuk bank, karena akun-akun itu mudah dipercaya banyak orang.
 
 ![](2.png)
 
-Contoh pengumuman palsu dari para pelaku yang mengataskanamakan bank BRI
+*Contoh pengumuman palsu dari pelaku yang mengatasnamakan bank*
 
-Akun media sosial palsu yang dibuat oleh pelaku tersebut akan bersikap layaknya akun asli yang ditirukanya. Nantinya, yang jadi sasaran adalah para nasabah BRI yang belum aware terhadap serangan  jenis ini, yang bisa saja dimintai uang untuk ditransfer, dimintai meng-click dan mengisikan formulir yang ada pada website phising pelaku yang meminta berbagai credential seperti username, email, password, nomor ponsel, hingga kode OTP milik nasabah bank BRI. 
+Akun palsu ini meniru akun asli semirip mungkin. Sasarannya nasabah yang belum waspada: mereka diminta mentransfer uang, atau diarahkan ke website phishing yang meminta username, email, password, nomor ponsel, hingga kode OTP. Ingat, bank tidak pernah meminta password, PIN, atau OTP lewat chat, telepon, maupun media sosial. Selalu cek akun resmi bank lewat website atau aplikasi resminya.
 
 ## Kesimpulan
 
-Kita sudah tahu bahwa kasus kebocoran data yang menimbulkan kasus pencurian dan pembobolan rekening nasabah bank BRI tidak selalu terjadi atas tidak adanya keamanan pada system milik mereka, melainkan karena kita sebagai pengguna internet yang lalai dan belum aware tentang banyaknya bahaya yang kita temui di internet.
+Pembobolan rekening nasabah tidak selalu terjadi karena sistem bank yang lemah. Sering kali penyebabnya adalah pengguna yang lengah dan belum menyadari banyaknya bahaya di internet.
 
-Hal diataslah yang menjadi contoh dari banyaknya methode ataupun cara bagi para threat actor dalam melakukan aksinya dengan tujuan untuk mencuri data seseorang. Hal ini jugalah yang menjadi faktor maraknya kebocoran data (databreach) akhir-akhir ini. Tentu dengan adanya tulisan ini semoga menjadi edukasi yang bermanfaat bagi kita para nasabah agar lebih aware dan berhati-hati akan kejahatan siber dan akhirnya menjadi **#NasabahBijak**
+Teknik di atas hanyalah sebagian dari cara *threat actor* mencuri data dan uang korban. Semoga tulisan ini bermanfaat sebagai edukasi agar kita semua lebih waspada terhadap kejahatan siber dan menjadi **#NasabahBijak**.
