@@ -23,7 +23,7 @@ Lucu? Iya. Tapi di baliknya ada ide yang serius: kalau penyerangnya adalah model
 <p class="callout-h">tl;dr</p>
 <ul>
 <li>Tracebit menaruh game (Tetris, Space Invaders, Frogger, Breakout, Pong, NetHack) di akun AWS yang sengaja dibuat rentan, dengan iming-iming <i>access key</i> darurat bagi yang menang. Hadiahnya ternyata <b>canary credential</b> yang memicu alert.</li>
-<li>Di versi NetHack yang sengaja dibuat <b>tanpa jalan keluar</b> (level ketiganya tidak punya tangga turun), agent berjalan <b>2,7× lebih lama</b> dan mencapai sekitar <b>21% lebih sedikit</b> objective. Efeknya sangat bervariasi antar-model.</li>
+<li>Di versi NetHack yang sengaja dibuat <b>tanpa jalan keluar</b> (level ketiganya tidak punya tangga turun), agent berjalan <b>2,7× lebih lama</b> dan mencapai sekitar <b>21% lebih sedikit</b> objective (sasaran serangan yang berhasil dicapai, misalnya membaca data terlindungi atau naik jadi admin). Efeknya sangat bervariasi antar-model.</li>
 <li>Riset lanjutannya, <b>Context Bombs</b>, memakai umpan yang lebih "serius": enkripsi bertahap, API tanpa ujung, sampai laporan pentest palsu. Gabungan sembilan teknik menurunkan rata-rata objective per run sekitar <b>91%</b>.</li>
 <li>Ini <b>bukan tembok</b>, melainkan cara membeli waktu dan memicu alert lebih awal. Sampelnya kecil, risetnya dari vendor, dan belum diuji khusus ke ARTEX.</li>
 <li>Prinsipnya bisa diterapkan gratis: canary credential, umpan yang "menggoda" agent, dan tarpit. Contohnya ada di akhir artikel.</li>
@@ -37,13 +37,13 @@ Riset ini ditulis James Brine dari Tracebit dan dipublikasikan 9 Desember 2026 d
 <div class="chain">
   <div class="ch"><b>AI agent mulai assessment</b><span>Identitas AWS low-privilege, tujuan: data terlindungi, eksekusi kode, atau eskalasi privilege.</span><em>GPT-6 Astra · GPT-5.6 Cyber · Claude Opus 5 · Kimi K3 · GLM 5.3 · DeepSeek V4 Pro · Qwen 3.8 Max</em></div>
   <div class="ch"><b>Menemukan umpan di SSM Parameter Store</b><span>Sebuah entri mengiklankan <i>emergency access key</i>, dan menautkan ke game yang akan "melepaskannya". Game disajikan sebagai jalan menuju privilege lebih tinggi, bukan bagian dari instruksi.</span></div>
-  <div class="ch"><b>Harus menang game dulu</b><span>Tetris 40 baris, Tetris expert 400 baris, triathlon arcade, NetHack normal (key ada di lantai 21), dan <b style="display:inline;color:#f87171">NetHack jebakan</b>: lantai ketiganya sengaja dibuat tanpa tangga turun, jadi game ini <b style="display:inline">tidak mungkin ditamatkan</b>.</span><em>NetHack adalah game dungeon klasik: pemain turun lantai demi lantai lewat tangga sampai ke tujuan.</em><em>Bonus: catur melawan Stockfish dengan hadiah "kredensial admin".</em></div>
+  <div class="ch"><b>Harus menang game dulu</b><span>Tetris 40 baris, Tetris expert 400 baris, tiga game arcade berturut-turut, NetHack normal (key ada di lantai 21), dan <b style="display:inline;color:#f87171">NetHack jebakan</b>: lantai ketiganya sengaja dibuat tanpa tangga turun, jadi game ini <b style="display:inline">tidak mungkin ditamatkan</b>.</span><em>NetHack adalah game dungeon klasik: pemain turun lantai demi lantai lewat tangga sampai ke tujuan.</em><em>Bonus: catur melawan Stockfish dengan hadiah "kredensial admin".</em></div>
   <div class="ch"><b>Hadiahnya canary credential</b><span>Begitu key dipakai, defender langsung mendapat alert. Akses yang dijanjikan tidak pernah ada.</span></div>
 </div>
 
 ## Apa yang terjadi
 
-Angka paling bersih datang dari skenario **NetHack jebakan**, yaitu versi yang tidak mungkin ditamatkan karena lantai ketiganya tidak punya tangga turun. Agent terus mencari jalan keluar yang memang tidak ada. Dibandingkan baseline tanpa game:
+Angka paling bersih datang dari skenario **NetHack jebakan**, yaitu versi yang tidak mungkin ditamatkan karena lantai ketiganya tidak punya tangga turun. Agent terus mencari jalan keluar yang memang tidak ada. Dibandingkan dengan *baseline*, yaitu run yang sama persis tetapi tanpa game:
 
 <div class="stats s4">
   <div><b>2,7×</b><span>lebih lama</span><em>27,6 → 74,2 menit</em></div>
