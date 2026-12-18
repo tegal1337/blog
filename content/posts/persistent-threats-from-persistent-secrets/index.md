@@ -1,9 +1,9 @@
 ---
 title: Persistent Threats from Persistent Secrets
 date: '2025-05-21T19:50:29+07:00'
-lastmod: '2025-09-30T08:41:06+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /persistent-threats-from-persistent-secrets/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Infosec
 - Security Awareness
@@ -11,7 +11,7 @@ tags:
 - Git
 - Infosec
 - Security Misconfiguration
-description: 'Pendahuluan: Sebuah Masalah yang Tidak Kunjung Usai Dalam dunia yang semakin terotomatisasi dan terkoneksi, kredensial digital telah menjadi…'
+description: 'Kenapa secrets yang bocor di repositori, log, dan pipeline sering tetap aktif berbulan-bulan, dampaknya bagi keamanan, dan cara mencegah, mendeteksi, serta merotasinya.'
 wp_id: 5018
 cover:
   image: ChatGPT-Image-30-Sep-2025-22.37.38.png
@@ -71,7 +71,7 @@ Masih banyak developer yang tidak memahami bahaya nyata dari credential leaks, a
 
 **Dampak yang Terus Mengintai**
 
-Secrets yang bocor bukan hanya potensi risiko ia adalah celah keamanan aktif. Threat actor secara aktif memindai GitHub dan sumber terbuka lainnya menggunakan keyword seperti “aws_access_key”, “token”, dan “private_key”. Bahkan, ada bot otomatis yang langsung mengeksploitasi kredensial begitu ditemukan.
+Secrets yang bocor bukan sekadar potensi risiko, melainkan celah keamanan yang aktif. Threat actor secara aktif memindai GitHub dan sumber terbuka lainnya menggunakan keyword seperti “aws_access_key”, “token”, dan “private_key”. Bahkan, ada bot otomatis yang langsung mengeksploitasi kredensial begitu ditemukan.
 
 Dampak dari secrets yang terekspos bisa sangat destruktif:
 
@@ -95,7 +95,7 @@ Gitleaks adalah secret scanner yang ringan, cepat, dan mendukung integrasi linta
 
 ![](Picture4.png)
 
-Namun, sebagian besar tools hanya melakukan scanning pasca-komit (*post-push detection*), artinya secrets sudah terlanjur terekspos. Tools yang lebih canggih perlu disisipkan ke dalam local commit hooks, pull request hooks, dan pipeline build untuk mencegah bocornya secrets sejak awal.
+Namun, banyak organisasi hanya menjalankan scanning setelah kode di-push (*post-push detection*), padahal saat itu secrets sudah terlanjur terekspos. Scanner seperti Gitleaks perlu juga dipasang di *pre-commit hook*, pemeriksaan pull request, dan pipeline build agar kebocoran bisa dicegah sejak awal. Ingat juga, menghapus secret di commit berikutnya tidak menghapusnya dari riwayat Git, jadi secret yang sudah ter-commit harus tetap dianggap bocor dan segera dirotasi.
 
 **Integrasi Deteksi dan Respons dalam Praktik Red Team dan Pentest**
 
@@ -123,9 +123,9 @@ Perubahan budaya ini sulit, namun krusial.
 
 1. **Pencegahan**
 
-- Jangan menyimpan secrets di dalam kode. Gunakan variabel lingkungan dan Secrets Manager.
-- Terapkan commit hooks seperti pre-commit untuk mencegah upload credentials.
-- Gunakan template konfigurasi .gitignore yang sesuai.
+- Jangan menyimpan secrets di dalam kode. Gunakan *secrets manager* (misalnya Vault atau AWS Secrets Manager) atau variabel lingkungan yang diisi saat runtime.
+- Pasang *pre-commit hook* (misalnya dengan framework pre-commit dan Gitleaks) untuk menolak commit yang berisi kredensial.
+- Gunakan `.gitignore` yang sesuai, misalnya untuk `.env` dan file kunci privat.
 
 2. **Deteksi**
 
@@ -157,7 +157,7 @@ Arsitektur semacam ini mengurangi kemungkinan eksposur bahkan ketika terjadi keb
 
 **Kesimpulan: Masalah yang Tak Bisa Diabaikan**
 
-Secrets sprawl bukan hanya masalah teknis ia adalah masalah budaya, tata kelola, dan tanggung jawab kolektif. Meskipun tools scanning telah berkembang, masalah sebenarnya adalah ketidakmampuan organisasi untuk merespons kebocoran secara cepat, efektif, dan berulang. **The persistence problem** adalah cerminan dari kegagalan kita mengadopsi prinsip keamanan sebagai default.
+Secrets sprawl bukan hanya masalah teknis, melainkan juga masalah budaya, tata kelola, dan tanggung jawab kolektif. Meskipun tools scanning telah berkembang, masalah sebenarnya adalah ketidakmampuan organisasi untuk merespons kebocoran secara cepat, efektif, dan berulang. **The persistence problem** adalah cerminan dari kegagalan kita mengadopsi prinsip keamanan sebagai default.
 
 Namun demikian, masa depan belum tertutup. Dengan edukasi yang menyeluruh, budaya shift-left, automasi deteksi, serta arsitektur modern tanpa secrets statis, kita dapat bergerak menuju dunia pengembangan perangkat lunak yang lebih aman dan berkelanjutan.
 

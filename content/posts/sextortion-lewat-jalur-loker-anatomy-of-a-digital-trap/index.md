@@ -1,9 +1,9 @@
 ---
 title: 'Sextortion Lewat Jalur Loker: Anatomy of a Digital Trap'
 date: '2025-07-21T21:45:20+07:00'
-lastmod: '2025-07-21T21:49:56+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /sextortion-lewat-jalur-loker-anatomy-of-a-digital-trap/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Security Awareness
 tags:
@@ -12,7 +12,7 @@ tags:
 - Scamming
 - Sexual Harassment
 - social engineering
-description: Di dunia yang kian terhubung secara digital, manipulasi psikologis berkembang menjadi bentuk serangan yang lebih halus dan sulit…
+description: 'Membedah modus sextortion lewat lowongan kerja palsu di media sosial dan aplikasi kencan, pola manipulasinya, tanda bahayanya, dan apa yang harus dilakukan korban.'
 wp_id: 4872
 cover:
   image: Sexual-Harassement.jpg
@@ -38,7 +38,7 @@ Dalam kasus lain, seorang korban bekerja di perusahaan luar negeri yang ternyata
 
 Tak berhenti di dua kasus tersebut, saya terus menerima laporan serupa dari berbagai korban dengan pola yang hampir identik — hanya dimodifikasi dalam bentuk pendekatannya. Salah satu laporan yang cukup mengusik saya adalah dari seorang mahasiswi semester akhir yang sedang mencari pekerjaan part-time. Ia menemukan sebuah lowongan kerja admin online dengan gaji di atas UMR di sebuah akun Instagram, yang mengklaim memposting loker-loker eksklusif dari perusahaan-perusahaan ternama. Dari luar, akun ini tampak kredibel: memiliki ribuan pengikut, unggahan dengan desain profesional, dan bio yang menyebutkan kolaborasi dengan banyak brand.
 
-Namun dari investigasi digital yang saya lakukan, akun tersebut sebenarnya hanyalah semacam “honeypot” atau **umpan visual** untuk menjaring perhatian pencari kerja, terutama perempuan muda. Banyak unggahan mereka tidak menyertakan sumber resmi atau tautan ke halaman perusahaan yang valid. Kontaknya diarahkan ke akun pribadi atau WhatsApp yang menggunakan nomor-nomor anonim (biasanya VoIP). Dalam beberapa kasus, setelah korban menghubungi, pelaku langsung memindahkan pembicaraan ke Telegram — platform yang terkenal karena enkripsi end-to-end dan anonym — dan dari situlah manipulasi dimulai.
+Namun dari investigasi digital yang saya lakukan, akun tersebut sebenarnya hanyalah semacam “honeypot” atau **umpan visual** untuk menjaring perhatian pencari kerja, terutama perempuan muda. Banyak unggahan mereka tidak menyertakan sumber resmi atau tautan ke halaman perusahaan yang valid. Kontaknya diarahkan ke akun pribadi atau WhatsApp yang menggunakan nomor-nomor anonim (biasanya VoIP). Dalam beberapa kasus, setelah korban menghubungi, pelaku langsung memindahkan pembicaraan ke Telegram, yang populer di kalangan pelaku karena akunnya mudah dibuat dengan identitas samaran dan nomor telepon bisa disembunyikan. Dari situlah manipulasi dimulai.
 
 Korban dijanjikan pekerjaan sebagai asisten pribadi atau customer service, dengan syarat mengirimkan foto diri dengan “dress code formal” yang pelaku arahkan. Dari “formal” ini bergeser ke “fit body check” hingga eksplisit secara seksual. Tekanan psikologis pun digunakan — seperti mengatakan bahwa ini bagian dari “penilaian internal”, “syarat HRD luar negeri”, atau “pengujian loyalitas sebelum kontrak”. Begitu korban terpancing, foto tersebut digunakan sebagai **alat pemerasan** dan tekanan lanjutan.
 
@@ -75,7 +75,14 @@ Dari berbagai kasus yang saya tangani, berikut adalah beberapa indikator awal ya
 - Tawaran gaji tinggi tanpa deskripsi pekerjaan yang jelas.
 - Format wawancara yang tidak profesional (seperti voice note, panggilan pribadi tanpa konfirmasi).
 
-Sebagai bentuk kontribusi praktis, saya mendorong para pencari kerja untuk **melakukan OSINT dasar** terhadap akun loker yang mereka temui. Gunakan reverse image search, verifikasi domain email, cek nomor di platform pengecekan spam, dan yang paling penting: **pertanyakan setiap proses yang tidak masuk akal secara profesional.**
+Sebagai bentuk kontribusi praktis, saya mendorong para pencari kerja untuk **melakukan OSINT dasar** terhadap akun loker yang mereka temui. Gunakan reverse image search, verifikasi domain email, cek nomor di aplikasi pengecek spam, dan yang paling penting: **pertanyakan setiap proses yang tidak masuk akal secara profesional.**
+
+Jika sudah terlanjur menjadi korban:
+
+- **Jangan menuruti permintaan berikutnya** dan jangan membayar. Pemerasan biasanya tidak berhenti setelah dituruti.
+- **Simpan bukti**: tangkapan layar percakapan, username, nomor, dan tautan akun pelaku sebelum diblokir.
+- **Laporkan akun pelaku** ke platform tempat ia beroperasi, lalu blokir.
+- **Ceritakan ke orang yang dipercaya** atau minta pendampingan dari lembaga bantuan hukum dan layanan pendamping korban kekerasan berbasis gender online. Korban tidak bersalah dan tidak perlu menghadapinya sendirian.
 
 ---
 

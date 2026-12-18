@@ -1,9 +1,9 @@
 ---
 title: 'Cross-Platform API Reuse in Mobile Apps: Hidden Attack Surface in Shared Backends'
 date: '2025-07-07T09:50:04+07:00'
-lastmod: '2025-07-08T04:10:56+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /cross-platform-api-reuse-in-mobile-apps-hidden-attack-surface-in-shared-backends/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Infosec
 - Mobile Pentest
@@ -12,7 +12,7 @@ tags:
 - Infosec
 - Mobile Pentest
 - OWASP Top 10
-description: Pendahuluan Dalam ekosistem mobile modern, arsitektur lintas platform seperti Flutter, React Native, dan backend API shared semakin lazim…
+description: 'Studi kasus aplikasi Flutter iOS dan Android yang memakai backend API yang sama tanpa pemisahan platform, risikonya, dan rekomendasi seperti scoped token dan app attestation.'
 wp_id: 4843
 cover:
   image: 59eb7642-3401-4220-8e36-130525edbf49.png
@@ -50,40 +50,48 @@ Spoiler: Tidak.
 
 File `.ipa` aplikasi dianalisis menggunakan pendekatan statis dengan toolset standar:
 
-`unzip app.ipa -d extracted/  
-cd extracted/Payload/AppName.app/  
-strings App.framework/App | grep -Ei 'http://|https://'`
+```
+unzip app.ipa -d extracted/
+cd extracted/Payload/AppName.app/
+strings Frameworks/App.framework/App | grep -Ei 'http://|https://'
+```
 
 ![](Screenshot-2025-07-07-231949.png)
 
 Ditemukan bahwa domain API endpoint hardcoded di dalam binary Flutter adalah **sama persis** dengan yang digunakan versi Android:
 
-`strings app_dec/lib/arm64-v8a/libapp.so | grep -Ei 'http://|https://'`
+```
+strings app_dec/lib/arm64-v8a/libapp.so | grep -Ei 'http://|https://'
+```
 
 ![](Screenshot-2025-07-07-233728.png)
 
-Struktur payload dan format request juga identik, tanpa ada fragment `Platform.isIOS` atau kondisional platform-aware dalam bytecode Dart yang direkonstruksi.
+Struktur payload dan format request juga identik. Dari string yang diekstrak dari *snapshot* Dart, tidak ditemukan percabangan seperti `Platform.isIOS` yang mengubah cara request dibuat.
 
 Salah satu request yang dikirim oleh aplikasi Android ke backend:
 
-`POST /mobile/gal2/user HTTP/2  
-Host: <redacted>  
-User-Agent: Dart/3.8 (dart:io)  
-Authorization: Bearer <token>  
-Content-Type: application/json`
+```
+POST /mobile/gal2/user HTTP/2
+Host: <redacted>
+User-Agent: Dart/3.8 (dart:io)
+Authorization: Bearer <token>
+Content-Type: application/json
+```
 
 Payload:
 
-`{  
-"email": "example@gmail.com",  
-"first_name": "pentestingididdaaaaa",  
-"phone": "88XXXXXXXXXXX",  
-...  
-}`
+```
+{
+  "email": "example@gmail.com",
+  "first_name": "pentestingididdaaaaa",
+  "phone": "88XXXXXXXXXXX",
+  ...
+}
+```
 
 ![](Screenshot-2025-07-07-234616.png)
 
-> **Catatan:** Tidak ada `User-Agent` yang mencerminkan asal platform (seperti Android WebView, build ID, atau package signature). Header tambahan seperti `X-Platform`, `X-App-Version`, atau `X-Signature` juga tidak ditemukan.
+> **Catatan:** `User-Agent`-nya hanya `Dart/3.8 (dart:io)`, tanpa informasi platform, build, atau tanda tangan aplikasi. Header tambahan seperti `X-Platform`, `X-App-Version`, atau `X-Signature` juga tidak ada.
 
 ---
 
@@ -101,7 +109,7 @@ Contoh eksploitasi:
 
 1. Attacker menggunakan emulator Android untuk mendapatkan access token.
 2. Token digunakan dalam HTTP request dari Postman/cURL ke endpoint yang ditargetkan.
-3. Server menerima permintaan tanpa membedakan apakah token tersebut berasal dari aplikasi resmi Android atau tidak—apalagi iOS.
+3. Server menerima permintaan tanpa membedakan apakah request berasal dari aplikasi resmi Android, iOS, atau dari tool penyerang.
 
 ---
 
@@ -113,7 +121,7 @@ Penggunaan backend API shared memang efisien, namun berisiko jika:
 - Tidak ada validasi `User-Agent`, `X-Platform`, atau signed metadata
 - Tidak ada pembedaan antara iOS/Android dalam rate limit bucket
 
-Sebaliknya, sistem yang *secure-by-design* seharusnya:
+Sistem yang lebih *secure-by-design* bisa menerapkan kontrol berikut:
 
 | Aspek | Implementasi Aman |
 | --- | --- |
@@ -121,6 +129,9 @@ Sebaliknya, sistem yang *secure-by-design* seharusnya:
 | Scoped Token | Token hanya valid untuk platform asal |
 | Platform-Specific Abuse Control | Rate limit bucket per-platform |
 | Signed Request Payload | HMAC(payload + timestamp + platform) |
+| App Integrity | Token attestasi Play Integrity (Android) / App Attest (iOS) diverifikasi server |
+
+Perlu dicatat, header seperti `X-Platform` dan secret HMAC yang ditanam di aplikasi tetap bisa diekstrak lewat reverse engineering, persis seperti yang kami lakukan di atas. Kontrol-kontrol ini menaikkan biaya serangan, tapi bukan pengganti otorisasi di sisi server. Yang paling kuat adalah attestasi yang diverifikasi server, dipadukan dengan validasi otorisasi di setiap endpoint.
 
 ---
 
@@ -130,20 +141,24 @@ Berikut praktik baik yang bisa diadopsi developer dan architect API mobile:
 
 1. **Platform Scoping in Token Payload**
 
-   `{  
-   "sub": "user123",  
-   "platform": "ios",  
-   "iat": 1723030021  
-   }`
+   ```
+   {
+     "sub": "user123",
+     "platform": "ios",
+     "iat": 1723030021
+   }
+   ```
 2. **Signed Requests**
 
    - Gunakan secret per platform (`ios_secret`, `android_secret`)
    - Tandatangani permintaan dengan metode seperti:
 
      `X-Signature: HMAC_SHA256(body + timestamp, ios_secret)`
+
+   - Ingat, secret yang ditanam di aplikasi bisa diekstrak. Lindungi dengan obfuscation dan rotasi, tapi jangan jadikan satu-satunya kontrol.
 3. **Validate Device Context**
 
-   - Kombinasikan data dari fingerprinting atau secure enclave jika memungkinkan.
+   - Gunakan attestasi resmi platform, yaitu **Play Integrity API** di Android dan **App Attest** (DeviceCheck) di iOS, lalu verifikasi token attestasinya di server.
 4. **Log & Audit Platform Source**
 
    - Catat semua permintaan berdasarkan platform → audit abuse pattern lintas platform.
@@ -160,10 +175,10 @@ Tanpa isolasi platform di backend API, seluruh kerentanan pada satu platform aka
 
 ### Referensi
 
-- OWASP Mobile Top 10 – M1, M8
-- OWASP Top 10 2021 – A04: Insecure Design
-- API Security Best Practices – Auth0
-- Securing Flutter Apps – Medium Series
+- [OWASP Mobile Top 10](https://owasp.org/www-project-mobile-top-10/)
+- [OWASP Top 10 2021 – A04: Insecure Design](https://owasp.org/Top10/A04_2021-Insecure_Design/)
+- [Play Integrity API](https://developer.android.com/google/play/integrity)
+- [App Attest (Apple Developer)](https://developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity)
 
 ---
 

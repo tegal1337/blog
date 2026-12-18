@@ -1,9 +1,9 @@
 ---
 title: Deep Dive into Subdomain Takeover
 date: '2025-02-26T07:37:28+07:00'
-lastmod: '2025-02-26T07:55:49+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /deep-dive-into-subdomain-takeover/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Bug Bounty
 - Infosec
@@ -11,7 +11,7 @@ tags:
 - Bug Bounty
 - Infosec
 - Subdomain Takeover
-description: Introduction Yo, lurr! Kali ini kita bakal membahas sesuatu yang udah sering gue eksploitasi dan hasilnya? Bounty puluhan…
+description: 'Panduan subdomain takeover dari dasar, mulai dari bedanya dengan DNS takeover, enumerasi subdomain, deteksi dangling DNS, studi kasus Niceboard, sampai mitigasinya.'
 wp_id: 4824
 cover:
   image: Deep-Dive-Subdomain-Takeover.jpg
@@ -23,34 +23,35 @@ authors:
 
 ## Introduction
 
-Yo, lurr! Kali ini kita bakal membahas sesuatu yang udah sering gue eksploitasi dan hasilnya? Bounty puluhan ribu dolar! Yap, subdomain takeover. Artikel ini bakal membahas secara mendalam tentang apa itu subdomain takeover, perbedaannya dengan DNS takeover, teknik eksploitasi secara teknis, case study, serta best practices sebagai mitigasi. Artikel ini ditujukan untuk kalangan yang baru memahami dasar-dasar IT security, jadi persiapkan diri kalian untuk eksplorasi lebih lanjut.
+Yo, lurr! Kali ini kita bahas sesuatu yang sudah sering gue temukan di program bug bounty: subdomain takeover. Artikel ini membahas apa itu subdomain takeover, bedanya dengan DNS takeover, cara mendeteksi dan mengeksploitasinya, studi kasus, serta mitigasinya. Artikel ini ditujukan untuk yang baru memahami dasar-dasar IT security.
 
 ## What is Subdomain Takeover?
 
-Subdomain takeover terjadi ketika ada subdomain yang masih memiliki DNS record yang mengarah ke layanan third-party, tetapi layanan tersebut sudah tidak digunakan atau dihapus. Jika attacker berhasil mengklaim kembali layanan tersebut, mereka dapat mengontrol subdomain tersebut sepenuhnya, termasuk melakukan phishing, malicious payload delivery, hingga credential harvesting.
+Subdomain takeover terjadi ketika sebuah subdomain masih punya DNS record yang mengarah ke layanan pihak ketiga (misalnya GitHub Pages, Heroku, S3, atau platform SaaS), padahal akun atau resource di layanan itu sudah dihapus. Jika attacker berhasil mengklaim resource tersebut, ia mengendalikan konten subdomain itu sepenuhnya, dan bisa memakainya untuk phishing, menyebarkan payload berbahaya, mencuri cookie yang berlaku untuk domain induk, hingga *credential harvesting*.
 
 ## Difference Between Subdomain Takeover and DNS Takeover
 
-Sering terjadi kesalahpahaman antara subdomain takeover dan DNS takeover. Berikut perbedaan mendasarnya:
+Subdomain takeover sering disamakan dengan DNS takeover. Bedanya:
 
-- **Subdomain Takeover**: Terjadi akibat adanya dangling DNS record (CNAME, ALIAS, atau NS record) yang masih menunjuk ke layanan yang sudah tidak aktif, tetapi DNS record-nya masih ada.
-- **DNS Takeover**: Melibatkan pengambilalihan langsung DNS server atau unauthorized modification pada DNS record, sering kali akibat credential leak atau configuration errors.
+- **Subdomain takeover**: terjadi karena *dangling DNS record* (CNAME, ALIAS, A, atau NS) yang masih menunjuk ke resource yang sudah tidak ada. DNS-nya sendiri tidak diretas; attacker hanya mengklaim resource tujuannya.
+- **DNS takeover**: attacker mengambil alih server DNS atau akun pengelola DNS, atau mengubah record tanpa izin, biasanya akibat kredensial bocor atau salah konfigurasi.
 
 ## Identifying Subdomain Takeover Vulnerabilities
 
 ### 1. Subdomain Enumeration
 
-Menggunakan berbagai tools untuk mengumpulkan daftar subdomain:
+Kumpulkan daftar subdomain dengan beberapa tool sekaligus, lalu hapus duplikatnya:
 
 ```
 subfinder -d target.com | tee subdomains.txt
 assetfinder --subs-only target.com >> subdomains.txt
 amass enum -passive -d target.com >> subdomains.txt
+sort -u subdomains.txt -o subdomains.txt
 ```
 
 ### 2. Checking for Dangling DNS Records
 
-Gunakan `dig`, `host`, atau `nslookup` untuk melihat apakah subdomain masih menunjuk ke layanan eksternal yang tidak aktif.
+Gunakan `dig`, `host`, atau `nslookup` untuk melihat ke mana subdomain menunjuk:
 
 ```
 dig CNAME sub.target.com
@@ -60,19 +61,19 @@ nslookup sub.target.com
 
 ![](Screenshot-2025-02-26-213238.png)
 
-Jika hasilnya menunjukkan subdomain mengarah ke layanan yang sudah tidak aktif, maka bisa jadi subdomain ini rentan untuk takeover.
+Perhatikan subdomain yang CNAME-nya mengarah ke layanan pihak ketiga. Tanda kuat dangling record: CNAME-nya menunjuk ke nama yang sudah tidak ada (*resolve* `NXDOMAIN`), atau layanannya membalas dengan pesan seperti "no such app" atau "there isn't a GitHub Pages site here".
 
 ### 3. Verifying Takeover Possibility
 
-Untuk mengecek apakah layanan tersebut bisa diklaim ulang, lakukan:
+Cek respons HTTP subdomain tersebut:
 
 ```
-curl -sI http://sub.target.com | grep -i 'not found'
+curl -s http://sub.target.com | head -n 20
 ```
 
-Jika hasilnya menunjukkan HTTP response seperti `404 Not Found` atau `429, 301`, maka kemungkinan besar subdomain bisa di-takeover.
+Kode status saja, misalnya `404`, tidak cukup untuk menyimpulkan subdomain bisa di-takeover. Yang dicari adalah *fingerprint* berupa pesan error khas dari layanan tertentu yang menandakan resource-nya tidak ada.
 
-Gunakan referensi dari proyek [Can I Take Over XYZ?](https://github.com/EdOverflow/can-i-take-over-xyz) untuk memverifikasi layanan mana saja yang masih rentan terhadap subdomain takeover. Beberapa layanan yang ditemukan dalam riset terbaru juga dapat dilihat di:
+Cocokkan fingerprint tersebut dengan daftar di proyek [Can I Take Over XYZ?](https://github.com/EdOverflow/can-i-take-over-xyz) untuk tahu layanan mana yang masih bisa diklaim ulang. Beberapa temuan layanan baru juga dibahas di:
 
 - [Issue #434](https://github.com/EdOverflow/can-i-take-over-xyz/issues/434)
 - [Issue #433](https://github.com/EdOverflow/can-i-take-over-xyz/issues/433)
@@ -80,7 +81,7 @@ Gunakan referensi dari proyek [Can I Take Over XYZ?](https://github.com/EdOverfl
 
 ## Subdosec: Automated Subdomain Takeover Scanning
 
-Untuk mendeteksi subdomain takeover secara otomatis, salah satu platform yang bisa digunakan adalah [Subdosec](https://subdosec.vulnshot.com/). Platform ini menyediakan layanan pemindaian subdomain untuk mengidentifikasi potensi takeover secara publik maupun privat.
+Untuk deteksi otomatis, salah satu platform yang bisa dipakai adalah [Subdosec](https://subdosec.vulnshot.com/). Platform ini memindai subdomain untuk mencari potensi takeover, baik secara publik maupun privat.
 
 ### Fitur Subdosec:
 
@@ -89,11 +90,11 @@ Untuk mendeteksi subdomain takeover secara otomatis, salah satu platform yang bi
 - **Kontribusi Fingerprint**: Memungkinkan komunitas untuk berkontribusi dalam memperbarui daftar layanan rentan.
 - **Integrasi dengan Tools** : Bisa digunakan bersama `subfinder`, `httpx`, dan tools lainnya untuk hasil yang lebih akurat.
 
-Dengan Subdosec, pentester dan security researchers bisa lebih mudah dalam mengidentifikasi potensi takeover tanpa harus melakukan pengecekan manual satu per satu.
+Dengan Subdosec, pentester dan security researcher bisa menemukan potensi takeover tanpa mengecek manual satu per satu. Hasil otomatis tetap perlu diverifikasi manual.
 
 ## Exploiting Subdomain Takeover
 
-Jika subdomain mengarah ke layanan third-party yang sudah tidak digunakan, attacker bisa melakukan langkah berikut:
+Jika subdomain mengarah ke resource pihak ketiga yang sudah tidak ada, langkah pembuktiannya:
 
 1. **Verifikasi bahwa layanan terkait bisa diklaim ulang**
    - Buka situs layanan terkait dan coba daftar dengan nama yang sama.
@@ -101,15 +102,15 @@ Jika subdomain mengarah ke layanan third-party yang sudah tidak digunakan, attac
 2. **Melakukan klaim terhadap layanan yang tersedia**
    - Buat akun baru dan klaim layanan dengan nama subdomain yang sama.
    - Deploy halaman baru untuk menguji kontrol penuh atas subdomain.
-3. **Menggunakan payload khusus untuk eksploitasi lebih lanjut**
-   - Implementasi serangan phishing dengan payload yang meyakinkan.
-   - Menyisipkan malicious scripts untuk mengambil informasi pengguna.
+3. **Pembuktian yang aman untuk laporan**
+   - Untuk bug bounty, cukup pasang halaman HTML sederhana berisi teks PoC (misalnya username kamu) di path yang tidak mencolok.
+   - Jangan memasang halaman phishing atau script yang mengambil data pengguna. Cukup jelaskan dampak potensialnya, seperti phishing atau pencurian cookie, di laporan.
 
 ## Case Studies
 
 ### Subdomain Takeover pada Niceboard.co
 
-Niceboard adalah platform job board yang memungkinkan pengguna menghubungkan subdomain mereka ke `app.niceboard.co`. Jika pengguna menghapus akun mereka atau gagal mengonfigurasi subdomain dengan benar, subdomain tersebut bisa menjadi target takeover.
+Niceboard adalah platform *job board* yang memungkinkan pengguna menghubungkan subdomain mereka ke `app.niceboard.co`. Jika pengguna menghapus job board-nya tapi CNAME-nya tidak dihapus, subdomain itu bisa diambil alih.
 
 #### Langkah Eksploitasi
 
@@ -120,7 +121,7 @@ vulnerable.example.com. 300 IN      CNAME   app.niceboard.co.
 app.niceboard.co.       60      IN      A       173.255.233.147
 ```
 
-- **Verifikasi dengan mengakses subdomain dan melihat respons HTTP.** Jika terdapat redirect ke domain lain atau error seperti `No such account`, ini indikasi subdomain rentan.
+- **Akses subdomain dan lihat responsnya.** Jika muncul redirect ke domain lain atau pesan error khas Niceboard, itu indikasi subdomain tidak lagi terhubung ke job board mana pun.
 
 ![](Screenshot-2025-02-26-215228.png)
 
@@ -132,14 +133,15 @@ app.niceboard.co.       60      IN      A       173.255.233.147
 
 ## Prevention Best Practices
 
-- **Monitor Dangling DNS Records**: Gunakan tools seperti `subjack`, `subzy`, atau `tko-subs` untuk mendeteksi dangling subdomains.
-- **Remove Unused DNS Records**: Secara rutin lakukan audit DNS records dan hapus CNAME atau A records yang mengarah ke layanan yang sudah tidak digunakan.
-- **Implement Domain Ownership Verification**: Beberapa layanan third-party memungkinkan domain ownership verification untuk mencegah unauthorized claims.
-- **Content Security Policy (CSP) & HTTP Strict Transport Security (HSTS)**: Menggunakan CSP dapat membantu mencegah injection attack, sedangkan HSTS memastikan bahwa komunikasi tetap terenkripsi.
-- **Wildcard DNS Record Awareness**: Menghindari wildcard CNAME/A records yang bisa memperbesar potensi takeover.
+- **Hapus DNS record lebih dulu**: saat mematikan layanan pihak ketiga, hapus CNAME-nya sebelum atau bersamaan dengan menghapus resource di layanan tersebut.
+- **Audit DNS secara rutin**: hapus CNAME atau A record yang mengarah ke layanan atau IP cloud yang sudah tidak dipakai.
+- **Pantau dangling record secara otomatis**: gunakan tool seperti `subzy`, `subjack`, atau template takeover di `nuclei`.
+- **Aktifkan verifikasi kepemilikan domain**: banyak layanan (GitHub Pages, misalnya) menyediakan verifikasi domain agar akun lain tidak bisa mengklaim domain kamu.
+- **Hindari wildcard DNS** yang mengarah ke layanan pihak ketiga, karena memperbesar peluang takeover.
+- **Batasi scope cookie**: jangan set cookie sesi untuk seluruh `.domain.com` jika tidak perlu, agar subdomain yang diambil alih tidak bisa mencurinya.
 
 ## Conclusion
 
-Subdomain takeover merupakan ancaman nyata yang sering kali diabaikan oleh banyak perusahaan. Dengan memahami teknik eksploitasi, cara mendeteksi vulnerability, serta menerapkan best practices dalam pengelolaan DNS, kita dapat meminimalkan risiko ini. Artikel ini ditujukan bagi para security researchers dan pentesters yang ingin mendalami lebih lanjut mengenai eksploitasi ini. Semoga bermanfaat!
+Subdomain takeover adalah ancaman nyata yang sering diabaikan perusahaan. Dengan memahami cara deteksi dan eksploitasinya, serta mengelola DNS dengan disiplin, risiko ini bisa ditekan seminimal mungkin. Semoga bermanfaat!
 
 Stay safe & happy hunting, lurr!
