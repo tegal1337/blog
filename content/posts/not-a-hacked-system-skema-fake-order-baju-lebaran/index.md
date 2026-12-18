@@ -1,9 +1,9 @@
 ---
 title: 'Not a Hacked System: Skema Fake Order Baju Lebaran'
 date: '2026-02-11T04:57:49+07:00'
-lastmod: '2026-02-11T05:57:19+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /not-a-hacked-system-skema-fake-order-baju-lebaran/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Security Awareness
 tags:
@@ -23,7 +23,7 @@ authors:
 - dalpan
 ---
 
-Setiap menjelang Ramadan, pola penipuan online hampir selalu mengalami eskalasi. Ini bukan asumsi spekulatif, melainkan siklus musiman yang konsisten berulang. Lonjakan permintaan pakaian muslim, diskon tematik Ramadan, dan urgensi membeli sebelum hari raya menciptakan lingkungan transaksi yang padat dan emosional. Dalam situasi seperti ini, banyak akun baru bermunculan, sebagian legitimate, sebagian oportunistik. Transaksi pun semakin sering dipindahkan ke kanal privat seperti WhatsApp dengan dalih “admin fast response” atau “proses lebih cepat”, yang pada praktiknya menghilangkan perlindungan platform seperti escrow, sistem dispute, dan transparansi publik. Di tengah euforia belanja tersebut, lahir skema yang secara teknis sederhana bahkan tidak membutuhkan kemampuan hacking namun secara psikologis dirancang dengan presisi tinggi untuk menurunkan kewaspadaan korban.
+Setiap menjelang Ramadan, pola penipuan online hampir selalu mengalami eskalasi. Ini bukan asumsi spekulatif, melainkan siklus musiman yang konsisten berulang. Lonjakan permintaan pakaian muslim, diskon tematik Ramadan, dan urgensi membeli sebelum hari raya menciptakan lingkungan transaksi yang padat dan emosional. Dalam situasi seperti ini, banyak akun baru bermunculan, sebagian legitimate, sebagian oportunistik. Transaksi pun semakin sering dipindahkan ke kanal privat seperti WhatsApp dengan dalih “admin fast response” atau “proses lebih cepat”, yang pada praktiknya menghilangkan perlindungan platform seperti escrow, sistem dispute, dan transparansi publik. Di tengah euforia belanja tersebut, lahir skema yang secara teknis sederhana, bahkan tidak membutuhkan kemampuan hacking, namun secara psikologis dirancang dengan presisi tinggi untuk menurunkan kewaspadaan korban.
 
 Kasus yang saya telusuri kali ini bukan sekadar pengamatan pola umum. Beberapa akun teridentifikasi menjalankan modus yang konsisten: menjual produk dengan visual profesional, mengarahkan transaksi ke WhatsApp, lalu mengeskalasi pembayaran dengan dalih promo atau aktivasi tertentu yang berujung pada rekayasa refund. Tidak ada celah teknis yang dieksploitasi, tidak ada akun yang dibobol, tidak ada sistem perbankan yang ditembus. Namun korban tetap kehilangan dana dalam jumlah signifikan karena diarahkan secara sistematis untuk melakukan transfer tambahan dengan narasi prosedural yang terlihat resmi. Di sinilah letak pergeseran ancaman modern: bukan sistem yang diretas, melainkan persepsi yang direkayasa hingga keputusan finansial diambil dalam kondisi ter-manipulasi.
 
@@ -35,7 +35,7 @@ Pada tahap awal, akun Instagram dibangun dengan citra yang terlihat profesional.
 
 Namun ketika dianalisis lebih dalam, muncul anomali yang tidak langsung terlihat oleh pengguna awam. Rasio engagement tidak proporsional dibanding jumlah follower. Interaksi rendah, komentar sering dibatasi, dan testimoni disajikan dalam bentuk screenshot statis tanpa mention atau tag interaktif yang bisa diverifikasi. Pola ini menunjukkan bahwa reputasi digital yang ditampilkan bukan hasil interaksi organik, melainkan konstruksi visual.
 
-Pada fase ini, pelaku tidak menyerang sistem apa pun. Tidak ada eksploitasi teknis. Yang dibangun adalah trust pre-conditioning proses di mana persepsi korban dibentuk lebih dulu sebelum transaksi terjadi. Ketika visual legitimasi sudah tertanam, keputusan berikutnya menjadi jauh lebih mudah diarahkan.
+Pada fase ini, pelaku tidak menyerang sistem apa pun. Tidak ada eksploitasi teknis. Yang dibangun adalah *trust pre-conditioning*, yaitu proses di mana persepsi korban dibentuk lebih dulu sebelum transaksi terjadi. Ketika visual legitimasi sudah tertanam, keputusan berikutnya menjadi jauh lebih mudah diarahkan.
 
 Dalam penelusuran, terdapat beberapa akun yang menjalankan modus dengan pola sangat mirip: struktur komunikasi seragam, narasi promo yang hampir identik, tekanan pembayaran yang dibingkai sebagai urgensi pengiriman, hingga cara membatasi interaksi publik. Meskipun tampak sebagai toko yang berbeda-beda, kemiripan pola operasional ini menunjukkan bahwa yang sedang dihadapi bukan sekadar akun penjual biasa, melainkan model penipuan yang direplikasi dengan struktur yang sistematis.
 
@@ -47,7 +47,7 @@ Dalam penelusuran, terdapat beberapa akun yang menjalankan modus dengan pola san
 
 **Tahap 2: Kanal Privat dan Isolasi Korban**
 
-Transaksi diarahkan ke WhatsApp. Ini langkah krusial, begitu komunikasi keluar dari Instagram:
+Transaksi diarahkan ke WhatsApp. Ini langkah krusial. Begitu komunikasi keluar dari Instagram:
 
 - Tidak ada sistem dispute.
 - Tidak ada escrow.
@@ -86,13 +86,13 @@ Narasinya dibingkai seolah-olah dana tersebut hanya “diproses sementara” unt
 
 Secara teknis, yang terjadi hanyalah transfer biasa dari rekening korban ke rekening pelaku. Tidak ada mekanisme refund di sisi bank. Tidak ada proses backend yang memvalidasi angka tersebut sebagai bagian dari sistem apa pun. Angka yang dikirim pelaku tidak memiliki relasi teknis dengan sistem perbankan. Ia hanyalah angka acak yang dikemas sebagai “kode sistem”.
 
-Namun karena angka tersebut dibingkai sebagai kode resmi dengan masa berlaku cepat, korban mengasumsikan adanya korelasi teknis dan urgensi sistem. Di sinilah terjadi transfer of trust kepercayaan terhadap mekanisme keamanan dan istilah teknis seperti “kode aktivasi” dialihkan untuk melegitimasi instruksi manipulatif.
+Namun karena angka tersebut dibingkai sebagai kode resmi dengan masa berlaku cepat, korban mengasumsikan adanya korelasi teknis dan urgensi sistem. Di sinilah terjadi *transfer of trust*: kepercayaan terhadap mekanisme keamanan dan istilah teknis seperti “kode aktivasi” dialihkan untuk melegitimasi instruksi manipulatif.
 
 **Analisis Teknis: Mengapa Sistem Tidak Menghentikan Transaksi?**
 
 Dari perspektif sistem perbankan, tidak ada anomali signifikan yang terjadi. Login dilakukan oleh nasabah sah, autentikasi berhasil, perangkat dikenali, dan transaksi diotorisasi sesuai prosedur. Tidak ada pelanggaran kontrol akses, tidak ada eksploitasi vulnerability, dan tidak ada bypass mekanisme keamanan.
 
-Karena korban sendiri yang menginisiasi transfer berdasarkan instruksi tersebut, maka dalam log sistem transaksi ini identik dengan transfer normal. Inilah yang disebut legitimate transaction fraud bukan karena sistem ditembus, tetapi karena seluruh kontrol keamanan dilewati secara valid oleh pengguna yang telah dimanipulasi konteks dan persepsinya.
+Karena korban sendiri yang menginisiasi transfer berdasarkan instruksi tersebut, maka dalam log sistem transaksi ini identik dengan transfer normal. Inilah yang bisa disebut *legitimate transaction fraud* (di industri perbankan dikenal juga sebagai *authorized push payment fraud*), bukan karena sistem ditembus, tetapi karena seluruh kontrol keamanan dilewati secara valid oleh pengguna yang telah dimanipulasi konteks dan persepsinya.
 
 Ancaman seperti ini tidak menyerang perimeter keamanan. Ia menyerang lapisan kognitif pengguna, yaitu bagaimana instruksi dipahami dan bagaimana legitimasi sistem diasumsikan tanpa verifikasi logis.
 
@@ -104,7 +104,7 @@ Penelusuran menunjukkan bahwa akun **@clothingdress_id** menggunakan rekening at
 
 ![](Screenshot-2026-02-11-175740.png)
 
-Brand berbeda dan desain kartu pembayaran terlihat tidak saling terkait, namun endpoint finansialnya identik. Dalam investigasi fraud, rekening sering kali menjadi *single point of convergence* titik temu yang menghubungkan berbagai entitas yang secara visual tampak terpisah. Akun bisa dihapus dan dibuat ulang dalam hitungan menit, username dapat diganti, dan identitas visual dapat dimodifikasi, tetapi rekening penerima dana cenderung menjadi komponen yang lebih statis dan karena itu lebih mudah ditelusuri korelasinya.
+Brand berbeda dan desain kartu pembayaran terlihat tidak saling terkait, namun endpoint finansialnya identik. Dalam investigasi fraud, rekening sering kali menjadi *single point of convergence*, titik temu yang menghubungkan berbagai entitas yang secara visual tampak terpisah. Akun bisa dihapus dan dibuat ulang dalam hitungan menit, username dapat diganti, dan identitas visual dapat dimodifikasi, tetapi rekening penerima dana cenderung menjadi komponen yang lebih statis dan karena itu lebih mudah ditelusuri korelasinya.
 
 Model seperti ini menyerupai *multiple storefront fraud*, yaitu banyak etalase digital yang diarahkan ke satu atau beberapa rekening pusat. Untuk akun lain yang menggunakan rekening berbeda memang belum dapat dipastikan sebagai satu jaringan, namun kemiripan template pesan, struktur komunikasi, pola urgensi pembayaran, serta cara membingkai proses transaksi menunjukkan adanya konsistensi operasional yang terlalu seragam untuk diabaikan begitu saja.
 
@@ -130,7 +130,7 @@ Mereka mengeksploitasi:
 - Trust terhadap visual profesional
 - Bias kognitif
 
-Sistem bisa saja aman, aplikasi terenkripsi dengan baik, dan autentikasi diterapkan secara berlapis, tetapi jika pengguna berhasil diyakinkan untuk memindahkan dana atas inisiatifnya sendiri melalui manipulasi yang terlihat prosedural dan sah, maka sistem tidak memiliki konteks teknis untuk membedakan mana transaksi normal dan mana transaksi hasil rekayasa sosial. Di titik inilah batas keamanan modern bergeser bukan lagi semata berada pada infrastruktur atau mekanisme kontrol akses, melainkan pada ruang antara sistem dan kesadaran pengguna yang menjadi target utama eksploitasi.
+Sistem bisa saja aman, aplikasi terenkripsi dengan baik, dan autentikasi diterapkan secara berlapis, tetapi jika pengguna berhasil diyakinkan untuk memindahkan dana atas inisiatifnya sendiri melalui manipulasi yang terlihat prosedural dan sah, maka sistem tidak memiliki konteks teknis untuk membedakan mana transaksi normal dan mana transaksi hasil rekayasa sosial. Di titik inilah batas keamanan modern bergeser, bukan lagi semata berada pada infrastruktur atau mekanisme kontrol akses, melainkan pada ruang antara sistem dan kesadaran pengguna yang menjadi target utama eksploitasi.
 
 ### Penutup
 
@@ -138,6 +138,14 @@ Kasus ini bukan sekadar tentang satu akun atau satu korban, melainkan representa
 
 Musim belanja akan selalu kembali. Toko-toko baru akan terus bermunculan. Narasi promo, garansi, dan skema refund akan terus dikemas agar terlihat semakin meyakinkan. Yang menentukan bukan seberapa canggih sistem yang digunakan, melainkan seberapa tajam kita membaca pola di baliknya.
 
-Keamanan digital hari ini tidak lagi hanya soal perlindungan infrastruktur, tetapi tentang kemampuan memahami konteks sebelum mengambil keputusan. Karena dalam banyak kasus seperti ini, tidak ada sistem yang ditembus yang ada adalah kepercayaan yang diarahkan.
+Keamanan digital hari ini tidak lagi hanya soal perlindungan infrastruktur, tetapi tentang kemampuan memahami konteks sebelum mengambil keputusan. Karena dalam banyak kasus seperti ini, tidak ada sistem yang ditembus; yang ada adalah kepercayaan yang diarahkan.
+
+Beberapa pegangan sederhana agar tidak terjebak:
+
+- **Tidak ada refund yang mengharuskan kamu mentransfer uang.** Refund berarti uang masuk ke rekeningmu, bukan keluar.
+- **Tetap bertransaksi di dalam marketplace atau platform** yang punya sistem escrow dan dispute.
+- **Cek rekening dan nomor WhatsApp penjual** di mesin pencari dan forum laporan penipuan sebelum transfer.
+- **Curigai testimoni berupa screenshot statis** dan kolom komentar yang dibatasi.
+- **Jika sudah terlanjur transfer**, segera hubungi bank lewat kanal resmi dan simpan semua bukti percakapan dan transfer.
 
 Dan ketika kepercayaan bisa dimanipulasi, maka kesadaranlah yang menjadi garis pertahanan terakhir.

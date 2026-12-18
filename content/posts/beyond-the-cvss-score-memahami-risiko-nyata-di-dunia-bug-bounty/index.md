@@ -1,9 +1,9 @@
 ---
 title: 'Beyond the CVSS Score: Memahami Risiko Nyata di Dunia Bug Bounty'
 date: '2025-10-23T09:35:04+07:00'
-lastmod: '2025-10-23T09:44:21+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /beyond-the-cvss-score-memahami-risiko-nyata-di-dunia-bug-bounty/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Bug Bounty
 - Infosec
@@ -12,7 +12,7 @@ tags:
 - Bug hunter
 - CVSS Score
 - Infosec
-description: Nilai, dinamika, dan cara memaksimalkan kolaborasi antara peneliti dan vendor “Hadiah” adalah kata paling dangkal ketika orang bicara…
+description: 'Bug bounty bukan sekadar hadiah. Tentang triager yang terlalu percaya angka CVSS, studi kasus debat severity, dan cara menyusun argumen severity berbasis konteks ancaman nyata.'
 wp_id: 5125
 cover:
   image: output.jpg
@@ -30,7 +30,7 @@ authors:
 **Pembuka : Dari Hadiah ke Kontrak Sosial**
 
 Banyak orang memandang bug bounty hanya dari satu sisi: hadiah.  
-Padahal di balik setiap angka dolar ada sesuatu yang jauh lebih kompleks, kepercayaan, tanggung jawab, dan proses. Program bug bounty bukan sekadar “siapa cepat dia dapat”, tapi sistem kolaborasi intelijen antara dua pihak: peneliti keamanan dan organisasi.
+Padahal di balik setiap angka dolar ada sesuatu yang jauh lebih kompleks: kepercayaan, tanggung jawab, dan proses. Program bug bounty bukan sekadar “siapa cepat dia dapat”, tapi sistem kolaborasi intelijen antara dua pihak: peneliti keamanan dan organisasi.
 
 Di satu sisi, peneliti menyerahkan informasi sensitif tentang celah keamanan yang bisa menghancurkan sistem. Di sisi lain, organisasi mempercayai bahwa peneliti akan bersikap etis, tidak menyalahgunakan, dan memberi ruang waktu untuk memperbaiki sebelum publikasi.  
 Hubungan inilah yang sebenarnya menjadi inti bug bounty, sebuah kontrak sosial, bukan sekadar transaksi finansial.
@@ -41,16 +41,16 @@ Bayaran dalam program bounty bukanlah “hadiah acak”, tapi biaya intelijen ke
 
 Beberapa nilai riil dari bug bounty yang sering terlewat:
 
-- **Real-world coverage.** Bug ditemukan dalam konteks nyata  : chain, token reuse, forgotten endpoint yang tidak akan muncul dalam testing internal.
+- **Real-world coverage.** Bug ditemukan dalam konteks nyata  : chain, token reuse, forgotten endpoint yang tidak akan muncul dalam testing internal.
 - **Proof of diligence.** Bug bounty adalah bukti kepatuhan bagi audit dan regulasi: bahwa organisasi aktif memitigasi ancaman.
-- **Cost efficiency.** Lebih murah membayar $$$ untuk laporan kritikal daripada membayar puluhan juta untuk insiden forensik.
+- **Cost efficiency.** Membayar bounty untuk laporan kritikal jauh lebih murah daripada menanggung biaya insiden dan forensik.
 - **Network effect.** Program yang sehat menarik peneliti berkualitas, membangun reputasi keamanan perusahaan, sekaligus peluang rekrutmen.
 
 Organisasi yang memandang bounty hanya sebagai “budget promosi” biasanya berakhir dengan program penuh spam. Organisasi yang memandangnya sebagai investasi keamanan akan menuai insight, bukan sekadar laporan.
 
 **2. Kenapa “Reward Saja” Tidak Cukup**
 
-Di lapangan, masalah utama bukan soal apakah program membayar atau tidak, melainkan bagaimana organisasi menyikapi laporan. penulis sering melihat pola yang sama berulang: organisasi bikin program, promosi, lalu muncul masalah yang lebih dalam.
+Di lapangan, masalah utama bukan soal apakah program membayar atau tidak, melainkan bagaimana organisasi menyikapi laporan. Penulis sering melihat pola yang sama berulang: organisasi bikin program, promosi, lalu muncul masalah yang lebih dalam.
 
 Pertama: **inbox yang penuh, proses nol**. Program yang memancing banyak hunter tapi tidak menyiapkan proses triage nyata sama dengan membuka keran tanpa ember: laporan datang, menumpuk, tidak ada tanggapan. Peneliti yang mengirimkan laporan berkualitas lalu menunggu tidak jelas akan kehilangan trust dan apabila peneliti publikasi karena frustasi, vendor akan panik dan merusak reputasi.
 
@@ -80,10 +80,10 @@ Inilah sebabnya banyak laporan dikategorikan “Medium” padahal secara operasi
 
 **4. Studi Kasus Nyata: Bank [Redacted] dan Debat Severity**
 
-Salah satu contoh paling jelas adalah kasusku di bank yang tidak penulis sebut namanya, yang sempat masuk bug bounty resmi mereka.
+Salah satu contoh paling jelas adalah kasus penulis di sebuah bank yang tidak disebut namanya, yang sempat masuk bug bounty resmi mereka.
 
-penulis menemukan bug pada dashboard (authenticated), di mana seorang attacker bisa mengakses data merchant lain.  
-Yang menarik akun yang dipakai bukan hasil brute-force, bukan hasil recon panjang, tapi akun yang bocor dari logstealer.  
+Penulis menemukan bug pada dashboard (authenticated), di mana seorang attacker bisa mengakses data merchant lain.  
+Yang menarik, akun yang dipakai bukan hasil brute-force, bukan hasil recon panjang, tapi akun yang bocor dari logstealer.  
 Dalam konteks dunia nyata, ini artinya:
 
 - Attack vector bukan internal.
@@ -93,7 +93,7 @@ Dalam konteks dunia nyata, ini artinya:
 Namun triager menilai metrik Privilege Required (PR) sebagai *High*, bukan *None*, dengan alasan bug terjadi di area authenticated.  
 Di sinilah letak masalahnya.
 
-CVSS tidak semudah itu pemahamanya.  
+CVSS tidak semudah itu pemahamannya.  
 Jika kredensial tersedia di wild, maka exploitasi tidak membutuhkan privilege khusus dari sistem target – **PR = None.**  
 Menilai PR = High dalam kasus seperti ini mengabaikan realitas lapangan bahwa attacker tidak perlu melakukan privilege escalation apa pun.
 
@@ -154,12 +154,12 @@ Dengan format seperti ini, biasanya diskusi bisa kembali ke arah teknis, bukan d
 **7. Ketika CVSS Saja Tidak Cukup**
 
 CVSS hanya mengukur vektor teknis, bukan konteks bisnis.  
-Penilaian “PR: High” vs “PR: None” bisa mengubah score dari 6.4 menjadi 9.1 tapi angka itu masih tidak bicara apa-apa kalau tidak diikat pada konteks operasional.
+Penilaian “PR: High” vs “PR: None” bisa mengubah skor secara signifikan, tapi angka itu tetap tidak bicara apa-apa kalau tidak diikat pada konteks operasional.
 
 Karena itu, penulis lebih setuju model kombinasi: **CVSS + Threat Context.**
 
 - CVSS untuk baseline teknis.
-- Threat Context sebagai multiplier yang mempertimbangkan case yang ada sesuai real case.
+- Threat Context sebagai pengali yang mempertimbangkan kondisi nyata, misalnya kredensial yang sudah beredar atau exploit yang sudah aktif dipakai. CVSS v4 sendiri sudah menyediakan *Threat Metrics* dan *Environmental Metrics* untuk kebutuhan ini.
 
 Dengan model ini, severity bisa disesuaikan tanpa kehilangan objektivitas teknis.
 

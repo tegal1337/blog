@@ -1,9 +1,9 @@
 ---
 title: 'Mobile Hacking Lab – Food Store: Local SQL Injection'
 date: '2025-10-13T22:49:37+07:00'
-lastmod: '2026-01-20T01:02:19+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /mobile-hacking-lab-food-store-local-sql-injection/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Mobile Pentest
 tags:
@@ -11,7 +11,7 @@ tags:
 - Mobile Pentest
 - OWASP Top 10
 - SQL Injection
-description: Lab Food Store mengandung kerentanan SQL Injection pada fungsi pendaftaran (addUser) yang menulis ke SQLite lokal. Aplikasi membentuk…
+description: 'Write-up lab Mobile Hacking Lab Food Store: SQL injection di fungsi addUser pada SQLite lokal untuk mengubah akun menjadi Pro, lengkap dengan payload, verifikasi database, dan perbaikannya.'
 wp_id: 5097
 cover:
   image: Blue-And-White-Modern-Website-Development-Service-Facebook-Ad.png
@@ -21,7 +21,7 @@ authors:
 - dalpan
 ---
 
-[Lab *Food Store*](https://www.mobilehackinglab.com/course/lab-food-store) mengandung kerentanan SQL Injection pada fungsi pendaftaran (`addUser`) yang menulis ke SQLite lokal. Aplikasi membentuk `INSERT` SQL dengan *string concatenation* tanpa binding membuka peluang untuk menyisipkan value `isPro = 1` lewat field `username`. Pada writeup ini saya jelaskan analisis teknis, payload yang berhasil, langkah reproducible, metode verifikasi menggunakan `adb exec-out` + SQLite Viewer, dan bukti hasil eksploitasi.
+[Lab *Food Store*](https://www.mobilehackinglab.com/course/lab-food-store) mengandung kerentanan SQL Injection pada fungsi pendaftaran (`addUser`) yang menulis ke SQLite lokal. Aplikasi menyusun query `INSERT` dengan *string concatenation* tanpa *parameter binding*, sehingga kita bisa menyisipkan nilai `isPro = 1` lewat field `username`. Pada writeup ini saya jelaskan analisis teknis, payload yang berhasil, langkah reproducible, metode verifikasi menggunakan `adb exec-out` + SQLite Viewer, dan bukti hasil eksploitasi.
 
 **Analisis ringkas kode (hasil decompile) :**
 
@@ -41,7 +41,9 @@ db.execSQL(sql);
 
 Masalah utama: `Username` dimasukkan tanpa *parameter binding* -&gt; sumber klasik SQLi.
 
-**Proof-of-Concept (PoC)**Payload yang bekerja (paste ke field *Username*)
+**Proof-of-Concept (PoC)**
+
+Payload yang berhasil (tempel ke field *Username*):
 
 ```
 van', 'cGFzczEyMw==', 'YWJj', 1); /*
@@ -53,18 +55,20 @@ van', 'cGFzczEyMw==', 'YWJj', 1); /*
 - **cGFzczEyMw==** — Base64 dari *pass123* (password untuk login)
 - **YWJj** — Base64 dari *abc* (address dummy)
 - **1** — set `isPro = 1`
-- `); /*` — menutup `VALUES(...)` dan membuka blok komentar sehingga sisa query yang otomatis ditambahkan DBHelper menjadi komentar
+- `); /*` — menutup `VALUES(...)` lalu membuka blok komentar, sehingga sisa query yang ditambahkan DBHelper ikut menjadi komentar. SQLite menerima komentar `/*` yang tidak ditutup sampai akhir query.
 
 **Langkah reproduksi**
 
-1. install APK Food Store.
+1. Install APK Food Store.
 2. Buka Sign Up, paste payload di atas ke **Username**. Isi *Password* dan *Address* sembarang untuk lolos validasi.
 3. Tekan Sign Up → seharusnya muncul “User Registered Successfully”.
 4. Login dengan `van` / `pass123` → aplikasi menampilkan *Pro User* (contoh: Credits: 10000).
 
 ![](Screenshot-2025-10-14-110835.png)
 
-**Verifikasi sisi DB (forensic proof)**Langkah yang saya gunakan untuk bukti database (tanpa scripting tambahan):
+**Verifikasi sisi database**
+
+Langkah yang saya gunakan untuk membuktikan isi database (tanpa scripting tambahan). Perintah `run-as` hanya bisa dipakai jika aplikasinya *debuggable*; jika tidak, gunakan perangkat atau emulator yang sudah di-root:
 
 1. Tarik file DB dari device (jalankan di PC):
 
@@ -83,7 +87,24 @@ adb exec-out run-as com.mobilehackinglab.foodstore cat /data/data/com.mobilehack
    ![](Screenshot-2025-10-14-111803.png)
 4. Decode Base64 untuk password: `cGFzczEyMw==` → *pass123*.
 
-**Kesimpulan**Kasus *Food Store* menegaskan: pola coding sederhana (string concatenation -&gt; execSQL) dapat berujung pada eskalasi hak akses lokal. Perbaikan pada level kode mudah namun konsekuensi bisnis jika terjadi pada produk nyata sangat besar.
+**Perbaikan**
+
+Gunakan *parameter binding*, misalnya `ContentValues` dengan `db.insert()` atau `execSQL(sql, bindArgs)`:
+
+```
+ContentValues values = new ContentValues();
+values.put("username", user.getUsername());
+values.put("password", encodedPassword);
+values.put("address", encodedAddress);
+values.put("isPro", 0);
+db.insert("users", null, values);
+```
+
+Selain itu, status premium seperti `isPro` sebaiknya divalidasi di server, bukan hanya disimpan di database lokal yang bisa diubah pengguna. Password juga sebaiknya di-hash, bukan sekadar di-encode Base64.
+
+**Kesimpulan**
+
+Kasus *Food Store* menegaskan bahwa pola coding sederhana (string concatenation → `execSQL`) bisa berujung pada eskalasi hak akses lokal. Perbaikannya mudah di level kode, tapi konsekuensi bisnisnya besar jika terjadi di produk nyata.
 
 **Artifacts & commands**
 

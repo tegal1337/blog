@@ -1,9 +1,9 @@
 ---
 title: 'Between Credibility and Commerciality: Ketika Dunia Cyber Security Jadi Pasar'
 date: '2025-11-07T07:29:19+07:00'
-lastmod: '2025-11-08T20:49:30+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /between-credibility-and-commerciality-ketika-dunia-cyber-security-jadi-pasar/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Infosec
 - Opini
@@ -23,7 +23,7 @@ authors:
 
 Dunia cyber security hari ini sedang berada di fase yang aneh.  
 Satu sisi semakin profesional, ada mereka yang berperan sebagai *quality control*, yang menjaga standar etika, validitas teknis, dan proses disclosure yang benar.  
-Sisi lain muncul gelombang baru: generasi yang baru menyentuh permukaan dunia keamanan, tapi cepat sekali naik ke panggung publik : membuka kelas, menjual course, dan mengajarkan hal-hal yang bahkan sebagian masih mereka pelajari.
+Sisi lain muncul gelombang baru: generasi yang baru menyentuh permukaan dunia keamanan, tapi cepat sekali naik ke panggung publik: membuka kelas, menjual course, dan mengajarkan hal-hal yang bahkan sebagian masih mereka pelajari.
 
 Keduanya seolah berjalan di jalur yang sama, tapi dengan arah yang berbeda.  
 Dan benturannya sudah tidak bisa dihindari.
@@ -68,8 +68,8 @@ Namun sering kali mereka *terlalu elitis* untuk turun langsung membimbing.
 Akhirnya yang mendominasi ruang publik justru mereka yang lebih pandai membungkus kata-kata daripada menulis berbagai research keamanan.
 
 Sikap skeptis para profesional terhadap “kelas instan” sebenarnya wajar.  
-Karena mereka tahu betul “*sebuah pemahaman setengah matang dalam security bisa berbahaya”*  
-Salah framing pada materi, salah pemahaman pada legal scope, salah interpretasi pada disclosure semuanya bisa berujung fatal.  
+Karena mereka tahu betul bahwa *pemahaman setengah matang dalam security bisa berbahaya*.  
+Salah framing pada materi, salah pemahaman pada legal scope, salah interpretasi pada disclosure, semuanya bisa berujung fatal.  
 Tapi, kalau kritik itu disampaikan dengan nada sinis tanpa edukasi balik, maka jurang antara “yang tahu” dan “yang ingin tahu” akan makin lebar.
 
 ### **Benturan Dua Dunia**
@@ -83,7 +83,7 @@ Di sinilah paradoks besar itu terjadi:
 | Menilai dari proses disclosure | Menilai dari exposure dan reach |
 | Memfilter informasi sebelum dibuka | Membuka semua hal dengan bebas |
 
-Dua dunia ini sebenarnya bisa saling melengkapi  
+Dua dunia ini sebenarnya bisa saling melengkapi:  
 yang satu menjaga kualitas, yang satu memperluas akses.  
 Tapi sering kali keduanya memilih berseberangan, bukan bersinergi.
 
@@ -122,7 +122,7 @@ yang muda butuh yang senior untuk menjaga arah.
 Tapi caranya bukan lewat saling menjatuhkan,  
 melainkan lewat **mentorship terbuka dengan transparansi yang sehat.**
 
-Profesional perlu aktif membentuk ruang pembelajaran publik bukan hanya ruang eksklusif internal.  
+Profesional perlu aktif membentuk ruang pembelajaran publik, bukan hanya ruang eksklusif internal.  
 Dan bagi pengajar baru, kesadaran etika harus jadi pondasi:
 
 > “Jangan ajarkan sesuatu yang kamu belum pahami, dan jangan jual sesuatu yang seharusnya dibuka gratis.”
@@ -130,7 +130,7 @@ Dan bagi pengajar baru, kesadaran etika harus jadi pondasi:
 ### **Penutup: Ilmu Bisa Diajarkan, Integritas Harus Ditularkan**
 
 Kita boleh bangga dengan semangat belajar generasi baru.  
-Tapi jangan lupa, keamanan bukan soal siapa yang paling cepat viral  
+Tapi jangan lupa, keamanan bukan soal siapa yang paling cepat viral,  
 melainkan siapa yang paling konsisten menjaga integritas ketika tak ada kamera yang merekam.
 
 Dunia cyber security akan terus berkembang,  

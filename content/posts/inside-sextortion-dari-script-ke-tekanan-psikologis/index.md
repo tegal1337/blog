@@ -1,9 +1,9 @@
 ---
 title: 'Inside Sextortion: Dari Script ke Tekanan Psikologis'
 date: '2026-02-19T23:42:43+07:00'
-lastmod: '2026-02-20T00:22:20+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /inside-sextortion-dari-script-ke-tekanan-psikologis/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Security Awareness
 tags:
@@ -39,11 +39,11 @@ Secara umum, workflow serangan terdiri dari beberapa tahap utama:
 7. Halaman ancaman sextortion ditampilkan kepada korban.
 8. Korban diminta melakukan pembayaran.
 
-Model ini menunjukkan bahwa seluruh proses dapat berjalan otomatis tanpa interaksi manusia dari sisi pelaku.
+Model ini menunjukkan bahwa seluruh proses dapat berjalan otomatis tanpa interaksi manusia dari sisi pelaku, sampai tahap pembayaran.
 
 ![](Screenshot-2026-02-20-102602.png)
 
-Langkah awal melakukan analisis menggunakan developer tools, struktur HTML terlihat sederhana dan tidak mencurigakan. Elemen utama terdiri dari:
+Pada analisis awal dengan developer tools, struktur HTML-nya terlihat sederhana dan tidak mencurigakan. Elemen utama terdiri dari:
 
 - Thumbnail video
 - Informasi durasi dan ukuran file
@@ -100,7 +100,7 @@ IP Lokal (WebRTC) menggunakan teknik ICE candidate melalui:
 RTCPeerConnection
 ```
 
-Walaupun metode WebRTC tidak selalu akurat pada browser modern, keberhasilan parsial sudah cukup untuk kebutuhan manipulasi psikologis.
+Browser modern umumnya menyamarkan IP lokal di ICE candidate dengan alamat mDNS (`xxxx.local`), sehingga teknik ini sering gagal, seperti terlihat pada tangkapan layar (“Local IP Unknown”). Namun keberhasilan parsial pun sudah cukup untuk kebutuhan manipulasi psikologis.
 
 Bagi korban awam, keberadaan dua alamat IP memperkuat kesan bahwa perangkat mereka telah ditembus secara mendalam.
 
@@ -144,10 +144,12 @@ Namun kombinasi kamera dan lokasi memberikan material bukti yang sangat kuat unt
 
 Salah satu temuan paling signifikan dalam analisis source code adalah pemanfaatan **Telegram Bot API** sebagai jalur komunikasi utama. Alih-alih membangun backend sendiri, pelaku menanamkan token bot langsung di dalam script dan mengirimkan data korban ke endpoint seperti:
 
-`https://api.telegram.org/bot<TOKEN>/sendMessage  
-https://api.telegram.org/bot<TOKEN>/sendPhoto`
+```
+https://api.telegram.org/bot<TOKEN>/sendMessage
+https://api.telegram.org/bot<TOKEN>/sendPhoto
+```
 
-Setelah proses fingerprinting selesai mengambil IP publik, user agent, tipe perangkat, lokasi (jika diizinkan), hingga snapshot kamera—seluruh data dikirim melalui request POST langsung dari browser korban ke API Telegram. Chat ID tujuan sudah di-hardcode, sehingga setiap korban otomatis mengirim paket informasi ke akun Telegram milik pelaku secara realtime.
+Setelah proses fingerprinting selesai mengambil IP publik, user agent, tipe perangkat, lokasi (jika diizinkan), hingga snapshot kamera, seluruh data dikirim melalui request POST langsung dari browser korban ke API Telegram. Chat ID tujuan sudah di-hardcode, sehingga setiap korban otomatis mengirim paket informasi ke akun Telegram milik pelaku secara realtime.
 
 Artinya, tidak ada backend tradisional. Tidak ada server aplikasi, database, atau panel admin. Telegram berfungsi sebagai:
 
@@ -157,17 +159,17 @@ Artinya, tidak ada backend tradisional. Tidak ada server aplikasi, database, ata
 
 Model ini menghilangkan kompleksitas infrastruktur dan menekan biaya operasional hampir ke nol. Dari sisi jaringan korban, request ke `api.telegram.org` terlihat normal karena merupakan layanan sah yang digunakan secara luas, sehingga tidak langsung mencurigakan.
 
+Namun ada sisi lemahnya: karena token bot tertanam di source code yang bisa dibaca siapa pun, peneliti bisa melaporkan bot tersebut ke Telegram agar diblokir, dan pola token ini juga menjadi indikator yang mudah dideteksi.
+
 ![](Screenshot-2026-02-20-105334.png)
 
-Secara operasional, model ini sangat efisien. Biaya hampir nol, deployment cepat, dan sulit ditelusuri melalui metode forensik tradisional. Dari sisi jaringan korban, request menuju `api.telegram.org` juga terlihat normal karena merupakan layanan sah yang digunakan jutaan pengguna setiap hari.
-
-Setelah data terkirim, tahap berikutnya adalah manipulasi tampilan untuk menciptakan tekanan psikologis. Script menyuntikkan data korban (IP, perangkat, lokasi, dll.) ke dalam template HTML menggunakan manipulasi DOM seperti `innerHTML` atau dynamic rendering. Tidak ada eksploitasi tambahan—yang berubah hanyalah presentasi visual.
+Setelah data terkirim, tahap berikutnya adalah manipulasi tampilan untuk menciptakan tekanan psikologis. Script menyuntikkan data korban (IP, perangkat, lokasi, dll.) ke dalam template HTML menggunakan manipulasi DOM seperti `innerHTML` atau dynamic rendering. Tidak ada eksploitasi tambahan; yang berubah hanyalah presentasi visual.
 
 Desain halaman dibuat agresif: dominasi warna merah, ikon peringatan, layout padat, serta countdown timer berbasis `setInterval` untuk mensimulasikan batas waktu. Ketika foto korban berhasil ditampilkan, ancaman terasa personal dan nyata, meskipun akses kamera terjadi karena izin eksplisit dari pengguna.
 
 Secara teknis sederhana, tetapi secara psikologis sangat efektif.
 
-Perbedaan signifikan muncul ketika foto korban benar-benar ditampilkan di layar. Pada titik ini, ancaman berubah dari sekadar teks generik menjadi pengalaman yang terasa personal dan nyata. Walaupun akses kamera terjadi karena izin eksplisit pengguna, persepsi korban sering kali berbeda: mereka menganggap perangkat telah diretas sepenuhnya.
+Walaupun akses kamera terjadi karena izin eksplisit pengguna, persepsi korban sering kali berbeda: mereka menganggap perangkat telah diretas sepenuhnya.
 
 Narasi ancaman dirancang untuk memicu respons emosional instan bukan melalui kompleksitas teknis, melainkan melalui kombinasi rasa takut, malu, dan urgensi. Informasi perangkat yang ditampilkan kembali berfungsi sebagai “bukti” bahwa pelaku memiliki kendali, meskipun secara teknis seluruh proses masih berada dalam batas sandbox browser.
 
@@ -187,7 +189,7 @@ Dengan demikian, kekuatan serangan ini bukan pada kecanggihan eksploitasi teknis
 
 ### **Mitigasi Pengguna**
 
-Apabila seseorang pernah mengakses website dengan pola serupa, respons paling penting adalah tetap tenang. Kepanikan justru menjadi faktor yang dimanfaatkan pelaku untuk mendorong pembayaran cepat tanpa berpikir rasional.
+Apabila seseorang pernah mengakses website dengan pola serupa, respons paling penting adalah tetap tenang dan **tidak membayar**. Kepanikan justru menjadi faktor yang dimanfaatkan pelaku untuk mendorong pembayaran cepat tanpa berpikir rasional, dan membayar tidak menjamin ancaman berhenti.
 
 Selama tidak ada eksploitasi tambahan di luar browser, langkah mitigasi bersifat administratif dan preventif. Izin kamera dan lokasi dapat dicabut melalui pengaturan browser, dan permission yang telah diberikan kepada domain tersebut dapat dihapus sepenuhnya. Setelah itu, halaman cukup ditutup. Tidak ada mekanisme persistensi yang memungkinkan website tetap berjalan setelah tab ditutup.
 
@@ -199,6 +201,6 @@ Pada akhirnya, pemahaman terhadap batasan teknis browser menjadi benteng utama. 
 
 ---
 
-Sebagaimana yang sering saya tekankan diartkel lainya, pertahanan terbaik terhadap ancaman jenis ini bukan hanya teknologi keamanan, tetapi kesadaran kritis pengguna terhadap setiap interaksi digital.
+Sebagaimana yang sering saya tekankan di artikel lainnya, pertahanan terbaik terhadap ancaman jenis ini bukan hanya teknologi keamanan, tetapi kesadaran kritis pengguna terhadap setiap interaksi digital.
 
 Keamanan bukan sekadar persoalan sistem yang kuat, melainkan juga kemampuan manusia untuk mengenali manipulasi.
