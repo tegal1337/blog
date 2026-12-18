@@ -1,29 +1,28 @@
 ---
 title: Mengenal Array di C++ | Tegal1337
 date: '2019-10-31T14:50:00+07:00'
-lastmod: '2019-10-31T14:50:00+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /mengenal-array-di-c-tegal1337/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - C++
 - Cpp
 tags: []
-description: Sebelumnya kita sudah belajar tentang Percabangan (Selection) dengan IF, Nested IF dan Switch di C++, Bagi anda yang…
+description: Belajar array di C++, mulai dari pengertian, cara deklarasi, indeks yang dimulai dari nol, contoh program array satu dimensi, sampai array dua dimensi.
 wp_id: 2676
 authors:
 - dalpan
 ---
 
-Sebelumnya kita sudah belajar tentang [Percabangan (Selection) dengan IF, Nested IF dan Switch di C++](/mengenal-percabangan-selection-dengan-if-nested-if-dan-switch-c/), Bagi anda yang belum membacanya, anda bisa klik [disini](/mengenal-percabangan-selection-dengan-if-nested-if-dan-switch-c/).  
-sekarang kita lanjut pada bagian Mengenal Array pada C++
+Sebelumnya kita sudah belajar tentang [percabangan (selection) dengan IF, nested IF, dan switch di C++](/mengenal-percabangan-selection-dengan-if-nested-if-dan-switch-c/). Sekarang kita lanjut ke **array** di C++.
 
 [![](mengenal-array-c-2B-2B-tegal1337-7ed848.png)](mengenal-array-c-2B-2B-tegal1337-7ed848.png)
 
-**Apa sih Array itu ?**
+## Apa itu array?
 
-Array adalah variabel penyimpanan sekumpulan data yang memiliki tipe sama. Setiap data menempati lokasi atau alamat memori yang berbeda-beda dan selanjutnya disebut dengan elemen array. Elemen array itu kemudian dapat diakses melalui indeks yang terdapat di dalamnya. Berbeda dengan bahasa Pascal yang memulai indeks dari 1 (satu), indeks array di C dimulai dari 0 (nol).
+**Array** adalah variabel untuk menyimpan sekumpulan data dengan tipe yang sama. Setiap data menempati lokasi memori yang berurutan dan disebut **elemen array**. Setiap elemen diakses lewat **indeks**. Berbeda dengan Pascal yang biasanya memulai indeks dari 1, indeks array di C dan C++ selalu dimulai dari **0**.
 
-Berikut adalah gambaran sederhana tentang array :
+Gambaran sederhana array dengan *n* elemen:
 
 | Alamat | Indeks | Nilai |
 | --- | --- | --- |
@@ -32,97 +31,96 @@ Berikut adalah gambaran sederhana tentang array :
 | Alamat#3 | 2 | Nilai ke-3 |
 | Alamat#4 | 3 | Nilai ke-4 |
 | Alamat#5 | 4 | Nilai ke-5 |
-| …… | … | …… |
-| Alamat#n | n | Nilai ke-n |
+| … | … | … |
+| Alamat#n | n-1 | Nilai ke-n |
 
-Sebelum digunakan, array terlebih dahulu dideklarasikan dulu menggunakan tanda [ ] (*bracket*), Strukur penulisanya seperti ini :
+Jadi array dengan 5 elemen punya indeks 0 sampai 4. Mengakses indeks di luar rentang itu (misalnya indeks 5) tidak akan dicegah oleh compiler, tapi menyebabkan perilaku tak terduga dan merupakan sumber bug klasik, termasuk celah *buffer overflow*.
 
+Sebelum dipakai, array harus dideklarasikan dengan tanda kurung siku `[ ]`:
+
+```cpp
+tipe_data nama_array[jumlah_elemen];
 ```
-type_data nama_array [jumlah_elemen];
-```
 
-Contoh :
+Contoh:
 
-```
+```cpp
 int nilai[50];
-char abjad [28];
-float nilai_rata [30];
+char abjad[26];
+float nilai_rata[30];
 ```
 
-**Contoh program memasukan data ke variabel array:**
+## Contoh program: mengisi dan menampilkan array
 
-Berikut adalah program sederhana untuk memasukan nilai kedalam variabel array dan menampilkan pada bagian program berikutnya. Data yang dapat dimasukan dalam program ini maksimal 10 angka dengan type data bilangan bulat karena variabel **data** dideklarasikan dengan int data[10]; dan dilakukan perulangan for  mulai dari 0 sampai dengan 10.
+Program berikut meminta pengguna memasukkan 6 bilangan bulat, menyimpannya ke array `data`, lalu menampilkannya kembali. Array dideklarasikan dengan `int data[6];`, dan perulangan `for` berjalan dari indeks 0 sampai 5.
 
-```
+```cpp
 #include <iostream>
-#include <stdio.h>
-
-//created by dalpan;
-
 using namespace std;
-int main(){
+
+// created by dalpan
+int main() {
     int data[6];
-    for (int i=0; i<6; i++) {
-        cout<<"Masukan data pada elemen ke "<<i<<" = ";
-        cin>>data[i];
+
+    for (int i = 0; i < 6; i++) {
+        cout << "Masukkan data pada elemen ke-" << i << " = ";
+        cin >> data[i];
     }
-    cout<<"n";
-    for (int i=0; i<6; i++) {
-        cout<<"Data baris ke-"<<i<<" = "<<data[i]<<" n";
+
+    cout << "\n";
+    for (int i = 0; i < 6; i++) {
+        cout << "Data elemen ke-" << i << " = " << data[i] << "\n";
     }
     return 0;
 }
 ```
 
-Maka hasilnya nanti akan seperti ini :
+Hasilnya akan seperti ini:
 
 [![](array-327286.png)](array-327286.png)
 
-**Array 2 dimensi**
+## Array dua dimensi
 
-Pemanfaatan array tidak hanya digunakan untuk menyimpan data dalam bentuk satu dimensi saja, tetapi juga dapat digunakan untuk menyimpan data dalam 2 dimensi. Misalnya seperti ini :
+Array tidak hanya bisa menyimpan data satu dimensi, tetapi juga data dua dimensi seperti tabel, misalnya:
 
 | No | Nilai 1 | Nilai 2 |
 | --- | --- | --- |
 | 12345 | 90 | 80 |
-| 12345 | 75 | 80 |
+| 12346 | 75 | 80 |
 | 12344 | 90 | 60 |
 | 12343 | 70 | 85 |
 
-Variabel array dua dimensi dideklarasikan dengan :
+Array dua dimensi dideklarasikan dengan:
 
-```
-type_data nama_variabel [subscript_baris] [subscript_colom];
+```cpp
+tipe_data nama_variabel[jumlah_baris][jumlah_kolom];
 ```
 
-Contoh program :
+Contoh program:
 
-```
+```cpp
 #include <iostream>
-#include <stdio.h>
 #include <iomanip>
-//created by dalpan;
-
 using namespace std;
 
-int main(){
+// created by dalpan
+int main() {
+    int data[3][2] = {{5, 6}, {1, 2}, {0, 0}};
 
-    int i, j;
-    int data[3][2]={{5,6}, {1,2}, {0,0}};
-
-    cout<<"Data larik2D " <<"nn";
-    cout<<"  A  B n";
-        for (i=0; i<=2; i++)
-        {
-            for (j=0; j<=1; j++)
-                cout<<setw(3)<<data[i][j];
-                cout<<"n";
+    cout << "Data larik 2D\n\n";
+    cout << "  A  B\n";
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 2; j++) {
+            cout << setw(3) << data[i][j];
         }
+        cout << "\n";
+    }
+    return 0;
 }
 ```
 
-Maka hasilnya akan seperti ini :
+Hasilnya akan seperti ini:
 
 [![](array2-81514b.png)](array2-81514b.png)
 
-Setelah mempelajari mengenai [Array di C++](/mengenal-array-di-c-tegal1337/), selanjutnya kita akan membahas mengenai “Fungsi Prosedural (Fungsi Tanpa Nilai Balik) pada C++”
+Setelah mempelajari array di C++, selanjutnya kita akan membahas fungsi prosedural (fungsi tanpa nilai balik) pada C++.

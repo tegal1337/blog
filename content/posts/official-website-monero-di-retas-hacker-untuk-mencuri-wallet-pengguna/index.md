@@ -1,48 +1,51 @@
 ---
-title: Official Website Monero di Retas Hacker Untuk Mencuri Wallet Pengguna
+title: Official Website Monero Diretas Hacker untuk Mencuri Wallet Pengguna
 date: '2019-11-20T17:30:00+07:00'
-lastmod: '2019-11-20T17:30:00+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /official-website-monero-di-retas-hacker-untuk-mencuri-wallet-pengguna/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Cryptocurency
 - News
 tags: []
-description: Dikutip dari thehackernews, baru-baru ini official website of the Monero cryptocurrency project diretas hacker yang diam-diam telah mengganti…
+description: Kasus peretasan situs resmi Monero pada November 2019, ketika file CLI wallet untuk Linux dan Windows diganti versi berbahaya yang mencuri seed dan saldo wallet pengguna.
 wp_id: 2670
 authors:
 - dalpan
 ---
 
-[![](Screenshot_2019-11-21-Monero-titles-downloads-42e24b.png)](Screenshot_2019-11-21-Monero-titles-downloads-42e24b.png)   
-Dikutip dari thehackernews, baru-baru ini official website of the Monero cryptocurrency project diretas hacker yang diam-diam telah mengganti binary Linux dan Windows yang tersedia untuk di download dengan malicious version (versi berbahaya) yang dirancang untuk mencuri isi dari wallet user.
+[![](Screenshot_2019-11-21-Monero-titles-downloads-42e24b.png)](Screenshot_2019-11-21-Monero-titles-downloads-42e24b.png)
 
-Peretasan ini terungkap ketika seorang [pengguna Monero](https://github.com/monero-project/monero/issues/6151) melihat bahwa hash kriptografi yang ia download di official site berbeda dengan hash yang tercantum didalamnya.
+Dikutip dari The Hacker News, situs resmi proyek mata uang kripto Monero diretas. Peretas diam-diam mengganti file *binary* CLI wallet untuk Linux dan Windows yang tersedia untuk diunduh dengan versi berbahaya yang dirancang untuk mencuri isi wallet pengguna.
 
-Pihak dari Monero pun telah [mengkonfirmasi](https://web.getmonero.org/2019/11/19/warning-compromised-binaries.html) kebenaranya,bahwa situs webnya **Getmonero.com** berpotensi memengaruhi pengguna yang mendownload CLI Wallet antara Senin tgl 18 pukul 02:30 UTC dan 04:30 UTC
+Peretasan ini terungkap ketika seorang [pengguna Monero](https://github.com/monero-project/monero/issues/6151) menyadari bahwa *hash* kriptografi file yang ia unduh dari situs resmi berbeda dengan hash yang tercantum di situs tersebut.
 
-Sampai berita ini diterbitkan sampai saat ini, belum diketahui bagaimana hacker tersebut bisa meretas web tersebut dan berapa banyak pengguna yang telah menjadi korban yang kehilangan aset didalam wallet mereka akibat peristiwa ini.
+Tim Monero kemudian [mengonfirmasi](https://web.getmonero.org/2019/11/19/warning-compromised-binaries.html) bahwa situs resmi mereka, **getmonero.org**, menyajikan binary yang sudah dimodifikasi. Pengguna yang terdampak adalah yang mengunduh CLI wallet antara Senin, 18 November 2019 pukul 02:30 UTC sampai 16:30 UTC.
 
-Menurut analis mengenai malicious binaries yang dilakukan oleh Security Researcher BartBlaze, penyerang telah memodifikasi dan menyuntikan beberapa fungsi baru yang dijalankan setelah pengguna membuka atau membuat wallet baru.
+Saat berita ini diterbitkan, belum diketahui bagaimana peretas bisa membobol situs tersebut, dan berapa banyak pengguna yang kehilangan aset di wallet mereka.
+
+Menurut analisis peneliti keamanan BartBlaze terhadap binary berbahaya tersebut, penyerang memodifikasi dan menyuntikkan beberapa fungsi baru yang dijalankan setelah pengguna membuka atau membuat wallet.
 
 [![](monero-hacked-97660a.png)](monero-hacked-97660a.png)
 
-Fungsi tersebut diprogram secara otomatis untuk mencuri dan mengirim isi wallet para pengguna, semacam secret key yang mengembalikan hak akses dari wallet ke server yang dikendalikan jarak jauh, sehingga si penyerang bisa sangat mudah mencuri isi wallet korban dengan sangat mudah.
+Fungsi tersebut otomatis mengirim *seed* wallet pengguna (kunci rahasia yang memberi akses penuh ke wallet) ke server yang dikendalikan penyerang. Dengan seed itu, penyerang bisa menguras isi wallet korban dengan mudah.
 
-> “As far as I can see, it doesn’t seem to create any additional files or folders – it simply steals your seed and attempts to exfiltrate funds from your wallet,” ungkap researcher.
+> "As far as I can see, it doesn't seem to create any additional files or folders – it simply steals your seed and attempts to exfiltrate funds from your wallet," ungkap peneliti tersebut.
 
-Setidaknya sudah ada satu pengguna (korban) yang telah mengklaim bahwa dirinya telah kehilangan sebesar $7000 dari peristiwa ini
+Setidaknya satu pengguna mengaku kehilangan sekitar $7.000 akibat kejadian ini:
 
-> “I can confirm that the malicious binary is stealing coins. Roughly 9 hours after I ran the binary, a single transaction drained my wallet of all $7000,” the user [wrote](https://www.reddit.com/user/moneromanz/). “I downloaded the build yesterday around 6 pm Pacific time.”
+> "I can confirm that the malicious binary is stealing coins. Roughly 9 hours after I ran the binary, a single transaction drained my wallet of all $7000," [tulis pengguna tersebut](https://www.reddit.com/user/moneromanz/). "I downloaded the build yesterday around 6 pm Pacific time."
 
-Dari official juga menyarankan untuk memeriksa hash binari yang kita miliki dan mencocokanya dengan yang resmi.
+Tim Monero menyarankan semua pengguna yang mengunduh pada rentang waktu tersebut untuk memeriksa hash file mereka:
 
-> “It’s strongly recommended to anyone who downloaded the CLI wallet from this website between Monday 18th 2:30 am UTC and 4:30 pm UTC, to check the hashes of their binaries,” GetMonero said.
+> "It's strongly recommended to anyone who downloaded the CLI wallet from this website between Monday 18th 2:30 am UTC and 4:30 pm UTC, to check the hashes of their binaries," kata GetMonero.
 
-> “If they don’t match the official ones, delete the files and download them again. Do not run the compromised binaries for any reason.”
+> "If they don't match the official ones, delete the files and download them again. Do not run the compromised binaries for any reason."
 
-Untuk cara mempelajari cara memverifikasi hash file pada sistem Windows, Linux, MacOS. kalian bisa lihat lebih rinci di [official GetMonero team](https://web.getmonero.org/resources/user-guides/verification-allos-advanced.html).
+Cara memverifikasi hash file di Windows, Linux, dan macOS dijelaskan rinci di [panduan resmi tim GetMonero](https://web.getmonero.org/resources/user-guides/verification-allos-advanced.html).
 
-Sampai berita ini ditulis, identitas si peretas masih anonim belum di ketehaui. saat ini masih menjadi penyelidikan oleh pihak terkait.
+**Pelajaran dari kasus ini:** situs resmi pun bisa disusupi. Biasakan memverifikasi hash dan tanda tangan digital (misalnya GPG) setiap kali mengunduh software yang menyimpan aset atau data penting, terutama wallet kripto.
+
+Saat berita ini ditulis, identitas peretas masih belum diketahui dan kasusnya masih diselidiki.
 
 **(Danang Avan Maulana / Tegal1337)**
