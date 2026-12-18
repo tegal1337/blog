@@ -5,11 +5,11 @@ url: /beda-generasi-beda-umpan-penipuan/
 author: Danang Avan Maulana
 authors: [dalpan]
 categories: [Infosec, Security Awareness]
-tags: [Social Engineering, Scam, Penipuan Online, Investasi Bodong, Psikologi, Human Security]
-description: "Boomers dijebak benda sakti, milenial diiming-imingi investasi bodong, Gen Z dirayu ebook cepat kaya. Umpannya berganti tiap generasi, tapi kailnya selalu sama. Bedah psikologi di balik penipuan lintas generasi."
+tags: [Social Engineering, Scam, Penipuan Online, Investasi Bodong, Crypto, Bug Bounty, Psikologi, Human Security]
+description: "Boomers dijebak benda sakti, milenial diiming-imingi investasi bodong dan crypto, Gen Z dirayu ebook cepat kaya, aplikasi nonton iklan, sampai kelas bug bounty. Umpannya berganti tiap generasi, tapi kailnya selalu sama."
 cover:
   image: cover.png
-  alt: "Kail pancing dengan umpan ponsel, di sebelahnya umpan-umpan lama"
+  alt: "Koin di ujung kail pancing di atas layar ponsel, dengan botol obat dan cincin batu yang memudar di latar"
   relative: true
 ---
 
@@ -43,14 +43,42 @@ Polanya juga tua. Skema Ponzi dinamai dari Charles Ponzi yang pada 1920 menjanji
 
 Yang membuat versi modernnya lebih licin adalah **bukti sosial** (*social proof*): orang cenderung percaya sesuatu karena banyak orang lain terlihat mempercayainya. Grup Telegram penuh screenshot profit, testimoni teman sekantor, dan "member" yang pamer mobil baru. Sebagian testimoni itu bisa jadi asli, karena di skema Ponzi, orang awal memang dibayar.
 
+Lalu datang **crypto**, dan umpannya naik kelas. Teknologinya sendiri bukan penipuan, tapi ia jadi bungkus yang sempurna: terdengar canggih, harganya memang bisa naik berlipat, dan transaksinya sulit ditarik kembali. Polanya bermacam-macam:
+
+- **Koin "pasti naik"** yang dipompa ramai-ramai di grup, lalu dijual oleh pembuatnya saat harga di puncak. Istilahnya *pump and dump*, atau *rug pull* kalau pembuat proyeknya kabur membawa dana.
+- **Grup sinyal VIP** yang menjual "bocoran" kapan beli dan kapan jual, lengkap dengan screenshot profit member.
+- ***Pig butchering***, istilah untuk penipuan yang "menggemukkan" korban dulu sebelum "dipotong". Pelaku membangun hubungan berminggu-minggu, sering lewat aplikasi kencan atau salah sambung di WhatsApp, lalu mengajak korban berinvestasi di platform crypto palsu. Saldo di layar terlihat terus bertambah, sampai korban mencoba menariknya.
+
+Chainalysis, perusahaan analisis blockchain, mencatat 2025 sebagai tahun rekor pendapatan penipuan crypto, didorong penipuan yang menyamar sebagai pihak tepercaya dan dibantu AI.
+
 ### Gen Z: ebook, kelas, dan "kerja dari rumah"
 
 Umpan untuk Gen Z jarang berbentuk "investasi" secara terang-terangan. Bentuknya lebih halus:
 
 - **Ebook dan kelas cepat kaya.** "Cara saya menghasilkan ratusan juta dari HP", dijual oleh akun yang rajin *flexing* (pamer kekayaan). Yang benar-benar menghasilkan uang sering kali justru penjualan ebook itu sendiri, ditambah sistem afiliasi: pembeli didorong menjual ulang ebook yang sama ke orang lain dengan imbalan komisi.
+- **Aplikasi "nonton iklan dapat uang".** Masih ingat VTube yang ramai di awal 2021? Anggotanya dijanjikan poin dari menonton iklan setiap hari, dan poin lebih banyak kalau berhasil mengajak orang lain bergabung lewat kode referral. Banyak pihak menilai polanya skema Ponzi, karena poin itu baru bisa jadi uang ketika ada member lain yang membelinya, meskipun pengelolanya sempat membantah. Setelah itu muncul aplikasi-aplikasi serupa dengan nama berbeda.
 - **Loker "like dan subscribe".** Ini yang disebut *task scam*: korban ditawari kerja paruh waktu dengan tugas sepele seperti menyukai video. Awalnya korban benar-benar dibayar kecil-kecilan. Setelah percaya, korban diminta "deposit" untuk membuka tugas bernilai besar, dan uangnya tidak pernah kembali.
 
 Umpannya membaca kondisi generasinya: tekanan untuk sukses di usia muda, pasar kerja yang sulit, dan budaya *hustle* di media sosial. Mentornya tidak lagi berjubah, tapi berkaus polos di depan mobil mewah yang belum tentu miliknya.
+
+### Yang dekat dengan dunia kita: kelas cybersecurity dan bug bounty
+
+Ini bagian yang agak tidak enak ditulis, karena dunianya dekat dengan kita sendiri.
+
+Beberapa tahun terakhir, kelas dan course cybersecurity tumbuh sangat masif. Itu hal baik, karena makin banyak orang belajar keamanan. Masalahnya, sebagian dijual dengan umpan yang sama persis dengan ebook cepat kaya: "jadi hacker dalam 30 hari", "dijamin dapat bounty pertama", lengkap dengan deretan screenshot payout dalam dolar.
+
+Bug bounty itu nyata. Saya sendiri ikut di dalamnya. Tapi distribusi penghasilannya jauh dari yang ditampilkan di iklan kelas. Analisis Trail of Bits terhadap data beberapa program bug bounty menunjukkan polanya mengikuti distribusi Pareto: segelintir hunter yang sangat produktif mengambil sebagian besar bounty, sementara mayoritas peserta hanya pernah menjual satu atau dua bug. Screenshot payout yang dipajang di iklan adalah ujung paling atas dari distribusi itu, bukan gambaran rata-rata.
+
+Kail yang dipakai sama saja:
+
+- **Need and greed**: harapan dapat dolar tanpa harus melamar kerja.
+- **Otoritas**: hall of fame dan deretan sertifikat dipajang sebagai pengganti silabus, seolah itu jaminan kamu akan dapat hasil yang sama.
+- **Bukti sosial**: testimoni alumni yang "langsung dapat bounty".
+- **Time**: "harga naik besok", "batch terakhir tahun ini".
+
+Dan di sekitar dunia ini ada umpan lain yang lebih terang-terangan jahat: tool hacking atau cheat game "gratis" yang ternyata berisi stealer, jasa "hack akun" yang justru menipu pemesannya, sampai jasa "recovery" yang menjanjikan bisa mengembalikan crypto yang sudah dicuri, asal bayar di depan. Yang terakhir ini sering mengincar orang yang baru saja jadi korban, sehingga mereka tertipu dua kali.
+
+Kelas yang jujur akan bilang terang-terangan bahwa bug bounty butuh waktu lama, banyak laporan duplikat dan ditolak, dan penghasilannya tidak pasti. Kalau sebuah kelas lebih banyak menjual screenshot payout daripada silabus, kamu sedang melihat umpan, bukan kurikulum.
 
 ## Kailnya: celah yang sama sejak dulu
 
@@ -79,10 +107,10 @@ Kalau tiga umpan tadi dijajarkan, kailnya kelihatan jelas:
   <text class="d-t" x="125" y="70" text-anchor="middle">benda sakti, obat herbal</text>
   <rect class="d-box" x="20" y="115" width="210" height="70" rx="6"/>
   <text class="d-s" x="125" y="141" text-anchor="middle">milenial</text>
-  <text class="d-t" x="125" y="165" text-anchor="middle">investasi bodong</text>
+  <text class="d-t" x="125" y="165" text-anchor="middle">investasi bodong, crypto</text>
   <rect class="d-box" x="20" y="210" width="210" height="70" rx="6"/>
   <text class="d-s" x="125" y="236" text-anchor="middle">gen z</text>
-  <text class="d-t" x="125" y="260" text-anchor="middle">ebook cepat kaya, loker</text>
+  <text class="d-t" x="125" y="260" text-anchor="middle">ebook, nonton iklan, kelas</text>
   <rect class="d-decoy" x="300" y="60" width="230" height="180" rx="6"/>
   <text class="d-t" x="415" y="92" text-anchor="middle" style="fill:#fbbf24">kail yang sama</text>
   <text class="d-s" x="415" y="124" text-anchor="middle">kebutuhan dan keserakahan</text>
@@ -102,7 +130,7 @@ Kalau tiga umpan tadi dijajarkan, kailnya kelihatan jelas:
 
 Dan kalau dibedah per umpan:
 
-| | Benda sakti / obat herbal | Investasi bodong | Ebook cepat kaya / task scam |
+| | Benda sakti / obat herbal | Investasi bodong / crypto | Ebook, kelas, nonton iklan |
 |---|---|---|---|
 | Otoritas palsu | Guru spiritual, "ahli pengobatan" | "Founder", trader sukses | Mentor yang rajin flexing |
 | Bukti sosial | Cerita tetangga yang sembuh | Screenshot profit di grup | Testimoni dan jumlah follower |
@@ -137,7 +165,7 @@ Satu lagi yang sering dilupakan: **ngobrol lintas generasi**. Anak muda sering m
 
 ## Penutup
 
-Penipuan tidak pernah mati karena ia tidak menyerang teknologi. Ia menyerang kebutuhan, harapan, dan rasa takut, hal-hal yang dimiliki setiap generasi. Hari ini umpannya ebook dan loker like-subscribe. Besok mungkin "investasi AI" atau sesuatu yang belum ada namanya.
+Penipuan tidak pernah mati karena ia tidak menyerang teknologi. Ia menyerang kebutuhan, harapan, dan rasa takut, hal-hal yang dimiliki setiap generasi. Hari ini umpannya ebook, koin crypto, aplikasi nonton iklan, dan kelas yang menjanjikan bounty dalam dolar. Besok mungkin "investasi AI" atau sesuatu yang belum ada namanya.
 
 Kita tidak bisa memprediksi umpan berikutnya. Tapi kalau kita kenal kailnya, kita punya kesempatan untuk tidak menggigitnya.
 
@@ -148,6 +176,10 @@ Semoga bermanfaat. Stay curious, stay safe.
 - [Danang Avan Maulana, Hack The Human (Elex Media Komputindo)](https://ebooks.gramedia.com/id/buku/hack-the-human)
 - [Frank Stajano & Paul Wilson, Understanding Scam Victims: Seven Principles for Systems Security (Communications of the ACM)](https://www.cl.cam.ac.uk/~fms27/papers/2011-StajanoWil-scam.pdf)
 - [Smithsonian Magazine: How Snake Oil Became a Symbol of Fraud and Deception](https://www.smithsonianmag.com/innovation/how-snake-oil-became-a-symbol-of-fraud-and-deception-180985300/)
+- [Chainalysis via Decrypt: AI, Impersonations Drove Crypto Scam Losses to Record in 2025](https://decrypt.co/354624)
+- [Teknologi.id: Vtube, Aplikasi Bisnis Penipuan Berkedok Periklanan](https://teknologi.id/amp/tekno/vtube-aplikasi-bisnis-penipuan-berkedok-periklanan)
+- [detikFinance: Membernya Ngaku Rugi, Bagaimana Cara Kerja VTube?](https://finance.detik.com/fintech/d-5803332/membernya-ngaku-rugi-rp-24-m-bagaimana-cara-kerja-vtube)
+- [Trail of Bits: On Bounties and Boffins](https://blog.trailofbits.com/2019/01/14/on-bounties-and-boffins/)
 - [Wikipedia: Clark Stanley](https://en.wikipedia.org/wiki/Clark_Stanley)
 - [Harvard Journal on Legislation: studi viktimisasi penipuan berdasarkan usia](https://journals.law.harvard.edu/jol/wp-content/uploads/sites/86/2023/02/Toomey.pdf)
 - [University of Florida: Are older adults more vulnerable to scams?](https://news.ufl.edu/2024/06/older-adults-vulnerable-to-scams/)
