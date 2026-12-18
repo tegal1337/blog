@@ -1,82 +1,84 @@
 ---
 title: Tutorial Routing dengan Satu Router Menggunakan Cisco Packet Tracer
 date: '2019-10-28T14:01:00+07:00'
-lastmod: '2019-10-28T14:01:00+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /tutorial-routing-dengan-satu-router-menggunakan-cisco-packet-tracer/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Network
 - Routing
 - Tutorial
 tags: []
-description: Oit lurrr.. apa kabar ? Pada pembahasan kali ini saya tidak akan membahas mengenai web atau programming dulu,…
+description: Cara menghubungkan dua jaringan berbeda dengan satu router di Cisco Packet Tracer, plus pengertian routing statis serta kelebihan dan kekurangannya.
 wp_id: 2677
 authors:
 - dalpan
 ---
 
-Oit lurrr.. apa kabar ? Pada pembahasan kali ini saya tidak akan membahas mengenai web atau [programming](/atribut-pemrograman-bahasa-c-tegal1337/) dulu, namun mengenai Jaringan Komputer yang juga termasuk mata kuliah saya. Langsung saja ke pembahasan.
+Kali ini saya tidak membahas web atau [pemrograman](/atribut-pemrograman-bahasa-c-tegal1337/), melainkan jaringan komputer, yang juga salah satu mata kuliah saya. Topiknya: **routing dengan satu router menggunakan Cisco Packet Tracer**.
 
-Awal yang menarik yang akan saya bahas ini berjudul “Routing dengan Satu Router Menggunakan Cisco Packet Tracer”
+## Apa itu routing?
 
-Pembahasan pertama “**Apa itu Routing ?**“
+**Routing** adalah proses memilih jalur untuk mengirim paket data dari satu jaringan ke jaringan lain. Perangkat yang melakukannya disebut **router**. Router menyimpan **tabel routing**, yaitu daftar jaringan tujuan dan ke mana paket harus diteruskan untuk mencapainya.
 
-Routing static adalah jenis routing yang dilakukan admin/pengelola jaringan untuk mengkonfigurasi informasi tentang jaringan yang dituju secara manual. Ciri-ciri routing statis adalah sebagai berikut:
+Isi tabel routing bisa berasal dari tiga sumber:
 
-- jalur spesifik ditentukan oleh admin jaringan
-- pengisian tabel routing dilakukan secara manual oleh admin jaringan
-- biasanya digunakan untuk jaringan berskala kecil
+- **Directly connected**, yaitu jaringan yang terhubung langsung ke interface router. Router otomatis mengenalinya begitu interface diberi alamat IP dan diaktifkan.
+- **Routing statis**, yaitu rute yang ditulis manual oleh admin jaringan dengan perintah `ip route`.
+- **Routing dinamis**, yaitu rute yang dipelajari otomatis dari router lain lewat protokol seperti RIP, OSPF, atau EIGRP.
 
-Cara kerja routing statis ada 3 bagian yaitu:
+### Routing statis
 
-- Konfigurasi router yang dilakukan oleh admin jaringan
-- Router melakukan routing berdasarkan informasi yang diterima dari tabel routing
-- Admin Jaringan menggunakan perintah ip route secara manual untuk konfigurasi router dengan routing statis dan routing statis berguna untuk melewatkan paket data yang ada pada jaringan.
+Ciri-ciri routing statis:
 
-Ada beberapa parameter yang ada pada routing, yakni:
+- jalur ditentukan sendiri oleh admin jaringan;
+- tabel routing diisi secara manual;
+- biasanya dipakai untuk jaringan berskala kecil atau rute yang jarang berubah.
 
-- Destination, adalah alat tujuan dan network mask dan biasanya diisi dengan 0.0.0.0/0 untuk semua jaringan
-- Gateway adalah datagram yang dapat dicapai melalui antarmuka
-- Pref. Source adalah alamat tujuan paket dan meninggalkan roter melalui alamat IP
-- Distance (0-255) adalah jarak administrator jaringan dari router
+Parameter utama sebuah rute statis di Cisco:
 
-Keuntungan menggunakan Routing static
+- **Network tujuan dan subnet mask**, misalnya `192.168.3.0 255.255.255.0`. Rute `0.0.0.0 0.0.0.0` disebut *default route*, yang dipakai untuk semua tujuan yang tidak ada di tabel.
+- **Next hop**, yaitu alamat IP router berikutnya, atau **exit interface**, yaitu interface tempat paket dikeluarkan.
+- **Administrative distance** (0 sampai 255), yaitu tingkat kepercayaan terhadap sebuah sumber rute. Semakin kecil, semakin diutamakan. Rute statis bawaannya bernilai 1.
 
-- Meringankan kinerja processor router
-- Tidak ada bandwidth yang diguanakn untuk pertukaran informasi dari tabel isi routing pada saat pengiriman paket
-- Routing statis lebih aman dibandingkan routing dinamis
-- Routing Statis kebal dari segala usaha hacker untuk men-spoof dengan tujuan membajak traffik
+**Kelebihan routing statis:**
 
-Kerugian Menggunakan routing static
+- Tidak membebani prosesor router.
+- Tidak ada *bandwidth* yang terpakai untuk bertukar informasi routing antar-router.
+- Lebih terkendali, karena router tidak menerima informasi rute dari router lain. Ini menutup risiko serangan yang menyuntikkan rute palsu lewat protokol routing dinamis.
 
-- Administrator jaringan harus mengetahui semua informasi dari masing-masing router yang digunakan
-- Hanya dapat digunakan untuk jaringan berskala kecil
-- Admisnistrasinya cukup rumit dibanding routing dinamis, terlebih jika banyak router yang harus dikonfigurasi secara manual
-- Rentan terhadap kesalahan saat entri data routing statis yang dilakukan secara manual.
+**Kekurangan routing statis:**
 
-Lanjut ke langkah pembuatan, pertama siapakan dulu bahanya seperti :
+- Admin harus mengetahui seluruh jaringan yang ada di setiap router.
+- Kurang cocok untuk jaringan besar.
+- Pengelolaannya merepotkan jika routernya banyak, karena semuanya dikonfigurasi manual.
+- Rawan salah ketik, dan tidak otomatis mencari jalur lain ketika sebuah jalur putus.
+
+## Praktik: menghubungkan dua jaringan dengan satu router
+
+Dalam topologi ini, kedua jaringan terhubung langsung ke router yang sama. Router sudah otomatis tahu kedua jaringan tersebut (*directly connected*), jadi **tidak perlu** menulis rute statis. Rute statis baru dibutuhkan ketika ada jaringan di balik router lain.
+
+Bahan yang disiapkan:
 
 1. Cisco Packet Tracer
-2. Emulator PC 4 Buah
-3. Emulator Switch 2 Buah
-4. Emulator Router 1 Buah
+2. 4 buah PC
+3. 2 buah switch
+4. 1 buah router
 
-Step by Step :
+### 1. Membuat topologi
 
-**1. Membuat Topologi**
-
-Susun dan tentukan ip dari device yang akan digunakan. Terlihat pada gambar dibawah, konfigurasi belum dilakukan karena kebel yang menghubungkan device belum berwarna hijau
+Susun perangkat dan tentukan alamat IP masing-masing. Pada gambar di bawah, kabel belum berwarna hijau karena konfigurasi belum dilakukan.
 
 [![](Routing1-faff05.jpg)](Routing1-faff05.jpg)
 
-Keterangan :
+Keterangan:
 
-- 4 Buah Emulator PC
-- 2 Buah Emulator Switch (Pilih yang berjenis Switch-PT)
-- 1 Buah Emulator Router (Pilih yang berjenis Router-PT)
-- Masing-masing koneksikan menggunakan Emulator kabel Stright
+- 4 buah PC
+- 2 buah switch (pilih jenis **Switch-PT**)
+- 1 buah router (pilih jenis **Router-PT**)
+- Semua dihubungkan dengan kabel **straight-through**
 
-Mengatur IP Addres setiap PC :
+Atur alamat IP setiap PC:
 
 [![](Routing2-c4b7e2.jpg)](Routing2-c4b7e2.jpg)
 
@@ -84,39 +86,41 @@ Mengatur IP Addres setiap PC :
 - PC1 = 192.168.1.2
 - PC2 = 192.168.2.1
 - PC3 = 192.168.2.2
-- Dengan Subnet Mask sama semua yaitu 255.255.255.0
+- Subnet mask semuanya 255.255.255.0
 
-**2. Configurasi Router**
+### 2. Konfigurasi router
 
-Klik router emulatornya, kemudian pilih CLI, Kemudian konfigurasi sebagai berikut :
+Klik router, pilih tab **CLI**, lalu konfigurasikan seperti berikut.
 
-Configurasi router untuk switch 1 :
+Interface yang terhubung ke switch 1:
 
 [![](Routing3-f27661.jpg)](Routing3-f27661.jpg)
 
-```
+```text
 Router>enable
 Router#configure terminal
 Router(config)#interface fa0/0
 Router(config-if)#ip address 192.168.1.254 255.255.255.0
 Router(config-if)#no shutdown
+Router(config-if)#exit
 ```
 
-Configurasi router untuk switch 2 :
+Interface yang terhubung ke switch 2:
 
 [![](Routing4-52ddc1.jpg)](Routing4-52ddc1.jpg)
 
-```
-Router#configure terminal
-Enter configuration commands, one per line. End with CNTL/Z.
+```text
 Router(config)#interface fa1/0
 Router(config-if)#ip address 192.168.2.254 255.255.255.0
 Router(config-if)#no shutdown
+Router(config-if)#end
 ```
 
-**3. Mengatur Subnet Mask**
+Cek tabel routing dengan `show ip route`. Kedua jaringan akan muncul dengan kode `C` (*connected*).
 
-Sampai disini connection sudah berwarna hijau semua, tapi yang diinginkan adalah menyambungkan antara pc0 dan pc lain yang beda jaringan, maka tahap selanjutnya menambahkan Default Gateway pada masing-masing PC
+### 3. Mengatur default gateway
+
+Sampai di sini semua koneksi sudah berwarna hijau. Tapi agar PC di satu jaringan bisa berkomunikasi dengan PC di jaringan lain, setiap PC perlu tahu ke mana mengirim paket untuk jaringan di luar jaringannya sendiri. Caranya dengan mengisi **Default Gateway** di setiap PC dengan alamat IP interface router di jaringan masing-masing:
 
 [![](Routing5-5fdc08.jpg)](Routing5-5fdc08.jpg)
 
@@ -125,11 +129,16 @@ Sampai disini connection sudah berwarna hijau semua, tapi yang diinginkan adalah
 - PC2 = 192.168.2.254
 - PC3 = 192.168.2.254
 
-Untuk mengetes apakah sudah terkoneksi, bias menggunakan paket ping  
-Contoh mengirim paket ping dari pc0 ke pc3 : ping 192.168.2.2
+### 4. Uji koneksi
+
+Uji dengan perintah `ping`. Contoh dari PC0 ke PC3:
+
+```text
+ping 192.168.2.2
+```
 
 [![](Routing6-c16d34.jpg)](Routing6-c16d34.jpg)
 
-Untuk melakukan konfigurasi membangun jaringan router kali ini tidak cukup rumit, asalkan kita mau membaca dan memahami tutorial dan mau membaca berulang-ulang apabila kita belum bisa memahaminya.
+Jika ada balasan (*reply*), kedua jaringan sudah terhubung. Balasan pertama kadang *timeout* karena router masih memproses ARP, dan itu wajar.
 
-Sekian terima kasih.
+Konfigurasinya tidak terlalu rumit, asalkan kita mau membaca dan memahami langkahnya, dan mengulang praktik kalau belum paham.
