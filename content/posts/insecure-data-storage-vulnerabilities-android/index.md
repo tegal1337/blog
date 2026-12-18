@@ -1,9 +1,9 @@
 ---
 title: Insecure Data Storage Vulnerabilities – Android
 date: '2024-05-25T09:33:49+07:00'
-lastmod: '2024-05-25T09:33:49+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /insecure-data-storage-vulnerabilities-android/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Android
 - Infosec
@@ -14,7 +14,7 @@ tags:
 - Infosec
 - Mobile Pentest
 - Sensitive Data Exposure
-description: Insecure Data Storage atau Penyimpanan Data yang Tidak Aman adalah salah satu masalah keamanan yang sering ditemukan dalam…
+description: 'Mengenal insecure data storage di Android, yaitu shared preferences, internal dan external storage, serta SQLite, lewat praktik di aplikasi DIVA dan cara menyimpan data sensitif dengan aman.'
 wp_id: 4743
 cover:
   image: Blue-and-Pink-Grainy-Gradient-Dreamy-Futuristic-Modern-Mobile-App-Presentation.png
@@ -24,13 +24,13 @@ authors:
 - dalpan
 ---
 
-Insecure Data Storage atau Penyimpanan Data yang Tidak Aman adalah salah satu masalah keamanan yang sering ditemukan dalam pengembangan aplikasi Android. Masalah ini terjadi ketika data sensitif seperti informasi pribadi pengguna, kata sandi, token otentikasi, dan sebagainya disimpan secara tidak aman pada perangkat. Berikut adalah beberapa tempat penyimpanan yang sering digunakan di Android dan risiko yang terkait :
+*Insecure data storage* (penyimpanan data yang tidak aman) adalah salah satu masalah keamanan yang paling sering ditemukan di aplikasi Android. Masalah ini terjadi ketika data sensitif, seperti data pribadi pengguna, password, atau token autentikasi, disimpan di perangkat tanpa perlindungan. Berikut beberapa tempat penyimpanan yang umum dipakai di Android beserta risikonya:
 
 #### 1. **Shared Preferences**
 
-- **Description :** Shared Preferences digunakan untuk menyimpan data dalam pasangan kunci-nilai (key-value pair).
-- **Risk :** Data disimpan dalam bentuk teks biasa (plaintext) di file XML di dalam direktori penyimpanan aplikasi. Data ini bisa diakses oleh aplikasi lain jika perangkat di-root atau jika ada kerentanan lainnya.
-- **Insecure Code :**
+- **Deskripsi:** menyimpan data dalam pasangan kunci-nilai (*key-value*).
+- **Risiko:** data disimpan sebagai teks biasa (*plaintext*) di file XML di direktori privat aplikasi (`/data/data/<package>/shared_prefs/`). Data ini bisa dibaca jika perangkat di-root, lewat backup (`android:allowBackup="true"`), atau lewat kerentanan lain.
+- **Contoh kode yang tidak aman:**
 
 ```
 SharedPreferences prefs = getSharedPreferences("MyPrefs", MODE_PRIVATE);
@@ -42,9 +42,9 @@ editor.apply();
 
 #### 2. **Internal Storage**
 
-- **Description :** Internal Storage digunakan untuk menyimpan file yang hanya dapat diakses oleh aplikasi itu sendiri.
-- **Risk :** Meski lebih aman daripada penyimpanan eksternal, data tetap bisa diakses jika perangkat di-root. Data sensitif tidak dienkripsi secara default.
-- **Insecure Code :**
+- **Deskripsi:** menyimpan file di direktori privat yang hanya bisa diakses aplikasi itu sendiri.
+- **Risiko:** lebih aman daripada penyimpanan eksternal, tapi isinya tidak dienkripsi oleh aplikasi dan tetap bisa dibaca jika perangkat di-root atau lewat backup.
+- **Contoh kode yang tidak aman:**
 
 ```
 String filename = "myfile.txt";
@@ -61,9 +61,9 @@ e.printStackTrace();
 
 #### 3. **External Storage**
 
-- **Description :** External Storage adalah penyimpanan yang bisa diakses oleh semua aplikasi dan pengguna, biasanya berupa SD card atau penyimpanan sekunder lainnya.
-- **Risk :** Data yang disimpan di sini bisa diakses oleh aplikasi lain dan pengguna lain. Data tidak dienkripsi secara default dan sangat rentan terhadap pencurian data.
-- **Insecure Code :**
+- **Deskripsi:** penyimpanan bersama, seperti `/sdcard` atau kartu SD, yang bisa diakses pengguna dan aplikasi lain.
+- **Risiko:** file di sini bisa dibaca aplikasi lain yang punya izin penyimpanan dan bisa disalin lewat USB. Sejak Android 10 aksesnya dibatasi *scoped storage*, tapi penyimpanan eksternal tetap bukan tempat untuk data sensitif.
+- **Contoh kode yang tidak aman:**
 
 ```
 String filename = "myfile.txt";
@@ -80,9 +80,9 @@ e.printStackTrace();
 
 #### 4. **SQLite Database**
 
-- **Description :** SQLite adalah database lokal yang sering digunakan untuk menyimpan data aplikasi dalam bentuk tabel.
-- **Risk :** Data disimpan dalam bentuk plaintext di dalam file database di penyimpanan internal. Jika perangkat di-root atau file database dibaca oleh aplikasi lain, data sensitif dapat terekspos.
-- **Insecure Code :**
+- **Deskripsi:** database lokal untuk menyimpan data aplikasi dalam bentuk tabel.
+- **Risiko:** isi database tersimpan *plaintext* di direktori privat aplikasi (`/data/data/<package>/databases/`). Jika perangkat di-root atau file database bocor, data sensitif langsung terbaca.
+- **Contoh kode yang tidak aman:**
 
 ```
 SQLiteDatabase db = this.openOrCreateDatabase("MyDatabase", MODE_PRIVATE, null);
@@ -90,43 +90,43 @@ db.execSQL("CREATE TABLE IF NOT EXISTS Users (username VARCHAR, password VARCHAR
 db.execSQL("INSERT INTO Users (username, password) VALUES ('tegalsec', 'mypassword');");
 ```
 
-### Exploiting the Insecure Data Storage
+### Exploiting insecure data storage
 
-Untuk praktiknya, saya menggunakan aplikasi Damn Insecure Vulnerable Application (DIVA) (<https://github.com/payatu/diva-android>)
+Untuk praktik, saya memakai aplikasi [DIVA (Damn Insecure and Vulnerable App)](https://github.com/payatu/diva-android). Langkah membaca data di bawah membutuhkan perangkat yang sudah di-root atau emulator.
 
 ### Practical #1
 
 #### Step 1 : Decompile the App
 
-Untuk melihat bagaimana aplikasi menyimpan data, kita perlu mendekompilasi aplikasi tersebut. Kita dapat menggunakan jadx untuk melakukan dekompilasi.
+Untuk melihat cara aplikasi menyimpan data, dekompilasi aplikasinya dengan jadx.
 
 - [Download JADX](https://github.com/skylot/jadx)
 
 ![](Screenshot_63.png)
 
-Dari kode di atas, kita memahami bahwa Diva menggunakan PreferenceManager untuk menyimpan data plaintext. *‘**PreferenceManager’* menyimpan data dalam format XML pada path aplikasi.
+Dari kode di atas terlihat DIVA memakai `PreferenceManager` untuk menyimpan kredensial dalam bentuk *plaintext*. `PreferenceManager` menyimpan data sebagai file XML di direktori aplikasi.
 
 #### Step 2 : Input Credential
 
-Masukkan beberapa data acak ke dalam aplikasi untuk melihat bagaimana data tersebut disimpan.
+Masukkan data acak ke aplikasi untuk melihat bagaimana data itu disimpan.
 
 ![](Screenshot_64.png)
 
 #### Step 3: Access Stored Data
 
-Aplikasi mana pun yang memiliki akses root dapat membaca informasi sensitif tersebut. Untuk melihat informasi sensitif, pergilah ke:
+Siapa pun yang memiliki akses root bisa membaca data tersebut. Lewat `adb shell` dengan akses root, buka file:
 
-`data/data/jakhar.aseem.diva/shared_prefs/jakhar.aseem.diva_prefernces.xml`
+`/data/data/jakhar.aseem.diva/shared_prefs/jakhar.aseem.diva_preferences.xml`
 
-### Remidiation
+### Remediasi
 
-Gunakan EncryptedSharedPreferences API atau algoritma enkripsi lainnya untuk menyimpan informasi sensitif. Dengan menggunakan cara ini, informasi sensitif akan dienkripsi sehingga lebih aman dari akses yang tidak sah.
+Jangan simpan password di perangkat. Jika harus menyimpan data sensitif seperti token, enkripsi dulu dengan kunci yang disimpan di **Android Keystore**, misalnya menggunakan library Tink. `EncryptedSharedPreferences` dulu menjadi pilihan umum, tapi library Jetpack Security-nya kini sudah *deprecated*.
 
 ### Practical #2
 
 #### Step 1 : Decompile the App
 
-Gunakan JADX untuk mendekompilasi aplikasi.
+Dekompilasi aplikasi dengan jadx. Kali ini kredensial disimpan ke database SQLite.
 
 ![](Screenshot_66.png)
 
@@ -138,36 +138,36 @@ Masukkan kredensial ke dalam aplikasi.
 
 #### Step 3: Read file in Database
 
-Untuk membaca file dari database, pindah ke sistem file aplikasi:
+Buka direktori database aplikasi:
 
-`data/data/jakhar.aseem.diva/databases`
+`/data/data/jakhar.aseem.diva/databases`
 
-Dari file database, kita dapat melihat bahwa kredensial disimpan dalam plaintext.
+Buka file database-nya dengan `sqlite3`. Terlihat kredensial disimpan dalam *plaintext*.
 
-### Remidiation
+### Remediasi
 
-Gunakan SQLCipher untuk menambahkan kemampuan enkripsi ke SQLite, atau enkripsi data sensitif menggunakan algoritma kriptografi yang aman sebelum menyimpannya ke dalam basis data. Dengan menggunakan cara ini, data sensitif akan terenkripsi dan lebih aman dari akses yang tidak sah.
+Gunakan SQLCipher untuk mengenkripsi seluruh database SQLite, atau enkripsi kolom sensitif dengan algoritma yang aman (misalnya AES-GCM) dan kunci dari Android Keystore sebelum disimpan.
 
 ### Practical #3
 
 #### Step 1 : Decompile the App
 
-Gunakan JADX untuk mendekompilasi aplikasi.
+Dekompilasi lagi dengan jadx. Kali ini kredensial ditulis ke sebuah file sementara.
 
 ![](Screenshot_70.png)
 
 #### Step 2: Input Credential
 
-Masukkan beberapa data acak untuk melihat bagaimana aplikasi menyimpan data sensitif.
+Masukkan data acak untuk melihat bagaimana aplikasi menyimpannya.
 
 ![](Screenshot_69.png)
 
 #### Step 3: Read File
 
-Lihat file yang disimpan oleh aplikasi.
+Buka file yang dibuat aplikasi. Isinya kredensial dalam *plaintext*.
 
 ![](Screenshot_68.png)
 
-### Remidiation
+### Remediasi
 
-Gunakan algoritma hash seperti MD5 atau SHA1 untuk mencegah penyimpanan data plaintext. Dengan menggunakan hashing, data akan terlindungi dengan lebih baik karena tidak dapat diubah kembali menjadi plaintext dengan mudah.
+Jangan menulis data sensitif ke file sementara. Jika data memang harus disimpan, enkripsi dengan kunci dari Android Keystore. Jika tujuannya hanya memverifikasi password, simpan hash-nya dengan algoritma khusus password seperti Argon2, bcrypt, atau PBKDF2 dengan *salt*. Jangan pakai MD5 atau SHA-1, karena keduanya terlalu cepat dan mudah di-*crack*.

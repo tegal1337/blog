@@ -1,9 +1,9 @@
 ---
 title: Dumping Android Application Memory
 date: '2024-05-15T22:35:40+07:00'
-lastmod: '2024-05-15T22:43:19+07:00'
+lastmod: '2026-12-14T03:00:00+07:00'
 url: /dumping-android-application-memory/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Android
 - Infosec
@@ -13,7 +13,7 @@ tags:
 - Dumping Memory
 - Infosec
 - Mobile Pentest
-description: “Dumping Android Application Memory” mengacu pada proses ekstraksi atau pengambilan data yang tersimpan dalam memori sebuah aplikasi Android.…
+description: 'Cara melakukan dumping memori aplikasi Android dengan Frida dan Fridump, lalu menganalisis hasilnya untuk menemukan data sensitif seperti kredensial yang tertinggal.'
 wp_id: 4688
 cover:
   image: Blue-Futuristic-Technology-Presentation.png
@@ -23,22 +23,20 @@ authors:
 - dalpan
 ---
 
-“Dumping Android Application Memory” mengacu pada proses ekstraksi atau pengambilan data yang tersimpan dalam memori sebuah aplikasi Android. Ketika sebuah aplikasi dijalankan, data penting seperti variabel, objek, dan struktur data lainnya disimpan dalam memori untuk digunakan selama proses eksekusi aplikasi. Dumping memory memungkinkan peneliti keamanan atau pengembang untuk mengakses dan menganalisis data yang disimpan dalam memori aplikasi tersebut.
+*Dumping Android application memory* adalah proses mengambil isi memori sebuah aplikasi Android yang sedang berjalan. Selama aplikasi berjalan, variabel, objek, dan struktur data lainnya tersimpan di memori. Dengan memory dump, peneliti keamanan atau developer bisa menganalisis data tersebut.
 
-Tujuan dari dumping memori aplikasi Android dapat bervariasi, termasuk analisis keamanan, pemecahan masalah, atau penelitian forensik. Dengan mengambil snapshot memori aplikasi, peneliti atau pengembang dapat mengidentifikasi potensi kerentanan keamanan, memahami perilaku aplikasi, atau mengeksplorasi interaksi dengan sistem operasi dan perangkat keras.
+Tujuannya bisa untuk analisis keamanan, *debugging*, atau forensik. Dari *snapshot* memori, kita bisa menemukan data sensitif yang tertinggal dan memahami perilaku aplikasi.
 
-Ketika berurusan dengan aplikasi Android yang menangani informasi yang sangat sensitif, sangat penting untuk memastikan bahwa aplikasi tidak menyimpan data dalam memori lebih lama dari yang diperlukan. Hal ini untuk mencegah potensi pelanggaran keamanan, karena penyerang mungkin memanfaatkan dump memori untuk mengakses informasi sensitif. Dalam artikel ini, saya akan mencoba menjelajahi proses dumping memori aplikasi Android menggunakan Fridump.
+Aplikasi yang menangani data sangat sensitif, seperti aplikasi perbankan, sebaiknya tidak menyimpan data itu di memori lebih lama dari yang diperlukan, karena penyerang dengan akses ke perangkat bisa memanfaatkan memory dump untuk mencurinya. Di artikel ini saya mencoba proses dumping memori aplikasi Android menggunakan Fridump.
 
-Prerequisites :
+Kebutuhan:
 
 - Device yang telah diroot ataupun emulator seperti [Genymotion](https://www.genymotion.com/)
 - [Android Debug Bridge (ADB)](https://developer.android.com/tools/adb)
 - [Frida server](https://frida.re/)
 - [Fridump](https://github.com/Nightbringer21/fridump)
 
-Disini saya anggap kalian sudah mempersiapkan semua keperluan diatas, kita lanjut kebagian exploitasi
-
-Jalankan Frida-server nya
+Saya anggap semua kebutuhan di atas sudah siap. Pastikan versi frida-server di perangkat sama dengan versi Frida di komputer, lalu jalankan frida-server:
 
 ```
 └─$ adb shell
@@ -52,7 +50,7 @@ vbox86p:/data/local/tmp #
 
 ![](Screenshot_47.png)
 
-Kembali ke terminal, kita bisa memeriksa koneksi ke server Frida dengan menggunakan perintah `frida-ps` dengan opsi `-U`
+Di terminal komputer, cek koneksi ke frida-server dengan `frida-ps -U` (`-U` berarti perangkat USB):
 
 ```
 frida-ps -U
@@ -60,7 +58,7 @@ frida-ps -U
 
 ![](Screenshot_46.png)
 
-Setelah mendapatkan nama aplikasi, mari kita jalankan Fridump.
+Setelah mendapat nama proses aplikasinya, jalankan Fridump. Opsi `-s` membuat Fridump sekaligus mengekstrak string dari hasil dump:
 
 ```
 python3 fridump.py -U -s InsecureBankv2
@@ -68,16 +66,13 @@ python3 fridump.py -U -s InsecureBankv2
 
 ![](Screenshot_45.png)
 
-Setelah berhasil melakukan dumping memory, langkah selanjutnya adalah menganalisis isinya. Dump memory mengandung banyak informasi seperti string, code fragments, dan data sensitif. Berikut adalah beberapa teknik untuk menganalisisnya :
+Setelah dump selesai, langkah berikutnya adalah menganalisis isinya. Memory dump berisi banyak hal, dari string, potongan kode, sampai data sensitif. Beberapa teknik analisisnya:
 
-1. **String Analys** : Cari string yang mungkin mengandung informasi sensitif seperti password, apikey, atau encryption key.
-2. **Code Analys** : Temukan code fragments atau tanda *signature* yang bisa mengungkap logika aplikasi atau vulnerability.
-3. **Network Connection Analys**: Identifikasi open network atau perintah yang baru dieksekusi yang bisa menunjukkan malicious activity.
-4. **Process Analys** : Tentukan proses apa saja yang berjalan saat dumping dibuat dan identifikasi proses yang mencurigakan atau unauthorized processes.
+1. **Analisis string:** cari string yang mungkin berisi password, token, API key, atau kunci enkripsi.
+2. **Analisis data aplikasi:** cari sisa respons API, data pribadi pengguna, atau data transaksi yang seharusnya sudah dihapus dari memori.
+3. **Analisis kode dan pola:** cari potongan kode, URL endpoint, atau pola yang mengungkap logika aplikasi.
 
-Sebagai contoh disini saya akan mencoba melakukan String Analys secara sederhana,
-
-Setelah dumping nantinya akan muncul sebuah folder dump yang dimana berisikan berbagai file salah satunya adalah *strings.txt*
+Sebagai contoh, saya akan melakukan analisis string sederhana. Hasil dump disimpan di folder `dump`, yang salah satu isinya adalah `strings.txt`:
 
 ```
 ls | grep -i 'string'
@@ -85,18 +80,18 @@ ls | grep -i 'string'
 
 ![](Screenshot_49.png)
 
-Disini saya coba analisis sekilas dengan mencoba mencari username ‘dinesh’, dan hasilnya menunjukan seperti dibawah ini
+Saya mencari username `dinesh` (akun bawaan InsecureBankv2), dan hasilnya seperti di bawah ini:
 
 ```
-cat strings.txt | grep -a 'dinesh'
+grep -a 'dinesh' strings.txt
 ```
 
 ![](Screenshot_48.png)
 
-Sedikit kesimpulan dari artikel ini, Dumping memori adalah teknik untuk mengekstrak data dari memori aplikasi yang sedang berjalan, sering digunakan dalam pengujian keamanan untuk menemukan data sensitif. Fridump adalah tools penting dalam keamanan aplikasi, namun harus digunakan dengan tanggung jawab.
+Kesimpulannya, memory dumping adalah teknik mengambil data dari memori aplikasi yang sedang berjalan, dan sering dipakai dalam pengujian keamanan untuk menemukan data sensitif yang tertinggal. Dari sisi developer, mitigasinya antara lain: simpan rahasia di `char[]` atau `byte[]` lalu timpa isinya setelah dipakai (jangan di `String` yang tidak bisa dihapus), minimalkan berapa lama data sensitif berada di memori, dan tambahkan deteksi root serta Frida untuk aplikasi berisiko tinggi. Fridump adalah tool yang berguna, tapi harus dipakai secara bertanggung jawab.
 
 Referensi :
 
-- [Manage your app’s memory  |  App quality  |  Android Developers](https://developer.android.com/topic/performance/memory)
+- [Manage your app’s memory  |  App quality  |  Android Developers](https://developer.android.com/topic/performance/memory)
 - [Testing Memory for Sensitive Data – OWASP Mobile Application Security](https://mas.owasp.org/MASTG/tests/android/MASVS-STORAGE/MASTG-TEST-0011/#static-analysis)
 - [Dumping Android application memory with fridump » Security Grind](https://securitygrind.com/dumping-android-application-memory-with-fridump/)
