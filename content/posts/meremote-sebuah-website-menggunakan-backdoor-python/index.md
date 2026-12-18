@@ -3,7 +3,7 @@ title: Meremote Sebuah Website Menggunakan Backdoor (Python)
 date: '2020-01-10T16:39:00+07:00'
 lastmod: '2020-01-10T16:39:00+07:00'
 url: /meremote-sebuah-website-menggunakan-backdoor-python/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Backdoor
 - PHP

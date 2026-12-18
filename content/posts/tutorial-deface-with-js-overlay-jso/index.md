@@ -3,7 +3,7 @@ title: Tutorial Deface with JS Overlay (JSO)
 date: '2016-11-13T18:19:00+07:00'
 lastmod: '2026-12-09T03:18:31+07:00'
 url: /tutorial-deface-with-js-overlay-jso/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Deface
 - Exploit

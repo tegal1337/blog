@@ -3,7 +3,7 @@ title: WordPress Add Admin without Login (Shell Backdoor)
 date: '2020-12-11T14:22:00+07:00'
 lastmod: '2021-02-04T13:11:26+07:00'
 url: /wordpress-add-admin-without-login-shell-backdoor/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Backdoor
 - Tutorials

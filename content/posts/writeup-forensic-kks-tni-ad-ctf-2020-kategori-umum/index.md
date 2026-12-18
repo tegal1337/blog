@@ -3,7 +3,7 @@ title: WriteUp Forensic KKS TNI-AD | CTF 2020 Kategori (Umum)
 date: '2020-11-25T17:19:00+07:00'
 lastmod: '2021-02-03T19:39:14+07:00'
 url: /writeup-forensic-kks-tni-ad-ctf-2020-kategori-umum/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - CTF
 - Forensic

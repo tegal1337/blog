@@ -3,7 +3,7 @@ title: 'Pretexta: “Hacker Notes” Tidak Sepenuhnya Teknis'
 date: '2026-01-19T17:11:30+07:00'
 lastmod: '2026-01-20T00:45:36+07:00'
 url: /pretexta-hacker-notes-tidak-sepenuhnya-teknis/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Infosec
 tags:

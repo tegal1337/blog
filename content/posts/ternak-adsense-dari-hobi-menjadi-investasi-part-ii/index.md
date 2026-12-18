@@ -3,7 +3,7 @@ title: Ternak Adsense ? Dari Hobi Menjadi Investasi Part II
 date: '2018-04-12T22:33:00+07:00'
 lastmod: '2022-01-16T07:47:35+07:00'
 url: /ternak-adsense-dari-hobi-menjadi-investasi-part-ii/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Info IT
 - Tutorial

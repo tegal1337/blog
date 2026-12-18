@@ -3,7 +3,7 @@ title: 'Post-Sovereign Data: Ketika Data WNI Tunduk ke Hukum AS'
 date: '2025-07-23T19:32:53+07:00'
 lastmod: '2025-07-23T19:32:53+07:00'
 url: /post-sovereign-data-ketika-data-wni-tunduk-ke-hukum-as/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Data Security
 - Opini

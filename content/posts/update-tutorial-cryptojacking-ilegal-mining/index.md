@@ -3,7 +3,7 @@ title: '[Update] Tutorial Cryptojacking | Ilegal Mining'
 date: '2019-01-13T05:40:00+07:00'
 lastmod: '2019-01-13T05:40:00+07:00'
 url: /update-tutorial-cryptojacking-ilegal-mining/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Cryptocoin
 - Cryptocurency

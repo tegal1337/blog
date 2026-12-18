@@ -3,7 +3,7 @@ title: Ternak Akun Adsense Dengan Shell Backdoor
 date: '2018-07-23T16:22:00+07:00'
 lastmod: '2018-07-23T16:22:00+07:00'
 url: /ternak-akun-adsense-dengan-shell-backdoor/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Adsense
 - Blogging

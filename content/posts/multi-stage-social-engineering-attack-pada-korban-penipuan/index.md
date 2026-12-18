@@ -3,7 +3,7 @@ title: Multi-Stage Social Engineering Attack pada Korban Penipuan
 date: '2025-08-13T05:55:53+07:00'
 lastmod: '2025-08-13T06:10:13+07:00'
 url: /multi-stage-social-engineering-attack-pada-korban-penipuan/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Security Awareness
 tags:

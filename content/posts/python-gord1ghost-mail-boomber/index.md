@@ -3,7 +3,7 @@ title: '[Python] Gord1Ghost Mail Boomber'
 date: '2018-03-20T09:50:00+07:00'
 lastmod: '2022-01-16T07:47:39+07:00'
 url: /python-gord1ghost-mail-boomber/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Tools
 tags: []

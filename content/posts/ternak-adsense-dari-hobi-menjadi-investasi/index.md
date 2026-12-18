@@ -3,7 +3,7 @@ title: Ternak Adsense ? Dari Hobi Menjadi Investasi
 date: '2018-03-14T09:28:00+07:00'
 lastmod: '2022-01-16T07:47:50+07:00'
 url: /ternak-adsense-dari-hobi-menjadi-investasi/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Info IT
 tags: []

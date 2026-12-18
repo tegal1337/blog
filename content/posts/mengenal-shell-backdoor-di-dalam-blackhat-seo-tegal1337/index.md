@@ -3,7 +3,7 @@ title: Mengenal Shell Backdoor di Dalam Blackhat SEO | Tegal1337
 date: '2019-12-09T08:26:00+07:00'
 lastmod: '2019-12-09T08:26:00+07:00'
 url: /mengenal-shell-backdoor-di-dalam-blackhat-seo-tegal1337/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - Backdoor
 - News

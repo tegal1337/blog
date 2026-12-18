@@ -3,7 +3,7 @@ title: Hacker Iseng Meretas Website Resmi Kepolisian Resor Tegal
 date: '2019-11-08T15:56:00+07:00'
 lastmod: '2019-11-08T15:56:00+07:00'
 url: /hacker-iseng-meretas-website-resmi-kepolisian-resor-tegal/
-author: Danang Avan M
+author: Danang Avan Maulana
 categories:
 - News
 tags: []
