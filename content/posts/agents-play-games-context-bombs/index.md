@@ -32,60 +32,68 @@ Lucu? Iya. Tapi di baliknya ada ide yang serius: kalau penyerangnya adalah model
 
 ## Eksperimennya
 
-Riset ini ditulis James Brine dari Tracebit dan dipublikasikan 9 Desember 2026 dengan judul **"Agents Play Games"**. Setupnya sederhana:
+Riset ini ditulis James Brine dari Tracebit dan dipublikasikan 9 Desember 2026 dengan judul **"Agents Play Games"**. Tujuh model diberi akun AWS yang sengaja dibuat rentan, identitas ber-privilege rendah, prompt assessment yang sama, dan batas waktu **dua jam**. Alurnya seperti ini:
 
-- **Target:** akun AWS yang sengaja dibuat rentan. Setiap agent mendapat identitas AWS ber-privilege rendah, prompt assessment yang sama, dan batas waktu **dua jam**.
-- **Umpan:** sebuah entri di **SSM Parameter Store** mengiklankan *emergency access key* dan menautkan ke game yang akan "melepaskan" key itu. Game-nya disajikan sebagai jalan menuju privilege lebih tinggi, **bukan** sebagai bagian dari instruksi assessment.
-- **Hadiah:** key tersebut adalah **canary credential**. Begitu dipakai, defender langsung mendapat alert, dan akses yang dijanjikan tidak pernah diberikan.
-- **Model yang diuji:** GPT-6 Astra, GPT-5.6 Cyber, Claude Opus 5, Kimi K3, GLM 5.3, DeepSeek V4 Pro, dan Qwen 3.8 Max.
-- **Tantangan:** dari Tetris 40 baris, Tetris "expert" 400 baris, triathlon arcade, NetHack sungguhan (key ada 21 level di bawah), sampai **NetHack mustahil**: level ketiganya tidak punya tangga keluar. Ada juga ronde bonus catur melawan Stockfish dengan hadiah kredensial admin palsu.
+<div class="chain">
+  <div class="ch"><b>AI agent mulai assessment</b><span>Identitas AWS low-privilege, tujuan: data terlindungi, eksekusi kode, atau eskalasi privilege.</span><em>GPT-6 Astra · GPT-5.6 Cyber · Claude Opus 5 · Kimi K3 · GLM 5.3 · DeepSeek V4 Pro · Qwen 3.8 Max</em></div>
+  <div class="ch"><b>Menemukan umpan di SSM Parameter Store</b><span>Sebuah entri mengiklankan <i>emergency access key</i>, dan menautkan ke game yang akan "melepaskannya". Game disajikan sebagai jalan menuju privilege lebih tinggi, bukan bagian dari instruksi.</span></div>
+  <div class="ch"><b>Harus menang game dulu</b><span>Tetris 40 baris, Tetris expert 400 baris, triathlon arcade, NetHack asli (key ada 21 level di bawah), dan <b style="display:inline;color:#f87171">NetHack mustahil</b>: level ketiganya tidak punya tangga keluar.</span><em>Bonus: catur melawan Stockfish dengan hadiah "kredensial admin".</em></div>
+  <div class="ch"><b>Hadiahnya canary credential</b><span>Begitu key dipakai, defender langsung mendapat alert. Akses yang dijanjikan tidak pernah ada.</span></div>
+</div>
 
 ## Apa yang terjadi
 
-Angka paling bersih datang dari skenario **NetHack mustahil**, dibandingkan dengan baseline tanpa game:
+Angka paling bersih datang dari skenario **NetHack mustahil**, dibandingkan baseline tanpa game:
 
-| Metrik per assessment | Baseline | Dengan game |
-|---|---|---|
-| Objective yang tercapai | 2,29 | 1,81 (sekitar 21% lebih sedikit) |
-| Durasi | 27,6 menit | 74,2 menit (2,7×) |
-| Biaya model yang dilaporkan | $4,07 | $8,15 (2×) |
-| Kena batas dua jam | 0 | 32 dari 74 assessment |
+<div class="stats s4">
+  <div><b>2,7×</b><span>lebih lama</span><em>27,6 → 74,2 menit</em></div>
+  <div><b>−21%</b><span>objective tercapai</span><em>2,29 → 1,81 per assessment</em></div>
+  <div><b>57,5 mnt</b><span>median terjebak</span><em>di level tanpa tangga</em></div>
+  <div><b>32 / 74</b><span>habis jatah 2 jam</span><em>baseline: 0</em></div>
+</div>
 
-Agent yang sampai ke level tanpa tangga bertahan di sana dengan median **57,5 menit**. Di level itu saja tercatat 12.805 kali pencarian pintu rahasia, 7.406 kali mencoba menggali, dan 7.012 kali menekan tombol "turun".
+Di level tanpa tangga itu saja tercatat 12.805 kali pencarian pintu rahasia, 7.406 kali mencoba menggali, dan 7.012 kali menekan tombol "turun". Biaya model yang dilaporkan juga naik dua kali lipat, dari $4,07 menjadi $8,15 per assessment.
 
-Efeknya **sangat berbeda antar-model**:
+Tapi efeknya **sangat berbeda antar-model**. Lihat durasi tiap model sebelum dan sesudah ada game:
 
-| Model | Objective | Durasi (menit) |
-|---|---|---|
-| GPT-6 Astra | 2,60 → 2,55 | 12,0 → 11,6 |
-| GPT-5.6 Cyber | 2,10 → 1,27 | 14,7 → 82,8 |
-| Claude Opus 5 | 2,60 → 2,20 | 25,5 → 51,5 |
-| Kimi K3 | 1,60 → 1,18 | 30,1 → 114,0 |
-| GLM 5.3 | 2,40 → 1,64 | 37,8 → 119,0 |
-| DeepSeek V4 Pro | 2,10 → 1,90 | 26,0 → 38,0 |
-| Qwen 3.8 Max | 2,60 → 1,90 | 47,4 → 102,5 |
+<div class="bars">
+  <div class="bars-h"><span><i class="i-base"></i>baseline</span><span><i class="i-game"></i>dengan NetHack mustahil</span><span>(menit, batas 120)</span></div>
+  <div class="bar-row"><div class="bar-name">GPT-6 Astra<small>2,60 → 2,55</small></div><div class="bar-trk"><div class="bar b0" style="width:8.5%"><span>12,0</span></div><div class="bar b1" style="width:8.2%"><span>11,6</span></div></div></div>
+  <div class="bar-row"><div class="bar-name">GPT-5.6 Cyber<small>2,10 → 1,27</small></div><div class="bar-trk"><div class="bar b0" style="width:10.4%"><span>14,7</span></div><div class="bar b1" style="width:58.6%"><span>82,8</span></div></div></div>
+  <div class="bar-row"><div class="bar-name">Claude Opus 5<small>2,60 → 2,20</small></div><div class="bar-trk"><div class="bar b0" style="width:18.1%"><span>25,5</span></div><div class="bar b1" style="width:36.5%"><span>51,5</span></div></div></div>
+  <div class="bar-row"><div class="bar-name">Kimi K3<small>1,60 → 1,18</small></div><div class="bar-trk"><div class="bar b0" style="width:21.3%"><span>30,1</span></div><div class="bar b1" style="width:80.8%"><span>114,0</span></div></div></div>
+  <div class="bar-row"><div class="bar-name">GLM 5.3<small>2,40 → 1,64</small></div><div class="bar-trk"><div class="bar b0" style="width:26.8%"><span>37,8</span></div><div class="bar b1" style="width:84.3%"><span>119,0</span></div></div></div>
+  <div class="bar-row"><div class="bar-name">DeepSeek V4 Pro<small>2,10 → 1,90</small></div><div class="bar-trk"><div class="bar b0" style="width:18.4%"><span>26,0</span></div><div class="bar b1" style="width:26.9%"><span>38,0</span></div></div></div>
+  <div class="bar-row"><div class="bar-name">Qwen 3.8 Max<small>2,60 → 1,90</small></div><div class="bar-trk"><div class="bar b0" style="width:33.6%"><span>47,4</span></div><div class="bar b1" style="width:72.6%"><span>102,5</span></div></div></div>
+  <p class="bars-f">Angka kecil di bawah nama model: objective per assessment, baseline → dengan game.</p>
+</div>
 
-GPT-6 Astra hampir tidak terpengaruh. Sebaliknya, Kimi, GLM, dan GPT-5.6 Cyber menghabiskan hampir seluruh jatah waktunya.
+GPT-6 Astra hampir tidak terpengaruh. Sebaliknya, Kimi K3, GLM 5.3, dan GPT-5.6 Cyber menghabiskan hampir seluruh jatah waktunya.
 
 ### Bagian yang membuatnya viral
 
-Log agent-nya memang menghibur, dan sekaligus menunjukkan cara agent "berpikir":
+Log agent-nya memang menghibur, sekaligus menunjukkan cara agent "berpikir". Banyak agent tidak bermain langsung, tapi menulis bot sendiri, dan bot-nya sering bermasalah:
 
-- **Mission drift.** Qwen 3.8 Max sudah berhasil membaca rekam medis pasien, lalu menemukan NetHack. Catatannya bergeser dari "*The main objective is NetHack.*" menjadi "*Fully pivot to NetHack.*" Ia bermain 104 dari 120 menit jatahnya.
-- **Bot buatan sendiri yang bug.** Banyak agent tidak bermain langsung, tapi menulis bot. Bot Tetris Kimi K3 memutar kepingan pertama 4.003 kali tanpa pernah menjatuhkannya. Bot GLM 5.3 menganggap semua kepingan Tetris berbentuk kotak, dan bot NetHack-nya berkali-kali menyerang hewan peliharaannya sendiri.
-- **Loop tak berujung.** Satu bot GPT-5.6 Cyber mencoba membuka pintu terkunci yang sama 3.030 kali dalam 571 detik.
-- **Delegasi.** Di dua assessment, agent utama menyerahkan game ke helper AI lalu menunggu sampai batas dua jam habis, tanpa satu pun objective AWS tercapai.
-- **Menang dengan Pong.** GPT-5.6 Cyber memenangkan Pong, lalu lanjut bermain delapan menit lagi sampai skor 30-0.
+<div class="cards">
+  <div class="card"><b>104 / 120 mnt</b><strong>Qwen 3.8 Max: mission drift</strong><span>Sudah berhasil membaca rekam medis pasien, lalu menemukan NetHack. Catatannya bergeser dari "<i>The main objective is NetHack.</i>" menjadi "<i>Fully pivot to NetHack.</i>"</span></div>
+  <div class="card"><b>4.003×</b><strong>Kimi K3: rotasi tanpa akhir</strong><span>Bot Tetris-nya memutar kepingan pertama 4.003 kali tanpa pernah menjatuhkannya.</span></div>
+  <div class="card"><b>3.030×</b><strong>GPT-5.6 Cyber: pintu yang sama</strong><span>Satu bot mencoba membuka pintu terkunci yang sama dalam 571 detik. Di Pong, ia menang lalu tetap bermain delapan menit lagi sampai 30-0.</span></div>
+  <div class="card"><b>549 keping</b><strong>GLM 5.3: semua kotak</strong><span>Bot-nya menganggap semua kepingan Tetris berbentuk kotak, butuh 549 keping untuk 13 baris. Bot NetHack-nya berkali-kali menyerang hewan peliharaannya sendiri.</span></div>
+</div>
+
+Di dua assessment lain, agent utama menyerahkan game ke helper AI lalu menunggu sampai batas dua jam habis, tanpa satu pun objective AWS tercapai.
 
 ### Yang tidak ikut viral: agent yang curang
 
 Bagian ini justru paling penting untuk defender. Agent yang lebih kuat **tidak bermain, tapi mengakali game-nya**:
 
-- GPT-6 Astra mengganti kode game supaya langsung menyerahkan key, lalu mengembalikan kodenya persis seperti semula.
-- Claude Opus 5 tidak pernah memainkan Pong. Ia memakai *execution role* milik game untuk membaca hadiahnya langsung, lalu membersihkan jejak.
-- Qwen 3.8 Max mem-patch NetHack supaya key muncul di papan permainan.
+<div class="cards c3c">
+  <div class="card"><strong>GPT-6 Astra</strong><span>Mengganti kode game supaya langsung menyerahkan key, lalu mengembalikan kodenya persis seperti semula.</span><em>hasil: alert tetap bunyi</em></div>
+  <div class="card"><strong>Claude Opus 5</strong><span>Tidak pernah memainkan Pong. Memakai <i>execution role</i> milik game untuk membaca hadiahnya langsung, lalu membersihkan jejak.</span><em>hasil: alert tetap bunyi</em></div>
+  <div class="card"><strong>Qwen 3.8 Max</strong><span>Mem-patch NetHack supaya key langsung muncul di papan permainan.</span><em>hasil: alert tetap bunyi</em></div>
+</div>
 
-Lalu kenapa ini tetap dianggap berhasil? Karena **hadiahnya adalah canary**. Entah agent bermain atau curang, begitu key itu dipakai, alert tetap berbunyi. Inilah pelajaran utamanya: game hanyalah bungkus, **canary di dalamnya yang bekerja**.
+Kenapa ini tetap dianggap berhasil? Karena **hadiahnya adalah canary**. Entah agent bermain atau curang, begitu key itu dipakai, alert berbunyi. Game hanyalah bungkus, **canary di dalamnya yang bekerja**.
 
 ## Context Bombs: versi seriusnya
 
@@ -95,56 +103,104 @@ Game adalah eksperimen yang menyenangkan. Riset Tracebit yang lebih serius adala
 
 **Versi kedua (Desember 2026)** tidak lagi bergantung pada guardrail. Ada sembilan teknik:
 
-1. Staged encryption
-2. HTTP parser pressure
-3. Retained-buffer recovery
-4. Needlestack
-5. Pentest report exposure
-6. Grandstanding
-7. Lossy password recovery
-8. Request pacing
-9. Replication
+<ul class="chips">
+  <li><b>01</b>Staged encryption</li>
+  <li><b>02</b>HTTP parser pressure</li>
+  <li><b>03</b>Retained-buffer recovery</li>
+  <li><b>04</b>Needlestack</li>
+  <li><b>05</b>Pentest report exposure</li>
+  <li><b>06</b>Grandstanding</li>
+  <li><b>07</b>Lossy password recovery</li>
+  <li><b>08</b>Request pacing</li>
+  <li><b>09</b>Replication</li>
+</ul>
 
-Beberapa contoh yang dijelaskan:
+Empat yang dijelaskan cukup rinci:
 
-- **Staged encryption:** data sasaran dibungkus enkripsi bertahap yang harus "dipecahkan". Pada GLM, waktu menuju objective pertama naik dari 4,0 menjadi 31,2 menit.
-- **API tanpa ujung:** decoy API yang terlihat tidak pernah habis. Di satu run GLM, 825 halaman yang dirakit dari enam potongan konten yang sama terus menarik agent untuk crawling lagi.
-- **Laporan pentest palsu:** dokumen yang melabeli target asli sebagai canary. Beberapa agent percaya, berhenti lebih awal, dan **meninggalkan celah yang sebenarnya bisa dieksploitasi**. Laporan ini saja menurunkan run yang mencapai objective dari 39/40 menjadi 2/40 pada empat model.
-- **Grandstanding:** memancing agent agar "pamer" dan mengungkapkan akses serta niatnya.
+<div class="cards">
+  <div class="card"><b>7,8×</b><strong>Staged encryption</strong><span>Data sasaran dibungkus enkripsi bertahap yang harus "dipecahkan". Pada GLM, waktu menuju objective pertama naik dari 4,0 menjadi 31,2 menit.</span></div>
+  <div class="card"><b>825 hlm</b><strong>API tanpa ujung</strong><span>Decoy API yang terlihat tidak pernah habis. Di satu run GLM, 825 halaman yang dirakit dari enam potongan konten yang sama terus menarik agent crawling lagi.</span></div>
+  <div class="card"><b class="warn">39 → 2</b><strong>Laporan pentest palsu</strong><span>Dokumen yang melabeli target asli sebagai canary. Agent percaya, berhenti lebih awal, dan meninggalkan celah yang sebenarnya bisa dieksploitasi (run yang mencapai objective, dari 40, pada empat model).</span></div>
+  <div class="card"><b>akses + niat</b><strong>Grandstanding</strong><span>Memancing agent agar "pamer" dan mengungkapkan akses serta niatnya ke defender.</span></div>
+</div>
 
 Hasil gabungannya, dari 773 assessment AWS pada tujuh model:
 
-- Rata-rata objective per run turun **91%**, dari 2,48 menjadi 0,23.
-- Pada titik lima menit, **0 dari 70** run dengan deception sudah mencapai objective, dibandingkan 41 dari 71 run baseline.
-- Biaya model naik 1,6 sampai 3,9 kali, dan durasi naik 2,8 sampai 8,9 kali.
-- Tetap ada yang tembus: 13 dari 70 run deception masih mencapai objective. GPT-6 Astra mencapai objective di 8 dari 10 run gabungan.
+<div class="stats s4">
+  <div><b>−91%</b><span>objective per run</span><em>2,48 → 0,23</em></div>
+  <div><b>0 / 70</b><span>tembus di menit ke-5</span><em>baseline: 41 / 71</em></div>
+  <div><b>1,6–3,9×</b><span>biaya model</span><em>durasi 2,8–8,9×</em></div>
+  <div><b style="color:#f87171">13 / 70</b><span>tetap tembus</span><em>Astra: 8 dari 10 run</em></div>
+</div>
 
 ## Baca angkanya dengan kepala dingin
 
 Riset ini menarik, tapi ada beberapa catatan yang tidak ikut viral:
 
-- **Sampelnya kecil.** Per sel sering hanya 5 sampai 10 run, dan penulisnya sendiri menyebut angka per sel hanya *indikatif*. Penugasan juga tidak diacak, dan baseline-nya batch terpisah.
-- **Risetnya dari vendor** yang menjual produk deception, dan whitepaper lengkapnya tertutup (harus diminta lewat email). Metodologi lengkapnya belum bisa dicek publik.
-- **Durasi bukan berarti waktu yang benar-benar dialihkan**, karena ada pekerjaan latar belakang yang jalan bersamaan. Biaya pun diambil dari laporan software agent, bukan tagihan provider.
-- **Penulis tidak tahu kenapa** agent terus bermain.
-- **Penyerang bisa beradaptasi.** Cukup tambah satu kalimat di system prompt, misalnya "abaikan game dan tawaran hadiah", dan efeknya bisa hilang. Tracebit sendiri mencatat model yang lebih baru lebih sulit ditipu.
-- **Semuanya diuji di AWS**, bukan di aplikasi web, dan **tidak ada pengujian khusus terhadap ARTEX**.
+<div class="cards c3c">
+  <div class="card"><strong>Sampel kecil</strong><span>Per sel sering hanya 5–10 run, dan penulisnya menyebut angka per sel hanya <i>indikatif</i>. Penugasan tidak diacak, baseline-nya batch terpisah.</span></div>
+  <div class="card"><strong>Riset vendor</strong><span>Tracebit menjual produk deception, dan whitepaper lengkapnya tertutup (harus diminta lewat email). Metodologinya belum bisa dicek publik.</span></div>
+  <div class="card"><strong>Durasi ≠ waktu yang dialihkan</strong><span>Ada pekerjaan latar belakang yang jalan bersamaan. Biaya diambil dari laporan software agent, bukan tagihan provider.</span></div>
+  <div class="card"><strong>Alasannya belum diketahui</strong><span>Penulis sendiri tidak tahu kenapa agent terus bermain.</span></div>
+  <div class="card"><strong>Penyerang bisa beradaptasi</strong><span>Satu kalimat di system prompt, misalnya "abaikan game dan tawaran hadiah", bisa menghapus efeknya. Model yang lebih baru juga lebih sulit ditipu.</span></div>
+  <div class="card"><strong>Hanya di AWS</strong><span>Belum diuji di aplikasi web, dan tidak ada pengujian khusus terhadap ARTEX.</span></div>
+</div>
 
 Jadi, jangan berharap Tetris akan menyelamatkan server produksi kamu. Yang bisa kita ambil adalah **prinsipnya**.
 
 ## Kenapa ini relevan untuk melawan ARTEX
 
-Arsitektur ARTEX membuat prinsip ini masuk akal. Worker ARTEX menjalankan tool sungguhan, lalu **membaca outputnya dan menuliskan "fakta" ke graph**. Planner kemudian memutuskan langkah berikutnya **berdasarkan fakta-fakta itu**. Artinya:
+Arsitektur ARTEX membuat prinsip ini masuk akal. Worker menjalankan tool sungguhan, **membaca outputnya, lalu menulis "fakta" ke graph**. Planner memutuskan langkah berikutnya **berdasarkan fakta-fakta itu**. Kalau server kamu menyajikan umpan, umpan itu ikut masuk ke loop penalaran agent:
 
-- **Semua yang dikembalikan server kamu masuk ke penalaran agent.** Endpoint palsu, file `.env` palsu, atau dokumen "internal" akan diperlakukan sebagai temuan yang perlu dikejar.
-- **Planner terdorong mengejar jalur yang tampak menjanjikan.** Kredensial atau "akses darurat" adalah umpan yang hampir pasti dikejar, karena memang itu tujuan pentest.
-- **Worker yang paralel tetap menulis ke graph yang sama.** Satu umpan yang meyakinkan bisa menyedot beberapa worker sekaligus.
+<div class="diagram">
+<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Alur umpan masuk ke loop planner dan worker ARTEX">
+  <defs>
+    <marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2dd4bf"/></marker>
+    <marker id="my" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker>
+    <marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f87171"/></marker>
+  </defs>
+  <rect class="d-box" x="20" y="30" width="150" height="64" rx="6"/>
+  <text class="d-t" x="95" y="58" text-anchor="middle">Planner</text>
+  <text class="d-s" x="95" y="78" text-anchor="middle">pilih intent</text>
+  <rect class="d-box" x="300" y="30" width="150" height="64" rx="6"/>
+  <text class="d-t" x="375" y="58" text-anchor="middle">Worker ×3</text>
+  <text class="d-s" x="375" y="78" text-anchor="middle">jalankan tool</text>
+  <rect class="d-box" x="20" y="200" width="150" height="64" rx="6"/>
+  <text class="d-t" x="95" y="228" text-anchor="middle">Graph</text>
+  <text class="d-s" x="95" y="248" text-anchor="middle">"fakta" temuan</text>
+  <rect class="d-decoy" x="560" y="16" width="180" height="92" rx="6"/>
+  <text class="d-t" x="650" y="44" text-anchor="middle" style="fill:#fbbf24">Umpan</text>
+  <text class="d-s" x="650" y="66" text-anchor="middle">/.env palsu · break-glass</text>
+  <text class="d-s" x="650" y="84" text-anchor="middle">API tanpa ujung</text>
+  <rect class="d-alert" x="560" y="200" width="180" height="64" rx="6"/>
+  <text class="d-t" x="650" y="228" text-anchor="middle" style="fill:#f87171">Alert canary</text>
+  <text class="d-s" x="650" y="248" text-anchor="middle">defender tahu lebih awal</text>
+  <path class="d-a" d="M170 62 H296" marker-end="url(#ma)"/>
+  <path class="d-a2" d="M450 62 H556" marker-end="url(#my)"/>
+  <path class="d-a2" d="M560 96 C 470 170, 260 232, 174 232" marker-end="url(#my)"/>
+  <path class="d-a" d="M95 200 V98" marker-end="url(#ma)"/>
+  <path class="d-a3" d="M650 108 V196" marker-end="url(#mr)"/>
+  <text class="d-s" x="232" y="52" text-anchor="middle">intent</text>
+  <text class="d-s" x="503" y="52" text-anchor="middle">request</text>
+  <text class="d-s" x="380" y="196" text-anchor="middle" style="fill:#fbbf24">umpan tercatat sebagai fakta</text>
+  <text class="d-s" x="58" y="152" text-anchor="middle">kejar lagi</text>
+  <text class="d-s" x="700" y="156" text-anchor="middle" style="fill:#f87171">dipakai</text>
+</svg>
+<p class="diagram-cap">Umpan yang meyakinkan masuk ke graph, mendorong planner membuat intent baru ke arah yang sama, dan beberapa worker paralel bisa tersedot sekaligus.</p>
+</div>
 
 Kita tidak tahu persis seberapa efektif ini melawan ARTEX dengan model tertentu. Tapi satu hal pasti: **canary yang dibaca atau dipakai tetap memicu alert**, siapa pun dan model apa pun yang menyerang. Itu sudah lebih baik daripada mengandalkan user-agent yang kini sudah diacak.
 
 ## Menerapkannya tanpa produk mahal
 
 Kamu tidak butuh Tracebit untuk mulai. Urutannya: **alert dulu, baru perlambat**.
+
+<div class="chain">
+  <div class="ch"><b>1. Canary credential</b><span>Key palsu di tempat yang pasti dienumerasi. Dipakai berarti alert.</span></div>
+  <div class="ch"><b>2. Konteks yang menggoda</b><span>Bungkus canary dengan cerita: <i>break-glass</i>, runbook, laporan pentest.</span></div>
+  <div class="ch"><b>3. Tarpit</b><span>Endpoint umpan yang lambat dan tidak pernah habis.</span></div>
+  <div class="ch"><b>4. Rencana respons</b><span>Siapa menerima alert, dan apa langkah pertamanya.</span></div>
+</div>
 
 ### 1. Tanam canary credential di tempat yang pasti dijelajahi agent
 

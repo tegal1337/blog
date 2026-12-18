@@ -434,3 +434,50 @@ mark { background: var(--accent-dim); color: var(--accent); }
 .content li:has(> input[type="checkbox"])::before { content: none; }
 .content li > input[type="checkbox"] { display: inline-block; width: 14px; height: 14px; padding: 0; margin: 0 10px 0 -1.4em; vertical-align: -2px; accent-color: var(--accent); appearance: auto; -webkit-appearance: checkbox; border: 0; background: none; }
 table code{white-space:nowrap}
+
+/* komponen visual tambahan: stats 4 kolom, bar chart, kartu, chip, diagram */
+.content .stats.s4 { grid-template-columns: repeat(4, 1fr); }
+.stats em { display: block; font-style: normal; font-size: .68rem; color: var(--faint); margin-top: 2px; }
+.content .bars { border: 1px solid var(--line-2); border-radius: 6px; background: var(--panel); padding: 14px 16px 10px; margin: 1.6em 0; }
+.bars-h { display: flex; flex-wrap: wrap; gap: 14px; font-size: .72rem; color: var(--faint); margin-bottom: 12px; }
+.bars-h i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.bar-row { display: grid; grid-template-columns: 130px 1fr; gap: 12px; align-items: center; padding: 5px 0; border-top: 1px solid var(--line); }
+.bar-row:first-of-type { border-top: 0; }
+.bar-name { font-size: .78rem; color: var(--strong); line-height: 1.3; }
+.bar-name small { display: block; font-size: .66rem; color: var(--faint); }
+.bar-trk { display: flex; flex-direction: column; gap: 3px; }
+.bar { height: 9px; border-radius: 2px; position: relative; min-width: 2px; }
+.bar.b0 { background: var(--line-2); }
+.bar.b1 { background: var(--accent); }
+.bar span { position: absolute; left: calc(100% + 6px); top: -3px; font-size: .64rem; color: var(--dim); white-space: nowrap; }
+.bars-f { font-size: .7rem; color: var(--faint); margin: 10px 0 0 !important; }
+.i-base { background: var(--line-2); } .i-game { background: var(--accent); }
+.content .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 1.6em 0; }
+.content .cards.c3c { grid-template-columns: repeat(3, 1fr); }
+.card { border: 1px solid var(--line-2); border-radius: 6px; background: var(--panel); padding: 14px 16px; }
+.card b { display: block; font-size: 1.35rem; color: var(--accent); line-height: 1.15; }
+.card b.warn { color: #fbbf24; } .card b.bad { color: #f87171; }
+.card strong { display: block; color: var(--strong); font-size: .86rem; margin-bottom: 4px; }
+.card span { display: block; font-size: .78rem; color: var(--body); line-height: 1.6; margin-top: 6px; }
+.card em { display: block; font-style: normal; font-size: .7rem; color: var(--faint); margin-top: 8px; }
+.content .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 1.2em 0 1.6em; padding: 0; list-style: none; }
+.content .chips li { margin: 0; padding: 5px 12px; border: 1px solid var(--line-2); border-radius: 99px; font-size: .76rem; color: var(--body); background: var(--panel); }
+.content .chips li::before { content: none; }
+.content .chips li b { color: var(--accent); font-weight: 500; margin-right: 6px; }
+.content .diagram { border: 1px solid var(--line-2); border-radius: 6px; background: var(--panel); padding: 16px; margin: 1.6em 0; }
+.content .diagram { overflow-x: auto; }
+.diagram svg { display: block; width: 100%; min-width: 560px; height: auto; }
+.diagram .d-box { fill: var(--bg); stroke: var(--line-2); stroke-width: 1.5; }
+.diagram .d-decoy { fill: rgba(251, 191, 36, .08); stroke: #fbbf24; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.diagram .d-alert { fill: rgba(248, 113, 113, .08); stroke: #f87171; stroke-width: 1.5; }
+.diagram .d-t { fill: var(--strong); font: 600 13px var(--mono); }
+.diagram .d-s { fill: var(--dim); font: 11px var(--mono); }
+.diagram .d-a { stroke: var(--accent); stroke-width: 1.6; fill: none; }
+.diagram .d-a2 { stroke: #fbbf24; stroke-width: 1.6; fill: none; stroke-dasharray: 5 4; }
+.diagram .d-a3 { stroke: #f87171; stroke-width: 1.6; fill: none; }
+.diagram-cap { font-size: .72rem; color: var(--faint); margin: 10px 0 0 !important; }
+@media (max-width: 700px) {
+  .content .stats.s4 { grid-template-columns: repeat(2, 1fr); }
+  .content .cards, .content .cards.c3c { grid-template-columns: 1fr; }
+  .bar-row { grid-template-columns: 96px 1fr; }
+}
