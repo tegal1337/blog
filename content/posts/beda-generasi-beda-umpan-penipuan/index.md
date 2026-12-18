@@ -92,7 +92,7 @@ Peneliti keamanan dari University of Cambridge, Frank Stajano, bersama Paul Wils
 6. **Need and greed**: kebutuhan dan keinginan kita, yang begitu diketahui penipu, membuat kita mudah diarahkan.
 7. **Time**: di bawah tekanan waktu, kita mengambil keputusan dengan jalan pintas.
 
-Saya membahas psikologi pengaruh seperti ini lebih panjang di buku saya, [*Hack The Human*](https://ebooks.gramedia.com/id/buku/hack-the-human), termasuk bagaimana prinsip-prinsip ini dipakai dalam phishing, pretexting, dan studi kasus social engineering.
+Saya membahas psikologi pengaruh seperti ini lebih panjang di buku saya, [*Hack The Human*](https://www.google.co.id/books/edition/Hack_The_Human/yi0OEgAAQBAJ?hl=fr&gbpv=0), termasuk bagaimana prinsip-prinsip ini dipakai dalam phishing, pretexting, dan studi kasus social engineering.
 
 Kalau tiga umpan tadi dijajarkan, kailnya kelihatan jelas:
 
