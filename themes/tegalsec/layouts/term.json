@@ -1,0 +1,8 @@
+{{- $out := slice -}}
+{{- range first 12 .Pages.ByDate.Reverse -}}
+{{- $p := . -}}
+{{- $img := "" -}}
+{{- with $p.Params.cover -}}{{- with .image -}}{{- if hasPrefix . "http" -}}{{- $img = . -}}{{- else -}}{{- $img = urls.AbsURL (printf "%s%s" $p.RelPermalink .) -}}{{- end -}}{{- end -}}{{- end -}}
+{{- $out = $out | append (dict "t" $p.Title "u" $p.Permalink "d" ($p.Date.Format "2006-01-02") "c" (index ($p.Params.categories | default (slice "Article")) 0) "s" ($p.Description | default $p.Summary | plainify | htmlUnescape) "i" $img) -}}
+{{- end -}}
+{{- $out | jsonify -}}

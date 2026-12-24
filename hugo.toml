@@ -30,6 +30,7 @@ summaryLength = 40
 
 [outputs]
   home = ["HTML", "RSS", "JSON", "WPFEED"]
+  term = ["HTML", "RSS", "JSON"]
 
 # keep the old WordPress feed URL (/feed/) working for existing subscribers
 [outputFormats.WPFEED]
