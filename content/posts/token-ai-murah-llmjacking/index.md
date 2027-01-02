@@ -1,6 +1,7 @@
 ---
 title: "Token AI Murah: Dari Mana Asalnya, dan Siapa yang Bayar Tagihannya?"
 date: 2027-01-02T05:00:00+07:00
+lastmod: 2027-01-02T14:00:00+07:00
 url: /token-ai-murah-llmjacking/
 author: Danang Avan Maulana
 authors: [dalpan]
@@ -26,6 +27,7 @@ Tulisan ini fokus ke jenis yang paling gelap, yang di dunia threat intelligence 
 <li>Sumber key curian yang paling umum: file <code>.env</code> yang terekspos di web, repo publik, container image, dan log infostealer.</li>
 <li>Key yang bocor dites bot dalam hitungan menit, bahkan detik.</li>
 <li>Pembeli token murah dari sumber gelap ikut menanggung risiko: prompt dan kode mereka lewat server penadah.</li>
+<li>Kami juga membedah portal pemasok key yang nyata: unggah massal, proxy wajib, dan bayaran dihitung dari pemakaian.</li>
 </ul>
 </div>
 
@@ -104,6 +106,34 @@ Cerita yang beredar di skena underground lokal cocok dengan pola di atas. Pemaso
 Logikanya sederhana. Key curian bisa mati kapan saja begitu pemiliknya melakukan revoke. Dengan skema bagi hasil seperti ini, risiko itu dialihkan ke pemasok: key yang cepat mati berarti komisi kecil atau hangus.
 
 Riset dari Stony Brook University memperlihatkan jejak pola serupa. Peneliti menyebar 300 container image berisi key AWS, OpenAI, dan Anthropic yang benar-benar aktif. Key OpenAI yang bocor **didiamkan berminggu-minggu**, lalu saldonya dikuras habis dalam kurang dari 24 jam. Peneliti menduga key yang sudah divalidasi dijual ulang dan disimpan sampai ada pembeli yang memakainya.
+
+## Contoh nyata: portal pemasok key
+
+Supaya tidak cuma teori, kami melihat langsung salah satu platform yang beroperasi dengan model ini. Nama dan domainnya sengaja tidak kami sebut. Halaman depannya mayoritas berbahasa Mandarin dan menyasar **pemasok**, bukan pembeli. Pesannya: ubah kapasitas API yang "menganggur" menjadi penghasilan. Rumus bayarannya ditulis terang-terangan: penghasilan sama dengan pemakaian efektif dikali harga yang disepakati, dihitung harian. Tidak ada nama perusahaan, alamat, atau informasi badan usaha di halamannya.
+
+Di dalam portal pemasoknya, form unggahnya kurang lebih seperti ini (digambar ulang dan disederhanakan, tanpa identitas platform):
+
+![Ilustrasi form unggah key di portal pemasok](portal-upload.png)
+
+Beberapa hal yang menarik dari form ini:
+
+- **Yang diterima bukan cuma API key biasa.** Ada pasangan kredensial AWS (`AKIA...|secret`), key Bedrock, Azure, Google Vertex, sampai akun langganan **CC Max** (Claude Code) yang "diotorisasi online".
+- **Unggah massal.** Satu key per baris, dalam satu batch.
+- **Proxy wajib diisi.** Setiap unggahan harus memilih proxy. Artinya request ke provider AI akan keluar dari IP proxy, bukan dari lokasi pemakai sebenarnya.
+
+Lalu ada halaman "Demand tasks", semacam daftar pesanan dari sisi platform:
+
+![Ilustrasi daftar permintaan jenis akun di portal pemasok](portal-demand.png)
+
+Catatan berbahasa Mandarin di kolom Note menjelaskan jenis akun yang dicari. Untuk Azure OpenAI: **wilayah US East 2, akun tier T4 ke atas**. Untuk OpenAI: **hanya menerima akun tier T4 dan T5**. Ada juga permintaan khusus untuk akun **langganan enterprise Anthropic**. Tier di sini adalah tingkatan akun berdasarkan riwayat belanja: makin tinggi tier-nya, makin besar batas pemakaian yang diberikan provider. Dengan kata lain, yang paling dicari adalah akun milik organisasi yang sudah banyak belanja, karena bisa "dibakar" lebih cepat.
+
+Terakhir, halaman laporan pemakaian harian menampilkan kolom kuota, nilai dalam USD, dan **Share**, yaitu bagian pemasok dari pemakaian tersebut:
+
+![Ilustrasi laporan pemakaian harian dengan kolom kuota, USD, dan share](portal-usage.png)
+
+Di bagian bawah halaman depannya, platform ini menulis bahwa mereka hanya menerima resource API yang dimiliki atau boleh dipasok oleh pemasoknya. Masalahnya, tidak ada cara bagi platform seperti ini untuk memverifikasi bahwa sepasang kredensial AWS atau key Azure yang ditempel benar-benar milik si pengunggah. Kami tidak bisa membuktikan key tertentu di platform ini hasil curian. Tapi kalau disandingkan dengan pola di atas, semua komponennya cocok dengan kebutuhan pasar key curian: unggah massal tanpa verifikasi kepemilikan, proxy wajib, permintaan akun organisasi bertier tinggi, dan bayaran yang dihitung dari pemakaian.
+
+Bahkan untuk akun yang benar-benar milik sendiri, menjual ulang akses langganan atau akun enterprise ke pihak ketiga seperti ini melanggar Terms of Service provider AI.
 
 ## Kenapa .env jadi incaran
 
