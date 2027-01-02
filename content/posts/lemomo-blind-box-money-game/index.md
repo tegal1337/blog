@@ -1,15 +1,16 @@
 ---
 title: "Lemomo: Blind Box, Titip Jual 24 Jam, dan Pola Money Game yang Itu-Itu Saja"
 date: 2027-01-02T13:00:00+07:00
+lastmod: 2027-01-02T13:30:00+07:00
 url: /lemomo-blind-box-money-game/
 author: Danang Avan Maulana
 authors: [dalpan]
 categories: [Security Awareness]
-tags: [Money Game, Skema Ponzi, Blind Box, Penipuan Online, Social Engineering]
+tags: [Money Game, Skema Ponzi, Exit Scam, Blind Box, Penipuan Online, Social Engineering]
 description: "Aplikasi Lemomo mendadak tidak bisa diakses dan banyak pengguna merasa ditipu. Apakah ini money game seperti penipuan task-based? Bedah cara kerja blind box titip jual 24 jam, dari mana 'keuntungannya' datang, dan tanda-tanda yang sebenarnya sudah terlihat sejak awal."
 cover:
   image: cover.png
-  alt: "Kotak misteri dengan tanda tanya yang bocor koin dari bawahnya"
+  alt: "Kotak misteri berlabel logo Lemomo dengan tanda tanya yang bocor koin dari bawahnya"
   relative: true
 ---
 
@@ -114,6 +115,8 @@ Dari cerita para pengguna, urutannya kurang lebih seperti ini:
 </div>
 
 Pola ini bukan hal baru. Hampir setiap money game berakhir dengan urutan yang sama, hanya nama aplikasinya yang berganti.
+
+Di dunia penipuan online, fase ini punya nama: **exit scam**. Pengelola menutup platform secara tiba-tiba setelah dana yang terkumpul cukup besar, lalu menghilang bersama uang pengguna. Biasanya didahului alasan teknis yang terdengar wajar, seperti "maintenance", "libur", atau "upgrade sistem", supaya pengguna tidak buru-buru menarik dana di saat yang sama. Dilihat dari urutan kejadiannya, Lemomo diduga sedang berada di fase ini, sama seperti aplikasi-aplikasi serupa sebelumnya. Statusnya baru bisa dipastikan kalau pengelola muncul dan mengembalikan dana, atau proses hukumnya berjalan.
 
 Skala kerugiannya juga mulai terlihat. Di Sukabumi, data sementara dari para pengguna mencatat 82 orang dengan kerugian sekitar Rp2,5 miliar. Di Cianjur, para korban memperkirakan 400 sampai 500 orang terdampak dengan total sekitar Rp5 miliar. Angka ini masih berdasarkan pendataan korban sendiri, dan kemungkinan masih bertambah.
 
